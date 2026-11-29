@@ -25,7 +25,7 @@
 .mb-h h2{margin:0;font-size:21px;font-weight:700}
 .mb-h small{font-size:13px;color:var(--mute);font-weight:700}
 .mb-h .x{margin-left:auto}
-.mb-h .x[aria-expanded="true"]{background:var(--hl);border-color:var(--hl);color:#1A2C23}
+.mb-h .x[aria-expanded="true"]{background:var(--hl);border-color:var(--hl);color:var(--on-hl)}
 .mt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 @media (max-width:420px){.mt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .mt a{display:flex;flex-direction:column;gap:4px;min-height:96px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none}
@@ -38,7 +38,7 @@
 .pick p{flex-basis:100%;margin:0 0 4px;font-size:14px;color:var(--mute)}
 .pick button{min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:99px;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .pick button::before{content:"＋ "}
-.pick button[aria-pressed="true"]{background:var(--hl);border-color:var(--hl);color:#1A2C23}
+.pick button[aria-pressed="true"]{background:var(--hl);border-color:var(--hl);color:var(--on-hl)}
 .pick button[aria-pressed="true"]::before{content:"✓ "}
 .pick small{flex-basis:100%;height:0}
 .fl{list-style:none;margin:0;padding:0}
@@ -46,7 +46,7 @@
 .fl a{display:block;padding:13px 0;text-decoration:none;color:var(--ink)}
 .fl .fk{font-size:13px;font-weight:700;color:var(--mute)}
 .fl .fk b{color:var(--hl-ink);margin-right:8px}
-.fl .new{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--hl);color:#1A2C23;font-size:12px;font-weight:700}
+.fl .new{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--hl);color:var(--on-hl);font-size:12px;font-weight:700}
 .fl h3{margin:4px 0 0;font-size:17px;line-height:1.5;font-weight:700}
 .fl a:hover h3{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 .fl li.read h3{color:var(--ink2);font-weight:500}
@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('n-follow').textContent = F.length ? `${F.length} 個` : '';
     M.paint();
     if (!F.length) { $('fl').innerHTML = '<p class="empty">還沒有追蹤。按右上角<b>「＋ 追蹤」</b>，或在專欄頁、文章上方按<b>「追蹤」</b>。</p>'; return; }
-    if (!latest) { $('fl').innerHTML = '<p class="empty">載入最新文章中…</p>'; return; }
+    if (!latest) { $('fl').innerHTML = '<div class="bb-sk" role="status" aria-label="載入中"><span></span><span></span><span></span></div>'; return; }
     const seen = store.get('seen', []), fv = store.get('factsVisit', '');
     const rows = F.map(c => latest[c]).filter(Boolean).sort((a, b) => b.d.localeCompare(a.d));
     $('fl').innerHTML = `<ul class="fl">${rows.map(x => { const isNew = x.c === 'facts' ? x.d > fv : !seen.includes(x.u);

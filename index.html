@@ -109,7 +109,7 @@
 .intro{grid-column:1/-1;margin:34px 0 0;padding-top:16px;border-top:1px solid rgba(242,239,230,.16);font-size:14px;color:rgba(242,239,230,.78);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .intro .layer{color:var(--chalk)!important}
 .intro .layer.fact{border-left-color:var(--chalk)}
-.intro .layer.view{border-left-color:#F4D35E}.intro .layer.stance{border-left-color:#F2A6B3}.intro .layer.interest{border-left-color:#7EC8B8}
+.intro .layer.view{border-left-color:var(--chalk-y)}.intro .layer.stance{border-left-color:var(--chalk-pink)}.intro .layer.interest{border-left-color:var(--chalk-g)}
 .intro a{color:var(--hl);font-weight:700;text-decoration:none}
 .intro .say{font-family:var(--head);font-size:19px;font-weight:700;color:var(--chalk);margin-right:auto}
 .intro .how2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
@@ -196,7 +196,7 @@
   .dateline:has(~ .chalkboard #duty:not([hidden])){display:none}
   .duty b{display:block;font-size:21px;font-weight:700;letter-spacing:.04em}
   .duty span{display:block;margin-top:6px;font-size:14px;font-weight:700;color:rgba(242,239,230,.8)}
-  .duty span em{font-style:normal;color:#F4D35E}
+  .duty span em{font-style:normal;color:var(--chalk-y)}
 }
 </style>
 <!-- SITE-HEAD:START -->
@@ -241,7 +241,7 @@
   <div class="row3" id="row3"><div class="col sk"><span></span><span></span><span></span></div><div class="col sk"><span></span><span></span><span></span></div><div class="col sk"><span></span><span></span><span></span></div></div>
 </div></section>
 
-<section class="sec" id="quiz" style="padding-top:40px"><div class="w"><div class="qz" id="qz-home"><p class="qz-muted">小考載入中…</p></div></div></section>
+<section class="sec" id="quiz" style="padding-top:40px"><div class="w"><div class="qz" id="qz-home"><div class="bb-sk" role="status" aria-label="載入中"><span></span><span></span><span></span></div></div></div></section>
 
 <section class="sec"><div class="w duo">
   <div id="deep-sec" hidden>

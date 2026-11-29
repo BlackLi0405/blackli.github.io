@@ -6,6 +6,9 @@
   --gold:#2F5A45;--accent:#2F5A45;--on-accent:#FFFDF8;
   --hl:#F4D35E;--hl-ink:#7A5B00;--hl-soft:rgba(244,211,94,.32);
   --board:#23392F;--board2:#2F4A3D;--chalk:#F2EFE6;
+  /* 固定色：黑板上的粉筆、木框木條、黃色底上的深色字（白天、晚上都一樣） */
+  --chalk-y:#F4D35E;--chalk-g:#7EC8B8;--chalk-b:#8FB7EA;--on-hl:#1A2C23;
+  --wood:#7A4E2C;--wood-dark:#5A381F;--wood-edge:#6B4325;
   --up:#D7263D;--down:#16834A;--ok:#16834A;--blue:#3E6FB0;
   --fact:#3E6FB0;--view:#8A5BB8;--stance:#B9792A;--interest:#2F8A6E;
   --glass:rgba(246,243,236,.94);--shadow:0 1px 2px rgba(31,42,36,.06),0 6px 18px rgba(31,42,36,.06);
@@ -320,7 +323,8 @@ nav.toc a b{display:none}
 
 /* ===== 2026-11-27 全站一致化：跟首頁一樣用細線和文字，不用圓角框和膠囊按鈕 ===== */
 /* 文章：第一則拆解不重複大標題 */
-.bb-dup{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 跟大標題一模一樣的重複標題：直接不顯示（讀屏軟體也不用唸兩次） */
+.bb-dup{display:none!important}
 /* 閱讀工具（30 秒版、聽文章、大字）：改成文字按鈕 */
 .bb-tools{gap:4px 22px;margin-top:16px}
 .bb-tools button{background:none;border:0;border-radius:0;padding:6px 0;font-size:15px;font-weight:700;color:var(--ink2)}
@@ -480,8 +484,8 @@ a.brand{min-height:44px!important;display:inline-flex!important;align-items:cent
 .front>*,.row3>*,.duo>*,.duo2>*{min-width:0}
 
 /* ===== 黑板：深色標題區上緣細木框、下緣放粉筆的木條（今天、新聞、專欄、工具、關於共用） ===== */
-.hub .chalkboard.cb{border-top:5px solid #6b4325!important;border-bottom:0!important;padding-bottom:0}
-.cb-ledge{position:relative;height:12px;background:linear-gradient(#7a4e2c,#5a381f);box-shadow:0 -1px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.12)}
+.hub .chalkboard.cb{border-top:5px solid var(--wood-edge)!important;border-bottom:0!important;padding-bottom:0}
+.cb-ledge{position:relative;height:12px;background:linear-gradient(var(--wood),var(--wood-dark));box-shadow:0 -1px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.12)}
 .cb-ledge .w{display:none}
 @media (min-width:980px){
   .cb-ledge{height:auto}
@@ -489,16 +493,16 @@ a.brand{min-height:44px!important;display:inline-flex!important;align-items:cent
 }
 .cb-ledge .sp{flex:1}
 .cb-ledge .hint{font-size:13px;font-weight:700;color:rgba(242,239,230,.85)}
-.cb-stick{display:inline-block;width:38px;height:9px;border-radius:5px;background:#F2EFE6;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
-.cb-stick.y{background:#F4D35E}.cb-stick.p{background:#F2A6B3}.cb-stick.b{background:#8FB7EA}.cb-stick.g{background:#7EC8B8}
-.cb-ledge button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:none;font:inherit;font-size:14px;font-weight:700;color:#F2EFE6;cursor:pointer}
+.cb-stick{display:inline-block;width:38px;height:9px;border-radius:5px;background:var(--chalk);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.cb-stick.y{background:var(--chalk-y)}.cb-stick.p{background:var(--chalk-pink)}.cb-stick.b{background:var(--chalk-b)}.cb-stick.g{background:var(--chalk-g)}
+.cb-ledge button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--chalk);cursor:pointer}
 .cb-ledge button:hover{background:rgba(255,255,255,.08)}
 .cb-ledge button:hover .cb-stick{transform:translateY(-3px) rotate(-4deg)}
 .cb-ledge button[aria-pressed="true"]{background:rgba(0,0,0,.22)}
 .cb-ledge button[aria-pressed="true"] .cb-stick{width:30px}
 .cb-stick{transition:transform .2s,width .2s}
 /* 粉筆字：直接寫在黑板上的字 */
-.chalk-t{color:#F2EFE6;text-shadow:0 0 1px rgba(242,239,230,.6),0 0 6px rgba(242,239,230,.12)}
+.chalk-t{color:var(--chalk);text-shadow:0 0 1px rgba(242,239,230,.6),0 0 6px rgba(242,239,230,.12)}
 .chalk-box{border:1.5px solid rgba(242,239,230,.55);border-radius:3px 6px 4px 7px;padding:14px 18px;box-shadow:1px 1px 0 rgba(242,239,230,.12)}
 
 /* ===== 我的黑板：選單上的入口、釘選／追蹤按鈕 ===== */
@@ -506,14 +510,14 @@ a.brand{min-height:44px!important;display:inline-flex!important;align-items:cent
 .sb-my svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .sb-my:hover{background:var(--panel2)}
 .sb-my[aria-current="page"]{border-color:var(--hl)}
-.sb-my i{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--hl);color:#1A2C23;font-style:normal;font-size:12px;font-weight:700;line-height:19px;text-align:center}
+.sb-my i{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--hl);color:var(--on-hl);font-style:normal;font-size:12px;font-weight:700;line-height:19px;text-align:center}
 .sb-my i[hidden]{display:none}
 .sb-in:has(.sb-my) .sb-links{margin-left:auto}
 @media (max-width:900px){.sb-my span{display:none}.sb-my{padding:0 10px}}
 @media (max-width:480px){.sb-my{order:1;margin-left:auto;min-height:40px}.sb-links{order:2}}
 .bb-pin,.bb-follow{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1.5px solid currentColor;border-radius:999px;background:none;color:inherit;font:inherit;font-size:14px;font-weight:700;cursor:pointer;opacity:.9}
 .bb-pin::before,.bb-follow::before{content:"＋"}
-.bb-pin[aria-pressed="true"],.bb-follow[aria-pressed="true"]{background:var(--hl);border-color:var(--hl);color:#1A2C23;opacity:1}
+.bb-pin[aria-pressed="true"],.bb-follow[aria-pressed="true"]{background:var(--hl);border-color:var(--hl);color:var(--on-hl);opacity:1}
 .bb-pin[aria-pressed="true"]::before,.bb-follow[aria-pressed="true"]::before{content:"✓"}
 .bb-pin{margin:4px 0 14px}
 .tp-h .bb-follow{margin-left:auto;min-height:44px;font-size:13px}
@@ -540,18 +544,18 @@ h1 + .bb-follow{margin:4px 0 12px}
 
 /* ===== 每頁最上方的黑板區：全站同一套 ===== */
 /* 舊版頁面（休假中心、出遊、排行程、理財、深度拆解列表）的頁首也變成黑板 */
-header.cb{position:relative;background:var(--board);color:#F2EFE6;border-top:5px solid #6b4325!important;border-bottom:0!important;padding-bottom:0!important;
-  --ink:#F2EFE6;--ink2:#D5DCD3;--mute:#A9B6AC;--line:rgba(242,239,230,.18);--panel:rgba(255,255,255,.05);--panel2:rgba(255,255,255,.08);
-  --gold:#F4D35E;--accent:#F4D35E;--on-accent:#1A2C23;--hl:#F4D35E;--hl-ink:#F4D35E;--hl-soft:rgba(244,211,94,.16)}
+header.cb{position:relative;background:var(--board);color:var(--chalk);border-top:5px solid var(--wood-edge)!important;border-bottom:0!important;padding-bottom:0!important;
+  --ink:var(--chalk);--ink2:#D5DCD3;--mute:#A9B6AC;--line:rgba(242,239,230,.18);--panel:rgba(255,255,255,.05);--panel2:rgba(255,255,255,.08);
+  --gold:var(--chalk-y);--accent:var(--chalk-y);--on-accent:var(--on-hl);--hl:var(--chalk-y);--hl-ink:var(--chalk-y);--hl-soft:rgba(244,211,94,.16)}
 :root:not([data-theme="light"]) header.cb{background:#0F1E17}
 header.cb > .wrap{padding-bottom:clamp(28px,4vw,44px)}
-header.cb h1{color:#F2EFE6}
+header.cb h1{color:var(--chalk)}
 .cb-ledge .wrap{display:none}
 @media (min-width:980px){.cb-ledge .wrap{display:flex;align-items:center;gap:12px;min-height:48px}}
 /* 大標題上面那行小字：黃色、小、加粗 */
-.hub .chalkboard .kick,header.cb .kicker{display:block;font-size:13px!important;font-weight:800!important;color:#F4D35E!important;letter-spacing:.06em!important;opacity:1!important;margin:0 0 6px}
+.hub .chalkboard .kick,header.cb .kicker{display:block;font-size:13px!important;font-weight:800!important;color:var(--chalk-y)!important;letter-spacing:.06em!important;opacity:1!important;margin:0 0 6px}
 /* 大標題裡的強調字：黃色正體（中文不用斜體） */
-.hub .chalkboard h1 em,header.cb h1 em{font-style:normal!important;color:#F4D35E!important}
+.hub .chalkboard h1 em,header.cb h1 em{font-style:normal!important;color:var(--chalk-y)!important}
 /* 舊版頁面的大標題跟其他頁同大小 */
 header.cb .wrap > h1{font-size:clamp(28px,5vw,40px)!important;line-height:1.25!important;margin:6px 0 10px}
 
@@ -562,7 +566,7 @@ header.cb .wrap > h1{font-size:clamp(28px,5vw,40px)!important;line-height:1.25!i
    選項／篩選（全部、2026 年、實領薪水…）用次要按鈕的樣子，選到的那個變實心。 */
 .btn,.btn2,.demo button,.mo-act .main,button.qz-go{
   display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px!important;
-  border:1.5px solid var(--hl)!important;border-radius:999px!important;background:var(--hl)!important;color:#1A2C23!important;
+  border:1.5px solid var(--hl)!important;border-radius:999px!important;background:var(--hl)!important;color:var(--on-hl)!important;
   font:inherit;font-size:15px!important;font-weight:700!important;cursor:pointer;text-decoration:none}
 .btn:hover,.btn2:hover,.demo button:hover,.mo-act .main:hover,button.qz-go:hover{filter:brightness(1.06)}
 .btn.wide{width:100%;min-height:52px;font-size:16px!important}
@@ -571,9 +575,9 @@ header.cb .wrap > h1{font-size:clamp(28px,5vw,40px)!important;line-height:1.25!i
   border:1.5px solid var(--line)!important;border-radius:999px!important;background:transparent!important;color:var(--ink)!important;
   font:inherit;font-size:14px!important;font-weight:700!important;cursor:pointer;text-decoration:none;opacity:1}
 .btn.ghost:hover,.bb-pin:hover,.bb-follow:not(.bb-tools .bb-follow):hover,.x:hover,.mo-act button:not(.main):hover,.swap:hover,a.map:hover,.qz .op button:hover{border-color:var(--ink)!important}
-.bb-pin[aria-pressed="true"],.bb-follow[aria-pressed="true"]:not(.bb-tools .bb-follow),.x[aria-expanded="true"]{background:var(--hl)!important;border-color:var(--hl)!important;color:#1A2C23!important}
+.bb-pin[aria-pressed="true"],.bb-follow[aria-pressed="true"]:not(.bb-tools .bb-follow),.x[aria-expanded="true"]{background:var(--hl)!important;border-color:var(--hl)!important;color:var(--on-hl)!important}
 /* 黑板上的次要按鈕：框用粉筆色 */
-.chalkboard .bb-pin,.chalkboard .bb-follow,header.cb .bb-pin{border-color:rgba(242,239,230,.5)!important;color:#F2EFE6!important}
+.chalkboard .bb-pin,.chalkboard .bb-follow,header.cb .bb-pin{border-color:rgba(242,239,230,.5)!important;color:var(--chalk)!important}
 /* 選項、篩選：全部圓角 */
 .subnav a,.tabs button,.py-tabs button,.tl-seg button,.seg button,.flt button,.chips button{border-radius:999px!important}
 
@@ -594,3 +598,46 @@ main h2,.hub h2{font-weight:700!important}
 /* 出遊情報的活動分類、按主題查的分類：手指好按 */
 #f-type button{min-height:44px;border-radius:999px!important}
 .chalkboard nav button[data-c]{min-width:44px;justify-content:center}
+
+/* 文章頁最上方「BlackLi Board」「財經早報」這類小連結：字不變，手指可以點的範圍加大到 44 高 */
+.brand a{display:inline-flex;align-items:center;min-height:44px}
+
+/* ===== 載入中：灰色佔位條（先撐出位置，內容出來時版面不會跳） ===== */
+.bb-sk{display:block;padding:8px 0}
+.bb-sk span{display:block;height:.85em;margin:.7em 0;border-radius:4px;background:var(--line);opacity:.7;
+  background-image:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);background-size:200% 100%;background-repeat:no-repeat;animation:bb-sk 1.4s ease-in-out infinite}
+.bb-sk span:nth-child(1){width:70%;height:1.2em}
+.bb-sk span:nth-child(2){width:94%}
+.bb-sk span:nth-child(3){width:58%}
+.bb-sk.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.bb-sk.cards span{height:120px;width:auto!important;margin:0;border-radius:16px}
+@keyframes bb-sk{from{background-position:150% 0}to{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){.bb-sk span{animation:none}}
+
+/* ===== 空白時的畫面：前面畫一支小粉筆，不是只有一行字 ===== */
+p.msg,p.dk-empty,p.none,#mt .empty,#fl .empty,#sv .empty{position:relative;padding:14px 16px 14px 52px!important;border:1.5px dashed var(--line);border-radius:12px;color:var(--ink2);line-height:1.7}
+p.msg::before,p.dk-empty::before,p.none::before,#mt .empty::before,#fl .empty::before,#sv .empty::before{content:"";position:absolute;left:16px;top:50%;width:24px;height:24px;margin-top:-12px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='13' width='15' height='5' rx='2.5' transform='rotate(-30 10 15)' fill='%23F4D35E'/%3E%3Cpath d='M15 20c2-.6 4-.4 6 .2' stroke='%23A9B6AC' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/contain}
+
+/* ===== 安靜的小動態 ===== */
+/* 按一下切換的按鈕：輕輕彈一下；木條上的粉筆：跳一下 */
+.bb-pop{animation:bb-pop .4s ease-out}
+.cb-ledge button.bb-pop .cb-stick{animation:bb-hop .45s ease-out}
+@keyframes bb-pop{0%{transform:scale(1)}35%{transform:scale(.94)}70%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes bb-hop{0%{transform:none}40%{transform:translateY(-7px) rotate(-8deg)}100%{transform:none}}
+/* 小考：答對亮一下、答錯輕輕晃 */
+.qz-opts button.ok{animation:bb-glow .9s ease-out}
+.qz-opts button.ng{animation:bb-shake .4s ease-in-out}
+@keyframes bb-glow{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}100%{box-shadow:0 0 0 12px rgba(74,222,128,0)}}
+@keyframes bb-shake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.bb-pop,.cb-ledge button.bb-pop .cb-stick,.qz-opts button.ok,.qz-opts button.ng{animation:none}}
+
+/* ===== 文章最後的相關文章 ===== */
+.bb-related{max-width:760px;margin:44px auto 0;padding:20px 0 0;border-top:2px solid var(--ink)}
+.bb-related h2{font-size:21px!important;margin:0 0 6px!important;padding:0!important;border:0!important}
+.bb-related ul{list-style:none;margin:0;padding:0}
+.bb-related li{border-bottom:1px solid var(--line)}
+.bb-related a{display:block;padding:13px 0;color:var(--ink);text-decoration:none;font-size:17px;font-weight:700;line-height:1.5}
+.bb-related a span{display:block;font-size:13px;font-weight:700;color:var(--hl-ink);margin-bottom:2px}
+.bb-related a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+@media print{.bb-related{display:none}}

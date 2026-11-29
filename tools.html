@@ -18,13 +18,13 @@
 /* 黑板角落的倒數，像教室寫「距離考試還有幾天」 */
 .tl-count:not([hidden]){display:block;text-decoration:none;color:inherit;align-self:flex-start}
 .tl-count small{display:block;font-size:13px;font-weight:700;color:rgba(242,239,230,.75)}
-.tl-count b{font-size:46px;font-weight:700;color:#F4D35E;line-height:1.15;margin-right:6px}
+.tl-count b{font-size:46px;font-weight:700;color:var(--chalk-y);line-height:1.15;margin-right:6px}
 .tl-count:hover b{text-decoration:underline wavy rgba(244,211,94,.6) 2px;text-underline-offset:8px}
 /* 一行粉筆算式 */
 .tl-eq{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;text-decoration:none;color:inherit;font-size:19px;font-weight:700}
 .tl-eq i{font-style:normal;color:rgba(242,239,230,.6)}
-.tl-eq b{color:#F4D35E}
-.tl-eq small{flex-basis:100%;font-size:13px;color:#F4D35E;text-decoration:underline;text-underline-offset:4px}
+.tl-eq b{color:var(--chalk-y)}
+.tl-eq small{flex-basis:100%;font-size:13px;color:var(--chalk-y);text-decoration:underline;text-underline-offset:4px}
 .tl-hero h1{font-size:clamp(28px,5vw,40px);margin:8px 0 12px;line-height:1.25}
 .tl-hero p{max-width:620px;font-size:17px;line-height:1.8;opacity:.88;margin:0}
 .tl-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:rgba(242,239,230,.72)}
@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const h = hs[0]; if (!h) return;
     const days = Math.round((new Date(h.a) - new Date(today)) / 864e5), md = d => `${+d.slice(5, 7)}/${+d.slice(8)}`;
     const cc = document.getElementById('cb-count');
-    if (cc) { cc.innerHTML = days <= 0 ? `<small>現在是</small><b>${esc(h.n)}</b>連假中` : `<small>距離${esc(h.n)}連假還有</small><b>${days}</b>天`; cc.hidden = false; }
+    if (cc) { cc.innerHTML = days <= 0 ? `<small>現在是</small><b>${esc(h.n)}</b>連假中` : `<small>距離${esc(h.n)}連假還有</small><b>${days}</b>天`; cc.hidden = false; if (days > 0 && window.BBCountUp) BBCountUp(cc.querySelector('b')); }
     $('m-leave').innerHTML = `<div class="m-k">下個連假・${esc(h.n)}</div><div class="m-big">${days <= 0 ? '放假中' : days + '<small>天後</small>'}</div><div class="m-k">${md(h.a)}～${md(h.b)}</div>`;
   }).catch(() => {});
   // 按主題查：主題數

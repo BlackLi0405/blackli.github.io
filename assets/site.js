@@ -131,6 +131,48 @@
     // 文章工具列是後面才建的，等它出現再加
     setTimeout(() => { const bar = document.querySelector('.bb-tools'); if (bar) follow(colOf(location.pathname), bar); });
   });
+  /* ---------- 安靜的小動態（手機設定「減少動態效果」就全部不播） ---------- */
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 數字往上跳：從 0 跑到最後的數字，只跑一次
+  const countUp = el => {
+    if (!el || still() || el.dataset.counted) return; el.dataset.counted = '1';
+    const t = el.textContent.trim(); if (!/^[\d,]+$/.test(t)) return;
+    const to = +t.replace(/,/g, ''), comma = t.includes(','); if (!to || to > 1e7) return;
+    let st = 0; const step = ts => { st = st || ts; const p = Math.min(1, (ts - st) / 700), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+      el.textContent = comma ? v.toLocaleString('en-US') : String(v); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  window.BBCountUp = countUp;
+  // 按下去有反應：追蹤、釘選、收藏、粉筆分類這類「按一下切換」的按鈕，打勾時彈一下
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button[aria-pressed], .cb-ledge button'); if (!b || still()) return;
+    b.classList.remove('bb-pop'); void b.offsetWidth; b.classList.add('bb-pop');
+    setTimeout(() => b.classList.remove('bb-pop'), 450);
+  });
+  /* ---------- 文章最後：相關文章（同主題、或之前寫過的相關新聞） ---------- */
+  const related = () => {
+    if (!/\/reports\/[^/]+\.html$/.test(location.pathname)) return;
+    const main = document.querySelector('main'), h1 = document.querySelector('header h1'); if (!main || !h1) return;
+    const me = location.pathname.split('/').pop(), base = '../';
+    const grams = t => { const g = new Set(), x = t.replace(/[\s，。、：:？?！!「」『』（）()《》,.\-—…]/g, ''); for (let i = 0; i < x.length - 1; i++) g.add(x.slice(i, i + 2)); return g; };
+    const mine = new Set([...grams(h1.textContent), ...[...document.querySelectorAll('article h2, article.brief h3')].slice(0, 4).flatMap(h => [...grams(h.textContent)])]);
+    const COMMON = new Set(['美國', '台灣', '今天', '一週', '公司', '市場', '為什', '什麼', '怎麼']);
+    const pull = u => fetch(base + u, {cache: 'no-cache'}).then(r => r.ok ? r.text() : '').then(t => [...new DOMParser().parseFromString(t, 'text/html').querySelectorAll('a.card[href*="reports/"]')].flatMap(a => {
+      const href = a.getAttribute('href'), d = (href.match(/\d{4}-\d\d-\d\d/) || [''])[0], jump = ['#main', '#b1', '#b2'];
+      return [...a.querySelectorAll('li')].map((li, i) => { const sp = li.querySelector('span'); return {u: href.replace(/^reports\//, '') + (/reports\/\d{4}-/.test(href) && jump[i] ? jump[i] : ''), file: href.split('/').pop(), d, k: sp ? sp.textContent.trim() : '', t: li.textContent.replace(sp ? sp.textContent : '', '').trim()}; });
+    })).catch(() => []);
+    Promise.all(['index.html', 'weekly.html', 'deep.html', 'mind.html'].map(pull)).then(all => {
+      const seen = new Set(), list = all.flat().filter(x => x.t && x.file !== me && !seen.has(x.u) && seen.add(x.u));
+      const scored = list.map(x => { let n = 0; grams(x.t).forEach(g => { if (mine.has(g) && !COMMON.has(g)) n++; }); return {...x, n}; })
+        .filter(x => x.n >= 3).sort((a, b) => b.n - a.n || b.d.localeCompare(a.d)).slice(0, 3);
+      if (!scored.length) return;
+      const esc = t => t.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+      const box = document.createElement('section'); box.className = 'bb-related'; box.setAttribute('aria-labelledby', 'bb-rel-h');
+      box.innerHTML = `<h2 id="bb-rel-h">相關文章</h2><ul>${scored.map(x => `<li><a href="${esc(x.u)}"><span>${x.k ? esc(x.k) + '・' : ''}${x.d.slice(5).replace('-', '/')}</span>${esc(x.t)}</a></li>`).join('')}</ul>`;
+      main.appendChild(box);
+    });
+  };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', related) : related();
   window.BB = {store, today, streak, question, questionSrc, total: () => days.length, app: () => document.documentElement.dataset.bbPlatform};
   /* ---------- 裝到手機（App）：離線功能與安裝按鈕 ---------- */
   const me = document.currentScript && document.currentScript.src;
