@@ -71,7 +71,7 @@ a{color:inherit}
 .bb-tools button{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:6px 13px;border-radius:99px;cursor:pointer}
 .bb-tools button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .bb-tools button:hover{border-color:var(--ink)}
-body.bb-short main p:not(.lede):not(.src):not(.bb-keep),body.bb-short main ul:not(.bb-keep),body.bb-short main .tbl,body.bb-short main table,body.bb-short main .timeline,body.bb-short main details{display:none!important}
+body.bb-short main p:not(.lede):not(.src):not(.bb-keep):not(.bb-open),body.bb-short main ul:not(.bb-keep):not(.bb-open),body.bb-short main .tbl:not(.bb-open),body.bb-short main table:not(.bb-open table),body.bb-short main .timeline:not(.bb-open),body.bb-short main details:not(.bb-open){display:none!important}
 body.bb-short main .tldr,body.bb-short main .box,body.bb-short main .stats{display:block}
 body.bb-short main .stats{display:grid}
 .bb-short-note{display:none;background:var(--hl-soft);border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 18px;color:var(--ink)}
@@ -641,3 +641,29 @@ p.msg::before,p.dk-empty::before,p.none::before,#mt .empty::before,#fl .empty::b
 .bb-related a span{display:block;font-size:13px;font-weight:700;color:var(--hl-ink);margin-bottom:2px}
 .bb-related a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 @media print{.bb-related{display:none}}
+
+/* 30 秒版：每段一句重點，可單獨展開；結尾那段只留前兩句 */
+.bb-gist,.bb-more{display:none}
+body.bb-short .bb-gist{display:block;margin:0 0 26px}
+body.bb-short .bb-gist p,body.bb-short .bb-gist ul{margin:0 0 4px!important}
+body.bb-short .bb-gist ul{padding-left:1.2em}
+body.bb-short .bb-gist li{margin:2px 0}
+body.bb-short .bb-gist.bb-opened>p,body.bb-short .bb-gist.bb-opened>ul{display:none!important}
+body.bb-short .bb-more{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+body.bb-short .bb-box-rest:not(.bb-open){display:none}
+body.bb-short .bb-box-more{display:flex}
+
+/* 電腦版文章：內文靠左、右邊固定一欄本篇目錄 */
+.bb-side{display:none}
+@media (min-width:1180px){
+  body.bb-side-on header.hero .wrap,body.bb-side-on main.wrap,body.bb-side-on footer .wrap{margin-left:calc(50% - 508px);margin-right:auto}
+  body.bb-side-on nav.toc{display:none}
+  body.bb-side-on .bb-layer{display:none!important}
+  .bb-side{display:block;position:fixed;top:104px;left:calc(50% + 268px);width:240px;max-height:calc(100vh - 150px);overflow:auto;font-size:14px;z-index:5}
+  .bb-side .t{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--mute);margin:0 0 8px}
+  .bb-side ol{list-style:none;margin:0 0 24px;padding:0;border-left:1px solid var(--line)}
+  .bb-side a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--mute);text-decoration:none;line-height:1.45}
+  .bb-side a:hover{color:var(--ink)}
+  .bb-side a.on{color:var(--ink);border-left-color:var(--hl);font-weight:700}
+  .bb-side i{font-style:normal;font-size:12px;font-weight:700;margin-right:6px;color:var(--ink)}
+}

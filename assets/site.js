@@ -270,7 +270,7 @@
     paintSave();
     const main = document.querySelector('main');
     const note = document.createElement('p'); note.className = 'bb-short-note bb-keep';
-    note.textContent = '現在是 30 秒版：只顯示重點、數字和「這跟你有什麼關係」。想看完整內容，再按一次「30 秒版」。';
+    note.textContent = '現在是 30 秒版：每段只留一句重點。想細看哪一段，按那段的「看這段全文」；要回到完整文章，再按一次「30 秒版」。';
     main.prepend(note);
     const pref = store.get('read', {});
     if (location.hash === '#30s') pref.short = true; // 從首頁「30 秒看重點」進來：這次直接開 30 秒版，不改存下來的偏好
@@ -310,6 +310,95 @@
       }
     });
     window.addEventListener('pagehide', () => { try { speechSynthesis.cancel(); } catch (e) {} });
+
+    /* 30 秒版：每段留一句重點，想看哪段就單獨展開；結尾那段只留前兩句 */
+    const ENDS = '。！？', CLOSE = '」』）)';
+    const flat = t => (t || '').replace(/\s+/g, ' ').trim();
+    const sent1 = t => {
+      t = flat(t); let s = t;
+      for (let k = 0; k < t.length; k++) if (ENDS.includes(t[k]) && !CLOSE.includes(t[k + 1] || '')) { s = t.slice(0, k + 1); break; }
+      if (s.length > 90) { const j = s.indexOf('；'); if (j >= 20 && j <= 90) s = s.slice(0, j) + '。'; }
+      return s;
+    };
+    const clause = t => { t = flat(t); for (let k = 8; k < t.length; k++) if ('，；。：'.includes(t[k])) return t.slice(0, k); return t; };
+    const esc2 = s => s.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+    const gistOf = els => {
+      for (const el of els) {
+        if (el.matches('p') && !el.matches('.note,.src')) { const t = sent1(el.textContent); if (/[：:]$/.test(t) || t.length < 12) continue; return `<p class="bb-keep">${esc2(t)}</p>`; }
+        const rows = el.matches('.tbl,table') ? [...el.querySelectorAll('tr')].filter(r => r.querySelector('td')) : null;
+        if (rows && rows.length) return `<ul class="bb-keep">${rows.slice(0, 4).map(r => { const c = r.querySelectorAll('td');
+          return `<li><b>${esc2(flat(c[0].textContent))}</b>${c[1] ? '：' + esc2(clause(c[1].textContent)) : ''}</li>`; }).join('')}</ul>`;
+        if (el.matches('ul,ol') && !el.matches('.src')) return `<ul class="bb-keep">${[...el.children].slice(0, 4).map(li => {
+          const lead = li.querySelector(':scope > strong, :scope > b, :scope > time'); const rest = flat(li.textContent).slice(lead ? flat(lead.textContent).length : 0);
+          return `<li>${lead ? `<b>${esc2(flat(lead.textContent).replace(/[：:]$/, ''))}</b> ` : ''}${esc2(clause(rest.replace(/^[：:\s]+/, '')))}</li>`; }).join('')}</ul>`;
+      }
+      return '';
+    };
+    const secs = [];
+    const secHeads = [...main.querySelectorAll('article#main > h3, main > section > h2, main > section > h3, main > h2, main > h3, article.brief > h2')].filter(h => !h.matches('.sec')).filter(h => !/資料來源|^來源$/.test(flat(h.textContent)));
+    secHeads.forEach(h => {
+      const els = []; let n = h.nextElementSibling;
+      while (n && !n.matches('h2,h3,.box,.src,.bb-share-row,article,section,.bb-gist')) { els.push(n); n = n.nextElementSibling; }
+      const g = gistOf(els); if (!g || !els.length) return;
+      const box = document.createElement('div'); box.className = 'bb-gist';
+      box.innerHTML = g + '<button type="button" class="bb-more" aria-expanded="false">看這段全文</button>';
+      h.after(box); secs.push({h, els, box});
+      box.querySelector('.bb-more').addEventListener('click', e => {
+        const open = e.currentTarget.getAttribute('aria-expanded') !== 'true';
+        els.forEach(x => x.classList.toggle('bb-open', open)); box.classList.toggle('bb-opened', open);
+        const b = e.currentTarget; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '收起這段' : '看這段全文';
+        if (open) els[els.length - 1].after(b); else { box.appendChild(b); h.scrollIntoView({block: 'start'}); }
+      });
+    });
+    // 結尾「這跟你有什麼關係／接下來可以觀察」：30 秒版只留前兩句，其餘按「看完整」再展開
+    main.querySelectorAll('.box').forEach(bx => {
+      // 第一句夠長（40 字以上）就只留一句，否則留兩句
+      const walk = document.createTreeWalker(bx, NodeFilter.SHOW_TEXT); let node, cnt = 0, len = 0, cut = null;
+      while ((node = walk.nextNode())) {
+        if (node.parentElement.closest('strong,b') && cnt === 0 && len === 0) continue;
+        const t = node.data;
+        for (let k = 0; k < t.length; k++) { len++;
+          if (ENDS.includes(t[k]) && !CLOSE.includes(t[k + 1] || '') && (++cnt === 2 || len >= 40)) { cut = [node, k + 1]; break; } }
+        if (cut) break;
+      }
+      if (!cut) return;
+      const r = document.createRange(); r.setStart(cut[0], cut[1]); r.setEndAfter(bx.lastChild);
+      if (flat(r.toString()).length < 30) return;
+      const rest = document.createElement('span'); rest.className = 'bb-box-rest'; rest.appendChild(r.extractContents()); bx.appendChild(rest);
+      const more = document.createElement('button'); more.type = 'button'; more.className = 'bb-more bb-box-more'; more.textContent = '看完整';
+      more.setAttribute('aria-expanded', 'false'); bx.appendChild(more);
+      more.addEventListener('click', () => { const open = !rest.classList.contains('bb-open'); rest.classList.toggle('bb-open', open);
+        more.setAttribute('aria-expanded', String(open)); more.textContent = open ? '收起' : '看完整'; });
+    });
+
+    /* 電腦版：右邊放本篇目錄，讀到哪一段就亮哪一段 */
+    document.body.classList.add('bb-art');
+    {
+      const links = [];
+      const isNews = !!main.querySelector('article#main > h3');
+      if (isNews) {
+        main.querySelectorAll('article#main > h3').forEach((h, i) => { if (!h.id) h.id = 'sec-' + (i + 1);
+          const lab = h.querySelector('.lab'); links.push({id: h.id, html: lab ? `<i class="${lab.className.replace('lab', 'layer')}">${esc2(flat(lab.textContent))}</i>${esc2(flat(h.textContent).slice(flat(lab.textContent).length))}` : esc2(flat(h.textContent))}); });
+        const bx = main.querySelector('article#main > .box'); if (bx) { bx.id = bx.id || 'sec-you'; const s = bx.querySelector('strong'); links.push({id: bx.id, html: esc2(s ? flat(s.textContent) : '這跟你有什麼關係')}); }
+      }
+      const toc = document.querySelector('nav.toc');
+      const other = toc ? [...toc.querySelectorAll('a[href^="#"]')].map(a => ({id: a.getAttribute('href').slice(1), html: esc2(flat(a.textContent))})).filter(x => x.id && !links.some(l => l.id === x.id)) : [];
+      const plain = secHeads.filter(h => !h.closest('article.brief')).map((h, i) => { const sec = h.parentElement.matches('section[id]') ? h.parentElement : h; if (!sec.id) sec.id = 'sec-' + (i + 1); return {id: sec.id, html: esc2(flat(h.textContent))}; });
+      const list = isNews ? links : (other.length ? other : plain);
+      if (list.length > 2) {
+        const side = document.createElement('aside'); side.className = 'bb-side'; side.setAttribute('aria-label', '本篇目錄');
+        const ul = a => `<ol>${a.map(x => `<li><a href="#${x.id}">${x.html}</a></li>`).join('')}</ol>`;
+        side.innerHTML = `<p class="t">${isNews ? '這則拆解' : '本篇目錄'}</p>${ul(list)}` + (isNews && other.length ? `<p class="t">這一頁還有</p>${ul(other)}` : '');
+        document.body.appendChild(side); document.body.classList.add('bb-side-on');
+        const items = [...side.querySelectorAll('a')].map(a => [a, document.getElementById(a.getAttribute('href').slice(1))]).filter(x => x[1]);
+        // 目錄從內文開頭的高度開始，往下捲時停在選單下方
+        const mark = () => { const mid = innerHeight * 0.4; let cur = null, best = -Infinity;
+          side.style.top = Math.max(104, main.getBoundingClientRect().top + 40) + 'px';
+          for (const [a, el] of items) { const t = el.getBoundingClientRect().top; if (t < mid && t > best) { best = t; cur = a; } }
+          items.forEach(([a]) => a.classList.toggle('on', a === cur)); };
+        addEventListener('scroll', mark, {passive: true}); mark();
+      }
+    }
 
     /* 往下讀時：選單下方一條粉筆黃進度線；讀到四層的哪一層，左下角顯示「正在讀：事實」 */
     const sb = document.querySelector('.sb');
