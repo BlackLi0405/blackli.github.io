@@ -28,14 +28,14 @@
 .fx summary::after{content:"＋";margin-left:6px;color:var(--mute)}
 .fx details[open] summary::after{content:"－"}
 .fx details p{font-size:16px;line-height:1.9;margin:4px 0 10px}
-.fx .src{font-size:13.5px;color:var(--mute);margin:0}
+.fx .src{font-size:14px;color:var(--mute);margin:0}
 .fx .src a{color:inherit}
 /* 畫面 */
 .vz{background:var(--s1);border:1px solid var(--hair2);border-radius:16px;padding:clamp(20px,3vw,32px);min-height:260px;display:flex;flex-direction:column;justify-content:center}
 .vz .cap{font-size:14px;color:var(--mute);margin:18px 0 0;line-height:1.7}
 .vz .bar{margin:0 0 18px}
 .vz .bar .l{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;margin:0 0 6px}
-.vz .bar .l b{font-family:Inter,sans-serif;font-size:22px}
+.vz .bar .l b{font-family:Inter,sans-serif;font-size:21px}
 .vz .bar .t{height:22px;border-radius:6px;background:var(--s2);overflow:hidden}
 .vz .bar .t i{display:block;height:100%;width:0;border-radius:6px;background:var(--ink);opacity:.35;transition:width .9s cubic-bezier(.2,.7,.2,1)}
 .vz .bar.hl .t i{background:var(--hl);opacity:1}
@@ -49,7 +49,7 @@
 .vz .ga .pin b{display:block;font-family:Inter,sans-serif;font-size:26px;color:var(--hl-ink,var(--hl));line-height:1}
 .vz .ga .pin small{font-size:12px;color:var(--mute);font-weight:700}
 .vz .ga .pin:after{content:"";display:block;width:0;height:0;margin:4px auto 0;border:7px solid transparent;border-top-color:var(--hl)}
-.vz .ga .ends{position:absolute;left:0;right:0;top:100px;display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.vz .ga .ends{position:absolute;left:0;right:0;top:100px;display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
 .vz .tl{list-style:none;margin:0;padding:0;position:relative}
 .vz .tl:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--hair2)}
 .vz .tl li{position:relative;padding:0 0 18px 32px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
@@ -58,7 +58,7 @@
 .vz .tl li.hl:before{background:var(--hl);border-color:var(--hl)}
 .vz .tl b{display:block;font-family:Inter,"Noto Sans TC",sans-serif;font-size:15px;color:var(--mute)}
 .vz .tl li.hl b{color:var(--hl-ink,var(--hl))}
-.vz .tl span{font-size:16.5px;font-weight:700;line-height:1.6}
+.vz .tl span{font-size:17px;font-weight:700;line-height:1.6}
 .vz .ac{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-family:Inter,sans-serif}
 .vz .ac span{white-space:nowrap;font-size:clamp(20px,2.4vw,26px);font-weight:700;color:var(--mute);opacity:0;transition:opacity .5s}
 .vz .ac span b{font-size:clamp(48px,6vw,72px);font-weight:900;color:var(--hl-ink,var(--hl));margin-right:2px}
@@ -82,7 +82,7 @@
 .arc li{border-top:1px solid var(--hair);padding:12px 0}
 .arc a{color:var(--ink);text-decoration:none;font-weight:800}
 .arc a:hover{text-decoration:underline;text-underline-offset:4px}
-.arc p{margin:4px 0 0;font-size:14.5px;color:var(--mute);line-height:1.7}
+.arc p{margin:4px 0 0;font-size:15px;color:var(--mute);line-height:1.7}
 /* 右上角：讀到第幾則 */
 .fx-pos{position:fixed;right:16px;top:80px;z-index:20;font-family:Inter,sans-serif;font-weight:800;font-size:14px;background:var(--s2);border:1px solid var(--hair2);border-radius:999px;padding:6px 12px;opacity:0;transition:opacity .2s;pointer-events:none}
 .fx-pos.on{opacity:1}

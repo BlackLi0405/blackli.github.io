@@ -16,14 +16,14 @@
 .duo>.tp+.tp{border-left:1px solid var(--hair);padding-left:clamp(28px,4vw,56px)}
 .tp-h{display:flex;align-items:center;gap:10px;margin:0 0 4px}
 .tp-h i{width:10px;height:24px;border-radius:3px;background:var(--c);flex:none}
-.tp-h h2{font-size:clamp(24px,2.6vw,30px);font-weight:900;margin:0}
-.tp-d{color:var(--mute);font-size:14.5px;margin:0 0 22px;line-height:1.7;max-width:560px}
+.tp-h h2{font-size:clamp(24px,2.6vw,28px);font-weight:700;margin:0}
+.tp-d{color:var(--mute);font-size:15px;margin:0 0 22px;line-height:1.7;max-width:560px}
 .lead{display:block;text-decoration:none;color:var(--ink);border-top:4px solid var(--c);padding:16px 0 6px}
 .lead .m{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 8px;letter-spacing:.02em}
 .lead .m b{color:var(--c);font-weight:800;margin-right:8px}
 .lead h3{font-size:clamp(22px,2.6vw,30px);font-weight:900;line-height:1.4;margin:0 0 14px;letter-spacing:-.005em}
-.lead .ex{font-size:16.5px;line-height:1.85;color:var(--ink);border-left:2px solid var(--c);padding-left:14px;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:0}
-.lead .go{display:inline-block;margin-top:12px;font-weight:800;font-size:14.5px;color:var(--accent)}
+.lead .ex{font-size:17px;line-height:1.85;color:var(--ink);border-left:2px solid var(--c);padding-left:14px;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:0}
+.lead .go{display:inline-block;margin-top:12px;font-weight:800;font-size:15px;color:var(--accent)}
 .lead:hover h3{text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:5px;text-decoration-thickness:2px}
 .past{list-style:none;margin:14px 0 0;padding:0}
 .past li{border-top:1px solid var(--hair)}
@@ -38,7 +38,7 @@
 /* 深度拆解：獨佔一屏，主文大、右邊列更早的 */
 .solo{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
 .solo .lead h3{font-size:clamp(28px,4vw,46px);line-height:1.3}
-.solo .lead .ex{-webkit-line-clamp:5;font-size:18.5px;line-height:1.85}
+.solo .lead .ex{-webkit-line-clamp:5;font-size:19px;line-height:1.85}
 .solo .side{padding-top:20px}
 .solo .side h4{font-size:14px;font-weight:800;color:var(--mute);margin:20px 0 0;letter-spacing:.04em}
 .solo .side .past{margin-top:8px}
@@ -50,7 +50,7 @@
 @media (min-width:1320px){
   .rail{display:flex;flex-direction:column;gap:10px;position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:20;list-style:none;margin:0;padding:0}
   .rail{transition:opacity .25s}.rail.off{opacity:0;pointer-events:none}
-  .rail a{display:flex;align-items:center;justify-content:flex-end;gap:8px;text-decoration:none;font-size:12.5px;font-weight:700;color:var(--mute);opacity:.55;transition:opacity .2s,color .2s}
+  .rail a{display:flex;align-items:center;justify-content:flex-end;gap:8px;text-decoration:none;font-size:13px;font-weight:700;color:var(--mute);opacity:.55;transition:opacity .2s,color .2s}
   .rail a i{width:6px;height:6px;border-radius:50%;background:currentColor;transition:transform .2s}
   .rail a:hover,.rail a.on{opacity:1;color:var(--ink)}
   .rail a.on i{transform:scale(1.6);background:var(--hl)}
@@ -64,7 +64,7 @@
 .fq{list-style:none;margin:0;padding:0;max-width:900px;counter-reset:none}
 .fq li{border-top:1px solid var(--hair)}
 .fq a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:16px 0;color:var(--ink);text-decoration:none}
-.fq a span{font-family:Inter,sans-serif;font-weight:900;font-size:22px;color:var(--hl-ink)}
+.fq a span{font-family:Inter,sans-serif;font-weight:900;font-size:21px;color:var(--hl-ink)}
 .fq a b{font-size:clamp(18px,2vw,22px);font-weight:800;line-height:1.5}
 .fq a em{font-style:normal;font-size:13px;color:var(--mute);font-weight:700}
 .fq a:hover b{text-decoration:underline;text-decoration-color:var(--hl);text-underline-offset:5px}
@@ -73,7 +73,7 @@
 /* ===== 上方：左邊說明＋分類按鈕，右邊一塊可以玩的小黑板 ===== */
 .wk-top{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 .wk-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.wk-pills a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(242,239,230,.22);color:var(--chalk);text-decoration:none;font-weight:700;font-size:14.5px}
+.wk-pills a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(242,239,230,.22);color:var(--chalk);text-decoration:none;font-weight:700;font-size:15px}
 .wk-pills a small{font-size:12px;font-weight:700;color:rgba(242,239,230,.6)}
 .wk-pills a:hover{border-color:var(--hl);color:var(--hl)}
 .bd{display:none}
@@ -88,8 +88,8 @@
 .bd-ink.gone{opacity:0;filter:blur(3px)}
 .bd-list{list-style:none;margin:0;padding:0}
 .bd-list li{transform:rotate(var(--r,0deg))}
-.bd-list a{display:flex;gap:12px;align-items:baseline;min-height:36px;padding:3px 0;color:#F2EFE6;text-decoration:none;font-size:16.5px;font-weight:700;letter-spacing:.02em;text-shadow:0 0 1px rgba(242,239,230,.6),0 0 6px rgba(242,239,230,.12)}
-.bd-list a b{flex:none;font-size:12.5px;font-weight:700;color:var(--c,#F4D35E);min-width:4.4em}
+.bd-list a{display:flex;gap:12px;align-items:baseline;min-height:36px;padding:3px 0;color:#F2EFE6;text-decoration:none;font-size:17px;font-weight:700;letter-spacing:.02em;text-shadow:0 0 1px rgba(242,239,230,.6),0 0 6px rgba(242,239,230,.12)}
+.bd-list a b{flex:none;font-size:13px;font-weight:700;color:var(--c,#F4D35E);min-width:4.4em}
 .bd-list a span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .bd-list a:hover span{text-decoration:underline wavy rgba(244,211,94,.7) 1px;text-underline-offset:5px}
 .bd-q{font-size:21px;font-weight:700;line-height:1.5;margin:4px 0 16px;text-shadow:0 0 1px rgba(242,239,230,.6)}
@@ -118,7 +118,7 @@
 .think{border:1px dashed rgba(242,239,230,.28);border-radius:14px;padding:22px 24px;background:var(--s1,rgba(255,255,255,.03))}
 .think small{display:block;font-size:13px;font-weight:800;color:var(--hl-ink);letter-spacing:.06em;margin-bottom:8px}
 .think p{font-size:19px;font-weight:700;line-height:1.6;margin:0 0 14px}
-.think a{font-weight:800;color:var(--accent);font-size:14.5px}
+.think a{font-weight:800;color:var(--accent);font-size:15px}
 </style>
 <!-- SITE-HEAD:START -->
 <meta property="og:site_name" content="BlackLi Board">
