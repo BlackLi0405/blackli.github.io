@@ -554,3 +554,36 @@ header.cb h1{color:#F2EFE6}
 .hub .chalkboard h1 em,header.cb h1 em{font-style:normal!important;color:#F4D35E!important}
 /* 舊版頁面的大標題跟其他頁同大小 */
 header.cb .wrap > h1{font-size:clamp(28px,5vw,40px)!important;line-height:1.25!important;margin:6px 0 10px}
+
+/* ===== 按鈕：全站只用三種 =====
+   1. 主要按鈕（實心黃）：一頁裡最重要的那個動作，例如「開始」「寫進小本子」「排出我的行程」
+   2. 次要按鈕（細框）：追蹤、釘選、匯出、分享篩選、對調這類
+   3. 文字按鈕（只有底線）：文章上方的工具列、「分享這則」——樣式在別處，這裡不動
+   選項／篩選（全部、2026 年、實領薪水…）用次要按鈕的樣子，選到的那個變實心。 */
+.btn,.btn2,.demo button,.mo-act .main,button.qz-go{
+  display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px!important;
+  border:1.5px solid var(--hl)!important;border-radius:999px!important;background:var(--hl)!important;color:#1A2C23!important;
+  font:inherit;font-size:15px!important;font-weight:700!important;cursor:pointer;text-decoration:none}
+.btn:hover,.btn2:hover,.demo button:hover,.mo-act .main:hover,button.qz-go:hover{filter:brightness(1.06)}
+.btn.wide{width:100%;min-height:52px;font-size:16px!important}
+.btn.ghost,.bb-pin,.bb-follow:not(.bb-tools .bb-follow),.x,.mo-act button:not(.main),.swap,a.map,.qz .op button{
+  display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px!important;
+  border:1.5px solid var(--line)!important;border-radius:999px!important;background:transparent!important;color:var(--ink)!important;
+  font:inherit;font-size:14px!important;font-weight:700!important;cursor:pointer;text-decoration:none;opacity:1}
+.btn.ghost:hover,.bb-pin:hover,.bb-follow:not(.bb-tools .bb-follow):hover,.x:hover,.mo-act button:not(.main):hover,.swap:hover,a.map:hover,.qz .op button:hover{border-color:var(--ink)!important}
+.bb-pin[aria-pressed="true"],.bb-follow[aria-pressed="true"]:not(.bb-tools .bb-follow),.x[aria-expanded="true"]{background:var(--hl)!important;border-color:var(--hl)!important;color:#1A2C23!important}
+/* 黑板上的次要按鈕：框用粉筆色 */
+.chalkboard .bb-pin,.chalkboard .bb-follow,header.cb .bb-pin{border-color:rgba(242,239,230,.5)!important;color:#F2EFE6!important}
+/* 選項、篩選：全部圓角 */
+.subnav a,.tabs button,.py-tabs button,.tl-seg button,.seg button,.flt button,.chips button{border-radius:999px!important}
+
+/* ===== 卡片圓角：外層卡片 16、卡片裡的小格 12 ===== */
+.bt,.qz,.dk-card,.mt a{border-radius:16px}
+.mini,.qz-opts button,.pick{border-radius:12px!important}
+/* 下拉選單和輸入框旁的小按鈕：手指好按（至少 44 高） */
+select{min-height:44px}
+#geo{min-height:44px;border-radius:999px!important;padding:0 14px!important;font-weight:700}
+/* iPhone 的下拉選單不吃高度設定：改成自己畫，右邊加一個小箭頭 */
+.inp select,.frow select,.fl-row select,select.sel{-webkit-appearance:none;appearance:none;height:44px;padding-right:26px!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A9B6AC' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 6px center!important}
