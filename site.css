@@ -537,3 +537,20 @@ h1 + .bb-follow{margin:4px 0 12px}
     radial-gradient(ellipse 50% 26% at 82% 82%,rgba(242,239,230,.04),transparent 70%)}
   .hub .chalkboard > *{position:relative;z-index:1}
 }
+
+/* ===== 每頁最上方的黑板區：全站同一套 ===== */
+/* 舊版頁面（休假中心、出遊、排行程、理財、深度拆解列表）的頁首也變成黑板 */
+header.cb{position:relative;background:var(--board);color:#F2EFE6;border-top:5px solid #6b4325!important;border-bottom:0!important;padding-bottom:0!important;
+  --ink:#F2EFE6;--ink2:#D5DCD3;--mute:#A9B6AC;--line:rgba(242,239,230,.18);--panel:rgba(255,255,255,.05);--panel2:rgba(255,255,255,.08);
+  --gold:#F4D35E;--accent:#F4D35E;--on-accent:#1A2C23;--hl:#F4D35E;--hl-ink:#F4D35E;--hl-soft:rgba(244,211,94,.16)}
+:root:not([data-theme="light"]) header.cb{background:#0F1E17}
+header.cb > .wrap{padding-bottom:clamp(28px,4vw,44px)}
+header.cb h1{color:#F2EFE6}
+.cb-ledge .wrap{display:none}
+@media (min-width:980px){.cb-ledge .wrap{display:flex;align-items:center;gap:12px;min-height:48px}}
+/* 大標題上面那行小字：黃色、小、加粗 */
+.hub .chalkboard .kick,header.cb .kicker{display:block;font-size:13px!important;font-weight:800!important;color:#F4D35E!important;letter-spacing:.06em!important;opacity:1!important;margin:0 0 6px}
+/* 大標題裡的強調字：黃色正體（中文不用斜體） */
+.hub .chalkboard h1 em,header.cb h1 em{font-style:normal!important;color:#F4D35E!important}
+/* 舊版頁面的大標題跟其他頁同大小 */
+header.cb .wrap > h1{font-size:clamp(28px,5vw,40px)!important;line-height:1.25!important;margin:6px 0 10px}
