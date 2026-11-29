@@ -99,8 +99,12 @@
 .bd-dust span{background:var(--on-hl);color:var(--chalk);font-size:14px;font-weight:700;padding:6px 12px;border-radius:6px}
 .bd-more{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--chalk-y)}
 .chalkboard.wk-hero{position:relative;padding-bottom:0!important}
-.bd-ledge{display:none}
-@media (min-width:980px){.bd-ledge{display:block;margin-top:34px;background:linear-gradient(var(--wood),var(--wood-dark));box-shadow:0 -1px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.12)}}
+/* 手機：專欄說明不放（下面的按鈕已寫出哪天更新），黑板一進來就看到各專欄 */
+@media (max-width:979px){.bd-desc{display:none}}
+/* 手機：只留一條咖啡色木條（右邊的黑板和板擦只在電腦版，說明和按鈕也就不用） */
+.bd-ledge{display:block;margin-top:0;height:12px;background:linear-gradient(var(--wood),var(--wood-dark));box-shadow:0 -1px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.12)}
+.bd-ledge .w{display:none!important}
+@media (min-width:980px){.bd-ledge{margin-top:0;height:auto}.bd-ledge .w{display:flex!important}}
 .bd-tray{display:flex;align-items:center;gap:14px;min-height:46px}
 .bd-tray button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;background:none;border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:700;color:var(--chalk);border-radius:8px}
 .bd-tray button:hover{background:rgba(255,255,255,.08)}
@@ -150,7 +154,7 @@
 <section class="chalkboard cb wk-hero"><div class="w ph wk-top">
   <div>
     <h1>專欄</h1>
-    <p>每週一早上整理生活、科技、社會、身心各一篇：挑出這一週最值得弄懂的事，分清楚事實、觀點、立場與利益，最後告訴你它和你有什麼關係。週四有一篇深度拆解，週六有 5 則冷知識。</p>
+    <p class="bd-desc">每週一早上整理生活、科技、社會、身心各一篇：挑出這一週最值得弄懂的事，分清楚事實、觀點、立場與利益，最後告訴你它和你有什麼關係。週四有一篇深度拆解，週六有 5 則冷知識。</p>
     <nav class="wk-pills" aria-label="專欄"><a href="#deep">深度拆解<small>週四</small></a><a href="#life">生活<small>週一</small></a><a href="#mind">身心<small>週一</small></a><a href="#tech">科技<small>週一</small></a><a href="#society">社會<small>週一</small></a><a href="#facts">冷知識<small>週六</small></a></nav>
   </div>
   <div class="bd" aria-label="這週的黑板">
