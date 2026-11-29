@@ -525,3 +525,15 @@ h1 + .bb-follow{margin:4px 0 12px}
 /* 手機：六個按鈕排成一排，平均分開 */
 @media (max-width:620px){.bb-tools{flex-wrap:nowrap;justify-content:space-between;gap:4px 8px}.bb-tools button{white-space:nowrap;font-size:14.5px}}
 @media (max-width:380px){.bb-tools{gap:4px}.bb-tools button{font-size:13px}}
+
+/* 手機：捲動時黑板上的字會一閃一閃變白變暗。
+   原因是 iPhone Safari 捲動時要一直重畫「半透明模糊的頂部選單」和「用濾鏡算出來的粉筆灰顆粒」。
+   手機上改成實心的頂部選單，粉筆灰只留淡淡的擦痕，不再即時算顆粒。 */
+@media (max-width:760px){
+  .sb{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper)}
+  .hub .chalkboard{isolation:auto}
+  .hub .chalkboard::before{z-index:0;background:
+    radial-gradient(ellipse 60% 30% at 18% 18%,rgba(242,239,230,.06),transparent 70%),
+    radial-gradient(ellipse 50% 26% at 82% 82%,rgba(242,239,230,.04),transparent 70%)}
+  .hub .chalkboard > *{position:relative;z-index:1}
+}
