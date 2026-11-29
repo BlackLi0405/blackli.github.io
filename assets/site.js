@@ -82,6 +82,52 @@
   const pickQ = (d = today()) => { const n = Math.floor(new Date(d + 'T12:00:00+08:00').getTime() / 864e5); return QUESTIONS[((n % QUESTIONS.length) + QUESTIONS.length) % QUESTIONS.length]; };
   const question = d => pickQ(d)[0];
   const questionSrc = d => pickQ(d)[1];
+  /* ---------- 我的黑板：釘選工具、追蹤專欄（只存在讀者自己的瀏覽器） ---------- */
+  const TOOLS = [
+    ['pay.html', '上班算一算', '實領薪水、加班費、資遣費'], ['leave.html', '休假中心', '連假倒數、特休、請假扣薪'],
+    ['memo.html', '工作便條', '想到就記，下班一鍵整理'], ['guide.html', '按主題查', '失業、報稅、租屋、生小孩'],
+    ['drinks.html', '飲料新品', '手搖飲新品和優惠'], ['travel.html', '出遊情報', '展覽、演出、節慶'],
+    ['trip.html', '幫我排行程', '依預算和心情排一天'], ['calc.html', '理財小工具', '財務健檢、定期定額、匯率'],
+    ['skills.html', '通用技能', '做哪一行都用得到'], ['career.html', '專業技能', '各行業要會什麼、考哪些證照']
+  ];
+  const COLS = [
+    ['brief', '財經早報', '新聞'], ['world', '國際早報', '新聞'], ['close', '台股盤後', '新聞'], ['pre', '美股盤前', '新聞'],
+    ['deep', '深度拆解', '專欄'], ['life', '生活', '專欄'], ['mind', '身心', '專欄'], ['tech', '科技', '專欄'], ['society', '社會', '專欄'], ['facts', '冷知識', '專欄']
+  ];
+  const colOf = u => { const m = String(u).match(/reports\/(close|pre|world|deep|life|mind|tech|society|fun)-/);
+    return m ? (m[1] === 'fun' ? 'facts' : m[1]) : /reports\/\d{4}-\d\d-\d\d\.html/.test(u) ? 'brief' : /facts\.html/.test(u) ? 'facts' : ''; };
+  const toggle = (k, v) => { const L = store.get(k, []), on = !L.includes(v); store.set(k, on ? [...L, v] : L.filter(x => x !== v)); paintMine(); return on; };
+  const pinned = h => store.get('pins', []).includes(h), followed = c => store.get('follow', []).includes(c);
+  // 選單上「我的黑板」的小數字：追蹤的專欄裡還沒讀的新文章（清單是上次打開我的黑板時記下的）
+  const paintMine = () => {
+    const seen = store.get('seen', []), fv = store.get('factsVisit', '');
+    const n = store.get('boardLatest', []).filter(x => followed(x.c) && (x.c === 'facts' ? x.d > fv : !seen.includes(x.u))).length;
+    document.querySelectorAll('.sb-my i').forEach(i => { i.textContent = n; i.hidden = !n; });
+  };
+  window.BBMine = {TOOLS, COLS, colOf, toggle, pinned, followed, paint: paintMine};
+  document.addEventListener('DOMContentLoaded', () => {
+    paintMine();
+    const here = location.pathname.split('/').pop() || 'index.html';
+    if (here === 'facts.html') { store.set('factsVisit', new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10)); paintMine(); }
+    // 工具頁：標題下面放「釘到我的黑板」
+    const tool = TOOLS.find(t => t[0] === here), h1 = document.querySelector('main h1, .chalkboard h1, h1');
+    if (tool && h1) {
+      const b = Object.assign(document.createElement('button'), {type: 'button', className: 'bb-pin'});
+      const paint = () => { const on = pinned(tool[0]); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '已釘在我的黑板' : '釘到我的黑板'; };
+      b.addEventListener('click', () => { toggle('pins', tool[0]); paint(); }); paint(); h1.after(b);
+    }
+    // 專欄頁每一區的標題旁、文章工具列：「追蹤」
+    const follow = (c, where, how = 'append') => {
+      const col = COLS.find(x => x[0] === c); if (!col || !where) return;
+      const b = Object.assign(document.createElement('button'), {type: 'button', className: 'bb-follow'});
+      const paint = () => { const on = followed(c); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? `已追蹤${col[1]}` : `追蹤${col[1]}`; };
+      b.addEventListener('click', () => { toggle('follow', c); paint(); }); paint(); where[how](b);
+    };
+    if (here === 'weekly.html') document.querySelectorAll('.tp[id] > .tp-h, .tp[id] .tp-h').forEach(h => follow(h.closest('.tp').id, h));
+    if (here === 'facts.html') follow('facts', document.querySelector('.chalkboard h1, main h1'), 'after');
+    // 文章工具列是後面才建的，等它出現再加
+    setTimeout(() => { const bar = document.querySelector('.bb-tools'); if (bar) follow(colOf(location.pathname), bar); });
+  });
   window.BB = {store, today, streak, question, questionSrc, total: () => days.length, app: () => document.documentElement.dataset.bbPlatform};
   /* ---------- 裝到手機（App）：離線功能與安裝按鈕 ---------- */
   const me = document.currentScript && document.currentScript.src;

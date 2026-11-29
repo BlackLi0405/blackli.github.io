@@ -3,22 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>我的收藏｜BlackLi Board</title>
-<meta name="description" content="在文章上按「收藏」的文章都在這裡，只存在你自己的手機或電腦上。">
+<title>我的黑板｜BlackLi Board</title>
+<meta name="description" content="釘選的工具、追蹤的專欄、收藏的文章，都在你自己的這塊黑板上。">
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-.svl{list-style:none;margin:0;padding:0;max-width:760px}
+.svl{list-style:none;margin:0;padding:0}
 .svl li{display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--line);padding:14px 0}
 .svl a{flex:1;min-width:0;text-decoration:none;color:var(--ink)}
-.svl h3{font-size:19px;font-weight:700;line-height:1.45;margin:0 0 3px}
+.svl h3{font-size:18px;font-weight:700;line-height:1.45;margin:0 0 3px}
 .svl a:hover h3{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 .svl p{margin:0;font-size:14px;color:var(--mute)}
-.svl button{flex:none;font:inherit;font-size:14px;font-weight:700;color:var(--mute);background:none;border:1.5px solid var(--line);border-radius:99px;padding:4px 12px;cursor:pointer;margin-top:2px}
-.svl button:hover{color:var(--ink);border-color:var(--ink)}
-.empty{max-width:640px;font-size:17px;color:var(--ink2)}
+.x{flex:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--mute);background:none;border:1.5px solid var(--line);border-radius:99px;min-height:40px;padding:0 14px;cursor:pointer}
+.x:hover{color:var(--ink);border-color:var(--ink)}
+.empty{font-size:16px;line-height:1.75;color:var(--ink2);margin:6px 0 0}
 .empty b{color:var(--ink)}
-.fine{font-size:14px;color:var(--mute);border-top:1px dashed var(--line);padding-top:14px;margin-top:22px;max-width:760px}
+.fine{font-size:14px;color:var(--mute);border-top:1px dashed var(--line);padding-top:14px;margin-top:40px}
+.mb{display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
+@media (min-width:980px){.mb{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px}.mb .full{grid-column:1/-1}}
+.mb-h{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:14px}
+.mb-h h2{margin:0;font-size:22px;font-weight:700}
+.mb-h small{font-size:13px;color:var(--mute);font-weight:700}
+.mb-h .x{margin-left:auto}
+.mb-h .x[aria-expanded="true"]{background:var(--hl);border-color:var(--hl);color:#1A2C23}
+.mt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+@media (max-width:420px){.mt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mt a{display:flex;flex-direction:column;gap:4px;min-height:96px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none}
+.mt a:hover{border-color:var(--hl)}
+.mt b{font-size:16.5px}
+.mt span{font-size:13px;color:var(--mute);line-height:1.5}
+.mt em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--hl-ink);margin-top:auto}
+.pick{display:flex;flex-wrap:wrap;gap:8px;padding:14px;margin-bottom:16px;border:1.5px dashed var(--line);border-radius:12px}
+.pick[hidden]{display:none}
+.pick p{flex-basis:100%;margin:0 0 4px;font-size:13.5px;color:var(--mute)}
+.pick button{min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:99px;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.pick button::before{content:"＋ "}
+.pick button[aria-pressed="true"]{background:var(--hl);border-color:var(--hl);color:#1A2C23}
+.pick button[aria-pressed="true"]::before{content:"✓ "}
+.pick small{flex-basis:100%;height:0}
+.fl{list-style:none;margin:0;padding:0}
+.fl li{border-bottom:1px solid var(--line)}
+.fl a{display:block;padding:13px 0;text-decoration:none;color:var(--ink)}
+.fl .fk{font-size:13px;font-weight:700;color:var(--mute)}
+.fl .fk b{color:var(--hl-ink);margin-right:8px}
+.fl .new{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--hl);color:#1A2C23;font-size:12px;font-weight:700}
+.fl h3{margin:4px 0 0;font-size:17.5px;line-height:1.5;font-weight:700}
+.fl a:hover h3{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.fl li.read h3{color:var(--ink2);font-weight:500}
 </style>
 <!-- SITE-HEAD:START -->
 <meta property="og:site_name" content="BlackLi Board">
@@ -27,8 +58,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="我的收藏｜BlackLi Board">
-<meta property="og:description" content="在文章上按「收藏」的文章都在這裡，只存在你自己的手機或電腦上。">
+<meta property="og:title" content="我的黑板｜BlackLi Board">
+<meta property="og:description" content="釘選的工具、追蹤的專欄、收藏的文章，都在你自己的這塊黑板上。">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <script>(function(){var t="dark";try{t=localStorage.getItem("bb-theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t})();</script>
 <meta name="theme-color" content="#1A2C23">
@@ -45,34 +76,114 @@
 </head>
 <body class="hub">
 <!-- SITE-NAV:START -->
-<div class="sb"><div class="sb-in"><a class="sb-logo" href="index.html" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="index.html" aria-current="page">今天</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a></nav><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="index.html" aria-current="page">今天<small>今日拆解・小考・今日一問</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・今日小考</small></a><a href="weekly.html">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
+<div class="sb"><div class="sb-in"><a class="sb-logo" href="index.html" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="index.html">今天</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a></nav><a class="sb-my" href="saved.html" aria-current="page" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="index.html">今天<small>今日拆解・小考・今日一問</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・今日小考</small></a><a href="weekly.html">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
 <!-- SITE-NAV:END -->
-<section class="chalkboard"><div class="w ph">
-  <div class="kick">我的收藏</div>
-  <h1>留著<em>之後再看</em></h1>
-  <p>在文章上方按「收藏」，就會放到這裡。</p>
-</div></section>
-<main><div class="w sec" id="sv"></div></main>
+<section class="chalkboard cb"><div class="w ph">
+  <div class="kick">我的黑板</div>
+  <h1>這塊黑板，<em>只寫你在意的</em></h1>
+  <p>常用的工具釘上來，喜歡的專欄追蹤起來，有新文章會標「新」。想留著的文章也在這裡。</p>
+</div>
+<div class="cb-ledge" aria-hidden="true"><div class="w"><span class="sp"></span><span class="cb-stick"></span><span class="cb-stick y"></span><span class="cb-stick b"></span></div></div>
+</section>
+<main><div class="w sec">
+<div class="mb">
+  <section id="tools" aria-labelledby="h-tools">
+    <div class="mb-h"><h2 id="h-tools">我的工具</h2><small id="n-tools"></small><button type="button" class="x" data-pick="p-tools" data-label="＋ 釘工具" aria-expanded="false">＋ 釘工具</button></div>
+    <div class="pick" id="p-tools" hidden></div>
+    <div id="mt"></div>
+  </section>
+  <section id="follow" aria-labelledby="h-follow">
+    <div class="mb-h"><h2 id="h-follow">追蹤的專欄</h2><small id="n-follow"></small><button type="button" class="x" data-pick="p-follow" data-label="＋ 追蹤" aria-expanded="false">＋ 追蹤</button></div>
+    <div class="pick" id="p-follow" hidden></div>
+    <div id="fl"></div>
+  </section>
+  <section class="full" id="saved" aria-labelledby="h-saved">
+    <div class="mb-h"><h2 id="h-saved">收藏的文章</h2><small id="n-saved"></small></div>
+    <div id="sv"></div>
+  </section>
+</div>
+<p class="fine">這塊黑板只存在這支手機或這台電腦的瀏覽器裡，不用註冊，網站也收不到。換裝置看不到；清除瀏覽器資料也會一起清掉。</p>
+</div></main>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const box = document.getElementById('sv');
+  if (!window.BB || !window.BBMine) return;
+  const {store} = BB, M = BBMine, $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  const get = () => window.BB ? BB.store.get('saved', []) : [];
-  const kind = u => /\/close-/.test(u) ? '台股盤後' : /\/pre-/.test(u) ? '美股盤前' : /\/world-/.test(u) ? '國際早報' : /\/deep-/.test(u) ? '深度拆解'
-    : /\/(life|tech|society|mind)-/.test(u) ? '專欄' : /\/fun-/.test(u) ? '冷知識' : '財經早報';
   const day = s => s ? s.replace(/-/g, '.') : '';
-  const paint = () => {
-    const L = get();
-    box.innerHTML = L.length
-      ? `<ul class="svl">${L.map(x => { const d = (x.u.match(/\d{4}-\d{2}-\d{2}/) || [''])[0];
-          return `<li><a href="${esc(x.u)}"><h3>${esc(x.t)}</h3><p>${kind(x.u)}${d ? '・' + day(d) : ''}　收藏於 ${day(x.at)}</p></a><button type="button" data-u="${esc(x.u)}">移除</button></li>`; }).join('')}</ul>
-         <p class="fine">收藏只存在這支手機或這台電腦的瀏覽器裡，換裝置看不到；清除瀏覽器資料也會一起清掉。</p>`
-      : '<p class="empty">還沒有收藏的文章。打開任何一篇文章，在標題下方按<b>「收藏」</b>，之後就能在這裡找到。首頁日期旁的「我的收藏」也會連到這裡。</p>';
+  const colName = c => (M.COLS.find(x => x[0] === c) || [, ''])[1];
+
+  /* 挑選清單（釘工具／追蹤） */
+  const pickers = () => {
+    $('p-tools').innerHTML = '<p>點一下釘上去，再點一下拿掉。</p>' + M.TOOLS.map(t => `<button type="button" data-k="pins" data-v="${t[0]}" aria-pressed="${M.pinned(t[0])}">${t[1]}</button>`).join('');
+    $('p-follow').innerHTML = '<p>追蹤之後，每次打開這裡都會看到最新一篇。</p>' + M.COLS.map((c, i) => (i && M.COLS[i - 1][2] !== c[2] ? '<small></small>' : '') +
+      `<button type="button" data-k="follow" data-v="${c[0]}" aria-pressed="${M.followed(c[0])}">${c[1]}</button>`).join('');
   };
-  box.addEventListener('click', e => { const b = e.target.closest('button[data-u]'); if (!b) return;
-    BB.store.set('saved', get().filter(x => x.u !== b.dataset.u)); paint(); });
-  addEventListener('pageshow', e => { if (e.persisted) paint(); });
-  paint();
+  document.addEventListener('click', e => {
+    const o = e.target.closest('[data-pick]');
+    if (o) { const p = $(o.dataset.pick), open = p.hidden; p.hidden = !open; o.setAttribute('aria-expanded', String(open)); o.textContent = open ? '完成' : o.dataset.label; return; }
+    const b = e.target.closest('.pick button[data-k]');
+    if (b) { const on = M.toggle(b.dataset.k, b.dataset.v); b.setAttribute('aria-pressed', String(on)); b.dataset.k === 'pins' ? tools() : follow(); return; }
+    const r = e.target.closest('button[data-u]');
+    if (r) { store.set('saved', store.get('saved', []).filter(x => x.u !== r.dataset.u)); saved(); }
+  });
+
+  /* 我的工具 */
+  let leave = '';
+  const tools = () => {
+    const L = store.get('pins', []).map(h => M.TOOLS.find(t => t[0] === h)).filter(Boolean);
+    $('n-tools').textContent = L.length ? `${L.length} 個` : '';
+    $('mt').innerHTML = L.length
+      ? `<div class="mt">${L.map(t => `<a href="${t[0]}"><b>${t[1]}</b><span>${t[2]}</span>${t[0] === 'leave.html' && leave ? `<em>${esc(leave)}</em>` : ''}</a>`).join('')}</div>`
+      : '<p class="empty">還沒有釘工具。按右上角<b>「＋ 釘工具」</b>，或在任何工具頁的標題下按<b>「釘到我的黑板」</b>。</p>';
+  };
+  // 休假中心釘上來的話，直接顯示下個連假還有幾天
+  const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+  fetch('leave.html', {cache: 'no-cache'}).then(r => r.ok ? r.text() : '').then(t => {
+    const h = [...t.matchAll(/\['(\d{4}-\d\d-\d\d)','(\d{4}-\d\d-\d\d)','([^']+)'/g)].map(m => ({a: m[1], b: m[2], n: m[3]})).filter(h => h.b >= today).sort((x, y) => x.a.localeCompare(y.a))[0];
+    if (!h) return; const d = Math.round((new Date(h.a) - new Date(today)) / 864e5);
+    leave = d <= 0 ? `${h.n}連假中` : `${h.n}連假：還有 ${d} 天`; tools();
+  }).catch(() => {});
+
+  /* 追蹤的專欄：從各列表頁抓每個專欄最新一篇 */
+  let latest = null;
+  const pull = u => fetch(u, {cache: 'no-cache'}).then(r => r.ok ? r.text() : '').then(t => [...new DOMParser().parseFromString(t, 'text/html').querySelectorAll('a.card[href*="reports/"]')].map(a => {
+    const h = a.getAttribute('href'), li = a.querySelector('li'), sp = li && li.querySelector('span');
+    return {u: h, c: M.colOf(h), d: (h.match(/\d{4}-\d\d-\d\d/) || [''])[0], t: li ? li.textContent.replace(sp ? sp.textContent : '', '').trim() : ''};
+  })).catch(() => []);
+  const facts = fetch('data/facts.json', {cache: 'no-cache'}).then(r => r.json()).then(j => {
+    const w = (j.weeks || [])[0]; if (!w) return [];
+    const q = (w.items || [])[0];
+    return [{u: 'facts.html', c: 'facts', d: w.date, t: q ? `${q.q}（還有 ${w.items.length - 1} 則）` : w.title}];
+  }).catch(() => []);
+  Promise.all([pull('index.html'), pull('weekly.html'), pull('deep.html'), pull('mind.html'), facts]).then(all => {
+    const by = {};
+    all.flat().forEach(x => { if (x.c && x.t && (!by[x.c] || x.d > by[x.c].d)) by[x.c] = x; });
+    latest = by; store.set('boardLatest', Object.values(by).map(x => ({u: x.u, c: x.c, d: x.d}))); follow();
+  });
+  const follow = () => {
+    const F = M.COLS.map(c => c[0]).filter(M.followed);
+    $('n-follow').textContent = F.length ? `${F.length} 個` : '';
+    M.paint();
+    if (!F.length) { $('fl').innerHTML = '<p class="empty">還沒有追蹤。按右上角<b>「＋ 追蹤」</b>，或在專欄頁、文章上方按<b>「追蹤」</b>。</p>'; return; }
+    if (!latest) { $('fl').innerHTML = '<p class="empty">載入最新文章中…</p>'; return; }
+    const seen = store.get('seen', []), fv = store.get('factsVisit', '');
+    const rows = F.map(c => latest[c]).filter(Boolean).sort((a, b) => b.d.localeCompare(a.d));
+    $('fl').innerHTML = `<ul class="fl">${rows.map(x => { const isNew = x.c === 'facts' ? x.d > fv : !seen.includes(x.u);
+      return `<li class="${isNew ? '' : 'read'}"><a href="${esc(x.u)}"><span class="fk"><b>${colName(x.c)}</b>${day(x.d)}${isNew ? '<span class="new">新</span>' : '・讀過了'}</span><h3>${esc(x.t)}</h3></a></li>`; }).join('')}</ul>`;
+  };
+
+  /* 收藏的文章 */
+  const saved = () => {
+    const L = store.get('saved', []);
+    $('n-saved').textContent = L.length ? `${L.length} 篇` : '';
+    $('sv').innerHTML = L.length
+      ? `<ul class="svl">${L.map(x => { const d = (x.u.match(/\d{4}-\d{2}-\d{2}/) || [''])[0];
+          return `<li><a href="${esc(x.u)}"><h3>${esc(x.t)}</h3><p>${colName(M.colOf(x.u)) || '文章'}${d ? '・' + day(d) : ''}　收藏於 ${day(x.at)}</p></a><button type="button" class="x" data-u="${esc(x.u)}">移除</button></li>`; }).join('')}</ul>`
+      : '<p class="empty">還沒有收藏的文章。打開任何一篇文章，在標題下方按<b>「收藏」</b>，之後就能在這裡找到。</p>';
+  };
+  const all = () => { pickers(); tools(); follow(); saved(); };
+  all();
+  addEventListener('pageshow', e => { if (e.persisted) all(); });
 });
 </script>
 <!-- SITE-FOOT:START -->

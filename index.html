@@ -192,9 +192,8 @@
 .duty{display:none}
 @media (min-width:861px){
   .side-col .duty:not([hidden]){display:block;margin:0 0 18px 32px}
-  /* 黑板右上角已經寫了日期和下一份，日期列只留「我的收藏」 */
-  .dateline:has(~ .chalkboard #duty:not([hidden])) #dl,.dateline:has(~ .chalkboard #duty:not([hidden])) .sched{display:none}
-  .dateline:has(~ .chalkboard #duty:not([hidden])) .w{justify-content:flex-end}
+  /* 黑板右上角已經寫了日期和下一份，電腦版不用再多一條日期列 */
+  .dateline:has(~ .chalkboard #duty:not([hidden])){display:none}
   .duty b{display:block;font-size:22px;font-weight:700;letter-spacing:.04em}
   .duty span{display:block;margin-top:6px;font-size:14px;font-weight:700;color:rgba(242,239,230,.8)}
   .duty span em{font-style:normal;color:#F4D35E}
@@ -223,9 +222,9 @@
 </head>
 <body class="hub">
 <!-- SITE-NAV:START -->
-<div class="sb"><div class="sb-in"><a class="sb-logo" href="index.html" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="index.html" aria-current="page">今天</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a></nav><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="index.html" aria-current="page">今天<small>今日拆解・小考・今日一問</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・今日小考</small></a><a href="weekly.html">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
+<div class="sb"><div class="sb-in"><a class="sb-logo" href="index.html" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="index.html" aria-current="page">今天</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a></nav><a class="sb-my" href="saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="index.html" aria-current="page">今天<small>今日拆解・小考・今日一問</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・今日小考</small></a><a href="weekly.html">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
 <!-- SITE-NAV:END -->
-<div class="dateline"><div class="w"><span id="dl"></span><span class="dl-r"><span class="sched">財經・國際 07:00　盤後 16:30　盤前 20:00</span><a class="sv" id="sv" href="saved.html">我的收藏</a></span></div></div>
+<div class="dateline"><div class="w"><span id="dl"></span><span class="dl-r"><span class="sched">財經・國際 07:00　盤後 16:30　盤前 20:00</span></span></div></div>
 
 <section class="chalkboard cb"><div class="w front">
   <div class="lead" id="lead"><span class="meta"><b>財經拆解</b></span><h1 class="sk" aria-label="載入中"><span></span><span></span></h1><p class="sk"><span></span><span></span><span></span></p></div>
@@ -804,9 +803,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const dow = new Date(T + 'T12:00:00+08:00').getDay();
   const weekend = dow === 0 || dow === 6;
   document.getElementById('dl').textContent = `${T.slice(0, 4)} 年 ${+T.slice(5, 7)} 月 ${+T.slice(8)} 日 星期${WD[dow]}`;
-  // 我的收藏：在文章上按「收藏」的篇數
-  const savedN = () => { const n = window.BB ? BB.store.get('saved', []).length : 0; document.getElementById('sv').innerHTML = '我的收藏' + (n ? `<b>${n}</b>` : ''); };
-  savedN();
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const parse = a => { const href = a.getAttribute('href') || ''; const m = href.match(/(\d{4}-\d{2}-\d{2})/);
     const items = [...a.querySelectorAll('li')].map(li => { const s = li.querySelector('span'); return {k: s ? s.textContent.trim() : '', t: li.textContent.replace(s ? s.textContent : '', '').trim()}; });
@@ -959,7 +955,6 @@ document.addEventListener('DOMContentLoaded', () => {
       m.insertAdjacentHTML('beforeend', tick({href: a.getAttribute('href')}));
       a.classList.remove('guide'); const f = m.querySelector('.fresh'); if (f) f.remove();
     });
-    savedN();
   });
 });
 </script>

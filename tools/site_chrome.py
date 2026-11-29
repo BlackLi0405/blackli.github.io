@@ -25,7 +25,7 @@ def page_key(rel):
     return {"index.html": "home", "news.html": "news", "finance.html": "news", "world.html": "news",
             "weekly.html": "weekly", "deep.html": "weekly", "mind.html": "home", "fun.html": "weekly", "facts.html": "weekly", "drinks.html": "tools",
             "tools.html": "tools", "calc.html": "tools", "trip.html": "tools", "travel.html": "tools",
-            "about.html": "about", "method.html": "about", "app.html": "tools", "leave.html": "tools", "skills.html": "tools", "career.html": "tools", "guide.html": "tools", "saved.html": "home", "memo.html": "tools", "pay.html": "tools", "offline.html": ""}.get(rel, "")
+            "about.html": "about", "method.html": "about", "app.html": "tools", "leave.html": "tools", "skills.html": "tools", "career.html": "tools", "guide.html": "tools", "saved.html": "mine", "memo.html": "tools", "pay.html": "tools", "offline.html": ""}.get(rel, "")
 
 def logo(pre):
     return f'<img src="{pre}assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b>'
@@ -35,10 +35,12 @@ def nav(pre, key):
         cur = ' aria-current="page"' if k == key else ""
         return f'<a href="{pre}{href}"{cur}>{t}' + (f'<small>{sub}</small>' if drop else '') + '</a>'
     links = "".join(a(*l, False) for l in LINKS)
+    my_cur = ' aria-current="page"' if key == "mine" else ""
     drop = "".join(a(*l, True) for l in LINKS)
     return (f'<!-- SITE-NAV:START -->\n<div class="sb"><div class="sb-in">'
             f'<a class="sb-logo" href="{pre}index.html" aria-label="{BRAND} 首頁">{logo(pre)}</a>'
             f'<nav class="sb-links" aria-label="主選單">{links}</nav>'
+            f'<a class="sb-my" href="{pre}saved.html"{my_cur} aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a>'
             f'<details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary>'
             f'<nav class="sb-drop" aria-label="主選單">{drop}</nav></details>'
             f'</div></div>\n<!-- SITE-NAV:END -->')
