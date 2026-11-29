@@ -29,6 +29,19 @@
 .tl-hero p{max-width:620px;font-size:17px;line-height:1.8;opacity:.88;margin:0}
 .tl-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:rgba(242,239,230,.72)}
 .tl-meta b{color:var(--hl);font-weight:800;margin-right:4px}
+/* 手機跟新聞頁一樣：大標「工具」、一行小字、一排文字分頁（放不下就左右滑） */
+.tl-m{display:none}
+@media (max-width:979px){
+  .tl-hero{padding-top:clamp(48px,6vw,72px);padding-bottom:clamp(40px,5vw,56px)}
+  .tl-hero .kick,.tl-d{display:none!important}
+  .tl-m{display:inline}
+  .tl-hero h1{font-size:28px;line-height:1.15;margin:8px 0 10px}
+  .tl-meta{margin-top:14px;gap:4px 14px}
+  .tl-tabs.tl-m{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px 22px;margin-top:18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tl-tabs::-webkit-scrollbar{display:none}
+  .tl-tabs a{flex:none;white-space:nowrap;padding:8px 0;font-size:14px;font-weight:700;color:rgba(242,239,230,.72);text-decoration:none}
+  .tl-tabs a:hover{color:var(--chalk)}
+}
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding:clamp(28px,4vw,44px) 0 clamp(48px,6vw,72px)}
 .bt{grid-column:span 2;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--s1);border:1px solid var(--hair);border-radius:16px;padding:16px;min-height:220px;transition:border-color .2s,transform .2s,background .2s}
 .bt:hover{border-color:var(--hair2);transform:translateY(-2px)}
@@ -104,9 +117,10 @@
 <section class="chalkboard cb"><div class="w tl-hero">
   <div class="tl-hl">
   <div class="kick">工具</div>
-  <h1>生活上用得到的，<em>都在這裡</em></h1>
-  <p>算薪水、請假、記工作、出門玩、遇到事情查規定。打開就能用，資料只存在你自己的手機或電腦裡。</p>
+  <h1><span class="tl-m">工具</span><span class="tl-d">我自己需要，<em>所以自己做</em></span></h1>
+  <p class="tl-d">平常用的小工具，不是要錢就是難用，還得開好幾個 App。<br>乾脆自己做，全部放在同一個地方，打開就能用。</p>
   <ul class="tl-meta"><li><b id="tkn">10</b>個工具</li><li><b>0</b>元，全部免費</li><li>不用註冊</li></ul>
+  <nav class="tl-tabs tl-m" aria-label="工具"><a href="pay.html">上班算一算</a><a href="leave.html">休假中心</a><a href="memo.html">工作便條</a><a href="travel.html">出遊情報</a><a href="guide.html">按主題查</a><a href="drinks.html">飲料新品</a><a href="calc.html">理財</a><a href="trip.html">排行程</a><a href="skills.html">通用技能</a><a href="career.html">專業技能</a></nav>
   </div>
   <div class="tl-board chalk-t" aria-label="黑板">
     <a class="tl-count chalk-box" id="cb-count" href="leave.html" hidden></a>

@@ -102,7 +102,18 @@
 .bd-more{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--chalk-y)}
 .chalkboard.wk-hero{position:relative;padding-bottom:0!important}
 /* 手機：專欄說明不放（下面的按鈕已寫出哪天更新），黑板一進來就看到各專欄 */
-@media (max-width:979px){.bd-desc{display:none}}
+@media (max-width:979px){
+  .bd-desc{display:none}
+  /* 手機跟新聞頁一樣：一行「下一篇預計」＋一排文字分頁，放不下就左右滑 */
+  .wk-pills{flex-wrap:nowrap;overflow-x:auto;gap:4px 22px;margin-top:18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .wk-pills::-webkit-scrollbar{display:none}
+  .wk-pills a{border:0;border-radius:0;min-height:0;padding:8px 0;white-space:nowrap;flex:none;font-size:14px;color:rgba(242,239,230,.72)}
+  .wk-pills a:hover{color:var(--chalk)}
+  .wk-pills a small{display:none}
+}
+@media (min-width:980px){.wk-nx{display:none}}
+.wk-nx{font-size:14px!important;color:rgba(242,239,230,.7);margin:14px 0 0!important}
+.wk-nx b{color:var(--hl);font-weight:800;margin:0 4px}
 /* 手機：只留一條咖啡色木條（右邊的黑板和板擦只在電腦版，說明和按鈕也就不用） */
 .bd-ledge{display:block;margin-top:0;height:12px;background:linear-gradient(var(--wood),var(--wood-dark));box-shadow:0 -1px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.12)}
 .bd-ledge .w{display:none!important}
@@ -156,6 +167,7 @@
 <section class="chalkboard cb wk-hero"><div class="w ph wk-top">
   <div>
     <h1>專欄</h1>
+    <p class="nx wk-nx" id="wk-nx" hidden></p>
     <p class="bd-desc">每週替你整理最值得弄懂的事，省下自己翻找、比對的時間。<br>幾分鐘讀完，就知道發生什麼、對你有什麼影響。</p>
     <nav class="wk-pills" aria-label="專欄"><a href="#deep">深度拆解<small>週四</small></a><a href="#life">生活<small>週一</small></a><a href="#mind">身心<small>週一</small></a><a href="#tech">科技<small>週一</small></a><a href="#society">社會<small>週一</small></a><a href="#facts">冷知識<small>週六</small></a></nav>
   </div>
@@ -350,5 +362,17 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- SITE-FOOT:START -->
 <div class="sf"><div class="sf-in"><div><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><p>把複雜的事寫在黑板上：分清楚事實、觀點、立場與利益，用幾分鐘看懂。</p><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">黑板</button><button type="button" data-set-theme="light">白天</button></p></div><div><h5>每天讀</h5><ul><li><a href="index.html">今天</a></li><li><a href="news.html">新聞</a></li><li><a href="weekly.html">專欄</a></li><li><a href="facts.html">冷知識</a></li><li><a href="mind.html">休息一下</a></li></ul></div><div><h5>工具</h5><ul><li><a href="pay.html">上班算一算</a></li><li><a href="leave.html">休假中心</a></li><li><a href="memo.html">工作便條</a></li><li><a href="guide.html">按主題查</a></li><li><a href="drinks.html">飲料新品</a></li><li><a href="travel.html">出遊情報</a></li><li><a href="tools.html">全部工具</a></li></ul></div><div><h5>關於</h5><ul><li><a href="about.html">關於本站</a></li><li><a href="method.html">我怎麼拆解資訊</a></li><li><a href="method.html#sources">來源原則</a></li><li><a href="about.html#disclaimer">免責聲明</a></li></ul></div></div><div class="sf-bottom"><span>© 2026 BlackLi Board</span><span>內容整理自公開資料與新聞報導，僅供參考，不構成投資建議。</span></div></div>
 <!-- SITE-FOOT:END -->
+<script>
+// 手機：下一篇預計（週一 生活・科技・社會・身心；週四 深度拆解；週六 冷知識）
+(() => {
+  const el = document.getElementById('wk-nx'); if (!el) return;
+  const plan = {1: '生活・科技・社會・身心', 4: '深度拆解', 6: '冷知識'};
+  const tw = new Date(Date.now() + 8 * 3600e3);
+  for (let d = 1; d <= 7; d++) {
+    const day = new Date(tw.getTime() + d * 864e5), w = day.getUTCDay();
+    if (plan[w]) { const wk = '日一二三四五六'[w]; el.innerHTML = `下一篇預計<b>${d === 1 ? '明天' : `${day.getUTCMonth() + 1}/${day.getUTCDate()}`}（週${wk}）</b>${plan[w]}`; el.hidden = false; break; }
+  }
+})();
+</script>
 </body>
 </html>
