@@ -516,6 +516,12 @@ a.brand{min-height:44px!important;display:inline-flex!important;align-items:cent
 .bb-pin[aria-pressed="true"],.bb-follow[aria-pressed="true"]{background:var(--hl);border-color:var(--hl);color:#1A2C23;opacity:1}
 .bb-pin[aria-pressed="true"]::before,.bb-follow[aria-pressed="true"]::before{content:"✓"}
 .bb-pin{margin:4px 0 14px}
-.tp-h .bb-follow{margin-left:auto;min-height:36px;font-size:13px}
+.tp-h .bb-follow{margin-left:auto;min-height:44px;font-size:13px}
 h1 + .bb-follow{margin:4px 0 12px}
-.bb-tools .bb-follow{border-radius:8px}
+/* 文章工具列裡的「追蹤」跟「收藏」「分享」長得一樣 */
+.bb-tools .bb-follow{border:0;border-radius:0;padding:6px 0;min-height:44px;opacity:1}
+.bb-tools .bb-follow::before{content:none}
+.bb-tools .bb-follow[aria-pressed="true"]{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--hl)}
+/* 手機：六個按鈕排成一排，平均分開 */
+@media (max-width:620px){.bb-tools{flex-wrap:nowrap;justify-content:space-between;gap:4px 8px}.bb-tools button{white-space:nowrap;font-size:14.5px}}
+@media (max-width:380px){.bb-tools{gap:4px}.bb-tools button{font-size:13px}}

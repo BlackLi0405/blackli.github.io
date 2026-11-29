@@ -120,7 +120,10 @@
     const follow = (c, where, how = 'append') => {
       const col = COLS.find(x => x[0] === c); if (!col || !where) return;
       const b = Object.assign(document.createElement('button'), {type: 'button', className: 'bb-follow'});
-      const paint = () => { const on = followed(c); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? `已追蹤${col[1]}` : `追蹤${col[1]}`; };
+      // 文章工具列空間小，只寫「追蹤」；其他地方寫出專欄名稱
+      const short = where.classList && where.classList.contains('bb-tools');
+      if (short) b.setAttribute('aria-label', `追蹤${col[1]}`);
+      const paint = () => { const on = followed(c); b.setAttribute('aria-pressed', String(on)); b.textContent = short ? (on ? '已追蹤' : '追蹤') : on ? `已追蹤${col[1]}` : `追蹤${col[1]}`; };
       b.addEventListener('click', () => { toggle('follow', c); paint(); }); paint(); where[how](b);
     };
     if (here === 'weekly.html') document.querySelectorAll('.tp[id] > .tp-h, .tp[id] .tp-h').forEach(h => follow(h.closest('.tp').id, h));
