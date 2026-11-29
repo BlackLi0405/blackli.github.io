@@ -621,16 +621,16 @@ p.msg::before,p.dk-empty::before,p.none::before,#mt .empty::before,#fl .empty::b
 
 /* ===== 安靜的小動態 ===== */
 /* 按一下切換的按鈕：輕輕彈一下；木條上的粉筆：跳一下 */
-.bb-pop{animation:bb-pop .4s ease-out}
-.cb-ledge button.bb-pop .cb-stick{animation:bb-hop .45s ease-out}
-@keyframes bb-pop{0%{transform:scale(1)}35%{transform:scale(.94)}70%{transform:scale(1.04)}100%{transform:scale(1)}}
+.bb-tap{animation:bb-tap .4s ease-out}
+.cb-ledge button.bb-tap .cb-stick{animation:bb-hop .45s ease-out}
+@keyframes bb-tap{0%{transform:scale(1)}35%{transform:scale(.94)}70%{transform:scale(1.04)}100%{transform:scale(1)}}
 @keyframes bb-hop{0%{transform:none}40%{transform:translateY(-7px) rotate(-8deg)}100%{transform:none}}
 /* 小考：答對亮一下、答錯輕輕晃 */
 .qz-opts button.ok{animation:bb-glow .9s ease-out}
 .qz-opts button.ng{animation:bb-shake .4s ease-in-out}
 @keyframes bb-glow{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}100%{box-shadow:0 0 0 12px rgba(74,222,128,0)}}
 @keyframes bb-shake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
-@media (prefers-reduced-motion:reduce){.bb-pop,.cb-ledge button.bb-pop .cb-stick,.qz-opts button.ok,.qz-opts button.ng{animation:none}}
+@media (prefers-reduced-motion:reduce){.bb-tap,.cb-ledge button.bb-tap .cb-stick,.qz-opts button.ok,.qz-opts button.ng{animation:none}}
 
 /* ===== 文章最後的相關文章 ===== */
 .bb-related{max-width:760px;margin:44px auto 0;padding:20px 0 0;border-top:2px solid var(--ink)}

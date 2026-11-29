@@ -146,8 +146,8 @@
   // 按下去有反應：追蹤、釘選、收藏、粉筆分類這類「按一下切換」的按鈕，打勾時彈一下
   document.addEventListener('click', e => {
     const b = e.target.closest('button[aria-pressed], .cb-ledge button'); if (!b || still()) return;
-    b.classList.remove('bb-pop'); void b.offsetWidth; b.classList.add('bb-pop');
-    setTimeout(() => b.classList.remove('bb-pop'), 450);
+    b.classList.remove('bb-tap'); void b.offsetWidth; b.classList.add('bb-tap');
+    setTimeout(() => b.classList.remove('bb-tap'), 450);
   });
   /* ---------- 文章最後：相關文章（同主題、或之前寫過的相關新聞） ---------- */
   const related = () => {
