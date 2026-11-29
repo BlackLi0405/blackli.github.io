@@ -85,7 +85,6 @@ body.bb-big main p,body.bb-big main li{font-size:19px}
 .bb-pop b{color:var(--hl);display:block;margin-bottom:2px}
 
 /* 連續上課天數 */
-.bb-streak{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;background:var(--hl-soft);color:var(--ink);border-radius:99px;padding:4px 12px}
 
 @media print{.sb,.sf,.bb-tools{display:none}}
 
@@ -113,21 +112,12 @@ body.bb-big main p,body.bb-big main li{font-size:19px}
 .hub .pills a,.hub .pills button{font:inherit;font-size:14px;font-weight:700;color:var(--chalk);border:1.5px solid rgba(242,239,230,.35);background:transparent;border-radius:99px;padding:6px 14px;text-decoration:none;cursor:pointer}
 .hub .pills a:hover,.hub .pills button:hover{border-color:var(--hl)}
 .hub .pills [aria-pressed="true"]{background:var(--hl);border-color:var(--hl);color:#1F2A24}
-.hub .grid{display:grid;gap:20px}
-.hub .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:980px){.hub .g4{grid-template-columns:repeat(2,minmax(0,1fr))}.hub .g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.hub .g2,.hub .g3,.hub .g4{grid-template-columns:minmax(0,1fr)}}
-.hub .nb{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px 14px 14px 4px;padding:18px 18px 16px 22px;position:relative;box-shadow:var(--shadow);transition:transform .15s}
-.hub .nb:hover{transform:translateY(-2px)}
-.hub .nb::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:4px 0 0 4px;background:var(--c,var(--accent))}
-.hub .nb h3,.hub .nb h4{font-size:19px;font-weight:900;line-height:1.45;margin:8px 0 6px}
-.hub .nb p{font-size:14px;color:var(--mute);margin:0}
-.hub .nb.empty{border-style:dashed;box-shadow:none}
-.hub .nb.empty h3,.hub .nb.empty h4{color:var(--mute)}
+.hub .grid{display:grid;gap:20px}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:980px){.hub .g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.hub .g3{grid-template-columns:minmax(0,1fr)}}
 .hub .btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--on-accent);border:0;font:inherit;font-size:15px;font-weight:800;padding:10px 18px;border-radius:12px;cursor:pointer;text-decoration:none}
 .hub .btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
 .hub .btn.chalk{background:var(--hl);color:#1F2A24}
-.hub .box2{background:var(--paper);border:1.5px solid var(--ink);border-radius:16px;padding:22px}
 .hub .muted{color:var(--mute)}
 /* 列表卡片（index.html 裡的卡片格式） */
 .hub .card{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px 14px;margin-bottom:12px;box-shadow:var(--shadow);transition:transform .15s}
@@ -183,17 +173,14 @@ body:not(.hub){line-height:1.8}
 .hub .ph p{line-height:1.8}
 
 /* 列表：不用卡片框和陰影，改成細線分隔 */
-.hub .nb,.hub .card,.tool,.hub .box2{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
-.hub .nb{padding:18px 0 20px;border-top:1px solid var(--line)!important}
-.hub .nb::before{display:none}
-.hub .nb .tag,.hub .tag{background:transparent;padding:0;border-radius:0;color:var(--c,var(--hl-ink));letter-spacing:.08em}
-.hub .nb:hover h3,.hub .nb:hover h4,.hub .card:hover li:first-child{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.hub .card,.tool{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
+.hub .tag{background:transparent;padding:0;border-radius:0;color:var(--c,var(--hl-ink));letter-spacing:.08em}
+.hub .card:hover li:first-child{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 .hub .card{padding:20px 0 18px;margin:0;border-top:1px solid var(--line)!important}
 .hub .card li{border-top:0;padding:4px 0}
 .hub .card li:first-child{font-size:19px;line-height:1.55}
 .hub .card li+li{font-size:15px;font-weight:500;color:var(--ink2)}
 .tool{padding:14px 0!important;border-top:1px solid var(--line)!important}
-.hub .nb.empty{border-top-style:dashed!important}
 
 /* 文章頁：段落間距 1.5em，重點框改成左側細線 */
 body:not(.hub) main p:not(.src):not(.note):not(.lede),body:not(.hub) article p:not(.src):not(.note){margin-bottom:1.5em}
@@ -233,7 +220,7 @@ nav.toc a:hover{color:var(--accent);text-decoration:underline;text-underline-off
 /* 標題與內文都用昭源黑體 */
 body,.hub{font-family:var(--body)}
 button,input,select,textarea{font-family:inherit}
-h1,h2,.hub .ph h1,.hub .nb h3,.hub .card li:first-child{font-family:var(--head);font-weight:700}
+h1,h2,.hub .ph h1,.hub .card li:first-child{font-family:var(--head);font-weight:700}
 .sb-logo,.sf-brand{font-family:Inter,'Noto Sans TC',sans-serif}
 
 /* 四層標記：事實＝實線、觀點＝實線黃、立場＝虛線粉、利益＝雙線青 */
@@ -297,7 +284,7 @@ body:not(.hub) table{font-size:15px}
 .hub .ph h1{font-size:clamp(28px,6vw,40px)}
 .hub .ph p{font-size:17px}
 .hub .card li:first-child{font-size:21px}
-.hub .card li+li,.hub .nb p{font-size:15px}
+.hub .card li+li{font-size:15px}
 /* 標籤不拉開字距 */
 .hub .k,.hub .tag,.hub .ph .kick,.brand,.kind,.tldr b,.layer,.lab.fact,.lab.view,.lab.stance,.lab.interest,.sf h5,.hub .card .d{letter-spacing:0!important}
 /* 卡片本身就是連結，不再多一行「閱讀完整內容 →」 */
@@ -588,7 +575,7 @@ header.cb .wrap > h1{font-size:clamp(28px,5vw,40px)!important;line-height:1.25!i
 select{min-height:44px}
 #geo{min-height:44px;border-radius:999px!important;padding:0 14px!important;font-weight:700}
 /* iPhone 的下拉選單不吃高度設定：改成自己畫，右邊加一個小箭頭 */
-.inp select,.frow select,.fl-row select,select.sel{-webkit-appearance:none;appearance:none;height:44px;padding-right:26px!important;
+.inp select,.frow select,select.sel{-webkit-appearance:none;appearance:none;height:44px;padding-right:26px!important;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A9B6AC' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")!important;
   background-repeat:no-repeat!important;background-position:right 6px center!important}
 
