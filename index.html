@@ -39,6 +39,12 @@
 .lead .tl{font-size:17px;line-height:1.8;opacity:.88;margin:0 0 18px;max-width:44em}
 .lead .tl b{display:block;font-size:12px;letter-spacing:.14em;color:var(--hl);margin-bottom:2px}
 .lead .go{font-weight:800;font-size:15px;color:var(--hl)}
+/* 財經頭條下面：同一份早報的兩則快訊 */
+.lead .bf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(242,239,230,.16)}
+.lead .bf a{text-decoration:none;color:var(--chalk)}
+.lead .bf small{display:block;font-size:13px;font-weight:700;color:rgba(242,239,230,.6);margin-bottom:4px}
+.lead .bf span{font-size:16px;font-weight:700;line-height:1.6}
+@media (max-width:760px){.lead .bf{grid-template-columns:minmax(0,1fr);gap:14px}}
 .side{padding-left:32px}
 .side h2{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--hl);margin:4px 0 4px}
 .side a{display:block;text-decoration:none;color:var(--chalk);padding:16px 0;border-top:1px solid rgba(242,239,230,.16)}
@@ -934,7 +940,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const b = latest('brief');
   if (b) {
     const lead = document.getElementById('lead');
-    lead.innerHTML = `<span class="meta"><b>財經拆解</b>　${when(b.date)}<span class="rt"></span>${tick(b)}</span><h1><a href="${esc(b.href)}"></a></h1><p class="tl" hidden></p><a class="go" href="${esc(b.href)}">讀完整拆解</a><a class="go s" href="${esc(b.href)}#30s">只看 30 秒重點</a>`;
+    lead.innerHTML = `<span class="meta"><b>財經拆解</b>　${when(b.date)}<span class="rt"></span>${tick(b)}</span><h1><a href="${esc(b.href)}"></a></h1><p class="tl" hidden></p><a class="go" href="${esc(b.href)}">讀完整拆解</a><a class="go s" href="${esc(b.href)}#30s">只看 30 秒重點</a>` +
+      (b.items.length > 1 ? `<div class="bf">${b.items.slice(1, 3).map((it, i) => `<a href="${esc(b.href)}#b${i + 1}"><small>${esc(it.k)}</small><span>${esc(it.t)}</span></a>`).join('')}</div>` : '');
     chalk(lead.querySelector('h1 a'), head(b), !isRead(b));
     article(b).then(({tldr, lede, rt}) => { const p = lead.querySelector('.tl'), t = tldr || lede; if (t) { p.textContent = t; p.hidden = false; } if (rt) lead.querySelector('.rt').textContent = `，讀 ${rt} 分鐘`; });
   }
@@ -950,12 +957,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const hm = new Date().toLocaleTimeString('sv-SE', {timeZone: 'Asia/Taipei'}).slice(0, 5);
   const slot = (hm >= '19:30' ? ['pre', 'close'] : hm >= '16:00' ? ['close'] : []).map(latest).find(c => c && c.date === T && !isRead(c));
 
-  // 黑板右上角：今天最新出來的盤後或盤前（早上還沒有就不顯示）
+  // 黑板右上角：最新的一篇盤後或盤前（今天出的標「剛更新」，早上就放前一個交易日的）
   const LAB = {close: ['台股盤後', '16:30'], pre: ['美股盤前', '20:00']};
-  const fresh = ['pre', 'close'].map(latest).find(c => c && c.date === T);
+  const fresh = ['pre', 'close'].map(latest).filter(Boolean).sort((x, y) => y.date.localeCompare(x.date) || (x.kind === 'pre' ? -1 : 1))[0];
   if (fresh) {
     const du = document.getElementById('duty');
-    du.innerHTML = `<a href="${esc(fresh.href)}"><small><em>剛更新</em>今天 ${LAB[fresh.kind][1]}・${LAB[fresh.kind][0]}${tick(fresh)}</small><b>${esc(head(fresh))}</b><span class="go">讀${LAB[fresh.kind][0]}</span></a>`;
+    du.innerHTML = `<a href="${esc(fresh.href)}"><small>${fresh.date === T ? '<em>剛更新</em>今天' : `<em>最新</em>${when(fresh.date)}`} ${LAB[fresh.kind][1]}・${LAB[fresh.kind][0]}${tick(fresh)}</small><b>${esc(head(fresh))}</b><span class="go">讀${LAB[fresh.kind][0]}</span></a>`;
     du.hidden = false;
     article(fresh).then(({h1}) => { if (h1) du.querySelector('b').textContent = h1; });
   }
@@ -963,7 +970,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const P = [{k: 'close', lab: '台股盤後', t: '16:30', trade: true}, {k: 'pre', lab: '美股盤前', t: '20:00', trade: true}];
   const row = document.getElementById('row3'); row.innerHTML = '';
   P.forEach(p => {
-    const c = latest(p.k); if (!c || c === fresh) return;
+    const c = latest(p.k); if (!c) return;
     const a = document.createElement('a'); a.className = c === slot ? 'col guide' : 'col'; a.href = c.href;
     const next = c.date === T ? '' : p.trade && weekend ? '週末休市，下週一更新' : `下一篇：今天 ${p.t}`;
     a.innerHTML = `<span class="meta"><b>${p.lab}</b>　${when(c.date)}<span class="rt"></span>${tick(c)}${c === slot ? '<span class="fresh">剛更新</span>' : ''}</span><h3><span class="u">${esc(head(c))}</span></h3><p hidden></p>${next ? `<span class="next">${next}</span>` : ''}`;
