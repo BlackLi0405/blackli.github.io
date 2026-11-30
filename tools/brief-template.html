@@ -41,6 +41,9 @@ h2{font-size:clamp(26px,6vw,36px);font-weight:900;line-height:1.3;margin:14px 0 
 .tldr ul{margin:10px 0 0 1.1em;font-size:15px}
 .tldr li{margin-bottom:4px}
 .think{border-left:3px solid var(--gold);padding-left:12px}
+.media{list-style:none;padding-left:0;margin-left:0}
+.media li{border-bottom:1px solid var(--line);padding:8px 0;margin:0}
+.diff{border-left:3px solid var(--gold);padding-left:12px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 10px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .stat .l{color:var(--mute);font-size:13px}
@@ -148,6 +151,11 @@ footer a{color:var(--ink2)}
   </table></div>
   <p class="think">【一句話點出這次用到的思考工具（誘因／基期／第二步／歷史類比，挑一個），例如：這裡用到「第二步」：…】</p>
   <p class="note">※ 利益分析引用自公開報導與專家說法，不代表當事人承認。</p>
+
+  <h3 class="plain">各方怎麼報</h3>
+  <p class="diff"><b>差在哪：</b>【一句話，只比較不評論】</p>
+  <ul class="media"><li><strong>【地區或立場（媒體名）】：</strong>【標題怎麼下、強調什麼、用什麼詞】</li><li><strong>【】：</strong>【】</li><li><strong>【】：</strong>【】</li></ul>
+  <!-- 各家報法差不多時，上面整段換成：<p>各家報導重點一致。</p> -->
 
   <h3 class="plain">還不知道的事</h3>
   <ul><li>【尚未證實、仍待觀察，或各方說法矛盾的地方】</li></ul>
