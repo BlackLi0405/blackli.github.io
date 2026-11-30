@@ -9,7 +9,8 @@
     財經 → 複製成 reports/YYYY-MM-DD.html，品牌列寫「財經早報」，<title>「YYYY.MM.DD 今日財經｜【主題短標】｜BlackLi Board」
     國際 → 複製成 reports/world-YYYY-MM-DD.html，品牌列寫「國際早報」，<title>「YYYY.MM.DD 今日國際｜【主題短標】｜BlackLi Board」
   把所有【】換成實際內容，刪掉這段說明與檔案最下方的註解。
-  篇幅：深入拆解 1200～1800 字；每則快訊約 150 字。
+  先讀 tools/writing-rules.md（寫作規則），規則以那份為準。
+  篇幅（上限）：深入拆解 1,600 字內；每則快訊約 150 字；全篇不超過 2,000 字。
   原則：只寫有來源的內容；不加入個人評價；未證實的消息標明「據報導」「尚未獲官方證實」；觀點與立場要寫出是誰說的。
 -->
 <title>【YYYY.MM.DD】今日財經｜【主題短標】｜BlackLi Board</title>
@@ -37,6 +38,9 @@ article{padding:44px 0 36px;border-bottom:1px solid var(--line)}
 h2{font-size:clamp(26px,6vw,36px);font-weight:900;line-height:1.3;margin:14px 0 18px}
 .tldr{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 22px}
 .tldr b{color:var(--gold);font-size:14px;letter-spacing:.08em;display:block;margin-bottom:4px}
+.tldr ul{margin:10px 0 0 1.1em;font-size:15px}
+.tldr li{margin-bottom:4px}
+.think{border-left:3px solid var(--gold);padding-left:12px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 10px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .stat .l{color:var(--mute);font-size:13px}
@@ -116,7 +120,7 @@ footer a{color:var(--ink2)}
 <article id="main">
   <span class="tag">【2 字分類，例如：台股、美股、總經、台海、中東】</span><span class="kind">今日拆解</span>
   <h2>【標題】</h2>
-  <div class="tldr"><b>一句話看懂</b>【用一兩句話說清楚這件事是什麼、為什麼重要】</div>
+  <div class="tldr"><b>一句話看懂</b>【一句結論，不是事實摘要：只讀這句也知道這件事的意義】<ul class="t30"><li>【發生什麼，含關鍵數字】</li><li>【為什麼重要】</li><li><strong>大局：</strong>【股名：往哪個方向推。一到兩股，股名照寫作規則的 11 股；放不進就寫「單一事件」】</li></ul></div>
   <div class="stats">
     <div class="stat"><div class="l">【指標】</div><div class="v">【數字】</div></div>
     <div class="stat"><div class="l">【指標】</div><div class="v">【數字】</div></div>
@@ -137,13 +141,18 @@ footer a{color:var(--ink2)}
   <ul><li><strong>【A 方】：</strong>【公開立場】</li><li><strong>【B 方】：</strong>【公開立場】</li></ul>
 
   <h3><span class="lab interest">利益</span>背後的動機</h3>
-  <p>【各方在這件事上可能得到或失去什麼。只引用公開報導或專家說法，例如「分析師指出」「據○○報導」】</p>
+  <div class="tbl gain"><table>
+    <tr><th>誰</th><th>可能得到</th><th>可能失去</th><th>根據</th></tr>
+    <tr><td>【A 方】</td><td>【】</td><td>【】</td><td>【誰的分析或哪篇報導】</td></tr>
+    <tr><td>【B 方】</td><td>【】</td><td>【】</td><td>【】</td></tr>
+  </table></div>
+  <p class="think">【一句話點出這次用到的思考工具（誘因／基期／第二步／歷史類比，挑一個），例如：這裡用到「第二步」：…】</p>
   <p class="note">※ 利益分析引用自公開報導與專家說法，不代表當事人承認。</p>
 
   <h3 class="plain">還不知道的事</h3>
   <ul><li>【尚未證實、仍待觀察，或各方說法矛盾的地方】</li></ul>
 
-  <div class="box"><strong>這跟你有什麼關係</strong><br>【具體說明對台灣一般讀者的影響：荷包、工作、物價、出國、投資風險等；最後一句寫接下來要觀察的時間點或指標】<br><b>拉長到十年看</b>【一兩句：這件事是短期波動，還是會持續好幾年的結構變化？對讀者的資產、工作或生活，長期可能有什麼影響。只根據來源與專家說法，不預測漲跌、不下價值判斷】</div>
+  <div class="box"><strong>這跟你有什麼關係</strong><br>【具體說明對台灣一般讀者的影響：荷包、工作、物價、出國、投資風險等；最後一句寫接下來要觀察的時間點或指標】<br><b>未來可能的發展</b><br>【可能一：情況＋要看什麼條件或時間點】<br>【可能二：同上；只有一種可能就只寫一條】<br>【一句：這是短期波動，還是會持續一段時間的變化。只根據來源與專家說法，不預測漲跌、不下價值判斷】</div>
 
   <p class="src">資料來源：<a href="【網址】">【媒體名稱】</a>、<a href="【網址】">【媒體名稱】</a></p>
 </article>
@@ -173,7 +182,9 @@ footer a{color:var(--ink2)}
 
 <footer><div class="wrap">
   <h4>免責聲明</h4>
-  <p class="note">本頁內容整理自公開新聞報導，只呈現各方說法，不加入個人評價，僅供參考，不構成任何投資建議。發現錯誤歡迎告訴我，確認後會更正並註明。</p>
+  <!-- 財經早報用第一段，國際早報用第二段，另一段刪掉 -->
+  <p class="note">本文整理公開資訊，僅供參考，不構成投資建議或買賣推介；數據以原始來源為準。作者未因本文收受任何報酬。發現錯誤歡迎告訴我，確認後會更正並註明。</p>
+  <p class="note">本頁內容整理自公開新聞報導，只呈現各方說法，不加入個人評價。發現錯誤歡迎告訴我，確認後會更正並註明。</p>
   <a class="top" href="#main">↑ 回到今日拆解</a>　<a class="top" href="../">看更多日報 →</a>
 </div></footer>
 <!-- SITE-FOOT:START -->

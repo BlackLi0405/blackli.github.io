@@ -74,6 +74,7 @@ a{color:inherit}
 body.bb-short main p:not(.lede):not(.src):not(.bb-keep):not(.bb-open),body.bb-short main ul:not(.bb-keep):not(.bb-open),body.bb-short main .tbl:not(.bb-open),body.bb-short main table:not(.bb-open table),body.bb-short main .timeline:not(.bb-open),body.bb-short main details:not(.bb-open){display:none!important}
 body.bb-short main .tldr,body.bb-short main .box,body.bb-short main .stats{display:block}
 body.bb-short main .stats{display:grid}
+body.bb-short main .tldr > ul.t30{display:block!important}
 .bb-short-note{display:none;background:var(--hl-soft);border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 18px;color:var(--ink)}
 body.bb-short .bb-short-note{display:block}
 body.bb-big{font-size:19px}
@@ -140,6 +141,13 @@ body.bb-big main p,body.bb-big main li{font-size:19px}
   .tbl:not(:has(th.r)) td:first-child{font-size:16px;margin-bottom:4px}
   .tbl:not(:has(th.r)) td:nth-child(3){color:var(--mute);font-size:13px;margin-top:6px}
   .tbl:not(:has(th.r)) td:nth-child(3)::before{content:"依據：";font-weight:700}
+  /* 利益表（誰｜可能得到｜可能失去｜根據） */
+  .tbl.gain:not(:has(th.r)) tr{border-left-color:var(--interest)}
+  .tbl.gain:not(:has(th.r)) td:nth-child(2)::before{content:"可能得到：";font-weight:700}
+  .tbl.gain:not(:has(th.r)) td:nth-child(3){color:inherit;font-size:15px;margin-top:0}
+  .tbl.gain:not(:has(th.r)) td:nth-child(3)::before{content:"可能失去：";font-weight:700}
+  .tbl.gain:not(:has(th.r)) td:nth-child(4){color:var(--mute);font-size:13px;margin-top:6px}
+  .tbl.gain:not(:has(th.r)) td:nth-child(4)::before{content:"根據：";font-weight:700}
 }
 
 /* 回到頂端 */
