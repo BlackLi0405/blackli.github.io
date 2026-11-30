@@ -193,9 +193,6 @@
   .col:active,.feat:active,.rows a:active,.lite a:active,.lst a:active,.side a:active{transform:scale(.98)}
   a:active .u{background-size:100% 2px;transition-duration:.1s}
   .u{transition-duration:.6s}
-  /* 財經頭條下的兩則快訊：一打開就用粉筆畫線，之後一直留著（線由程式畫） */
-  .lead .bf a{position:relative}
-  .lead .bf a:active .u{background-size:0 2px}
 }
 @media (max-width:760px){.intro{margin-top:24px;padding-top:12px}.intro .say{font-size:16px}.intro .how2{font-size:12px;gap:4px 10px}}
 /* 不支援「滑到才畫」的瀏覽器（例如 iPhone）：區塊標題上的粗線改用程式觸發 */
@@ -897,7 +894,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 黑板頭條的標題像粉筆一個字一個字寫出來（整段約 0.8 秒；頭條還沒看過才播）
   // 標題裡最關鍵的數字（先找百分比，再找有單位的數字，最後任何數字），畫完線後用粉筆圈起來
-  const chalk = (el, text, play, after) => {
+  const chalk = (el, text, play) => {
     // 頭條一進來就完整顯示（不再一個字一個字寫出來），底線直接畫好
     const anim = false;
     // 標點黏在前一個字（開頭的引號、括號黏在後一個字），避免逗號跑到行首
@@ -924,7 +921,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (L) { L.x1 = Math.min(L.x1, r.x1); L.x2 = Math.max(L.x2, r.x2); L.y = Math.max(L.y, r.y); } else lines.push({top, ...r});
       }
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'ul'); svg.setAttribute('aria-hidden', 'true');
-      let at = Math.max(0, writeEnd - (performance.now() - t0)), paths = '';
+      let at = anim ? Math.max(0, writeEnd - (performance.now() - t0)) : 300, paths = '';
       const ani = (dur, delay, ease) => still ? '' : ` style="animation:bb-ul ${dur}ms ${ease} ${Math.round(delay)}ms both"`;
       lines.forEach((l, i) => {
         // 手畫的線：起筆稍高、中間微彎、收筆稍低；越長的行畫越久，但不是等速
@@ -936,9 +933,10 @@ document.addEventListener('DOMContentLoaded', () => {
         at += dur + 90 + (i % 2) * 40;
       });
       svg.innerHTML = paths; h1.appendChild(svg);
-      if (after) after(at, still);
     };
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => draw(!anim));
+    // 手機：字直接顯示，但頭條底下的粉筆線每次打開都一行一行畫出來（電腦版直接畫好）
+    const drawIn = anim || (matchMedia('(hover: none)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => draw(!drawIn));
     let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => draw(true), 150); });
   };
 
@@ -949,34 +947,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const lead = document.getElementById('lead');
     lead.innerHTML = `<span class="meta"><b>財經拆解</b>　${when(b.date)}<span class="rt"></span>${tick(b)}</span><h1><a href="${esc(b.href)}"></a></h1><p class="tl" hidden></p><a class="go" href="${esc(b.href)}">讀完整拆解</a><a class="go s" href="${esc(b.href)}#30s">只看 30 秒重點</a>` +
       (b.items.length > 1 ? `<div class="bf">${b.items.slice(1, 3).map((it, i) => `<a href="${esc(b.href)}#b${i + 1}"><small>${esc(it.k)}</small><span class="u">${esc(it.t)}</span></a>`).join('')}</div>` : '');
-    // 手機：頭條的線畫完後，接著替下面兩則快訊畫粉筆線，畫完一直留著
-    let bfDone = false;
-    const bfLines = (at, still) => {
-      if (!matchMedia('(hover: none)').matches) return;
-      // 頭條是直接顯示的，所以快訊第一次一定要「畫」出來；之後（例如轉橫向）直接顯示
-      still = bfDone || matchMedia('(prefers-reduced-motion: reduce)').matches; at = 350; bfDone = true;
-      lead.querySelectorAll('.bf a').forEach(a => {
-        a.querySelectorAll('svg.ul').forEach(x => x.remove());
-        const u = a.querySelector('.u'), box = a.getBoundingClientRect(), lines = [];
-        for (const r of u.getClientRects()) {
-          const top = r.top - box.top, L = lines.find(l => Math.abs(l.top - top) < 8);
-          const o = {x1: r.left - box.left, x2: r.right - box.left, y: r.bottom - box.top};
-          if (L) { L.x1 = Math.min(L.x1, o.x1); L.x2 = Math.max(L.x2, o.x2); L.y = Math.max(L.y, o.y); } else lines.push({top, ...o});
-        }
-        let paths = '';
-        const ani = (dur, delay) => still ? '' : ` style="animation:bb-ul ${Math.round(dur)}ms cubic-bezier(.5,.05,.25,1) ${Math.round(delay)}ms both"`;
-        lines.forEach((l, i) => {
-          const w = l.x2 - l.x1, y = l.y + 1, wob = (i % 2 ? -1 : 1) * Math.min(2, w / 140);
-          const dur = 220 + w * .6;
-          paths += `<path class="u1" pathLength="1" d="M${l.x1 - 2} ${y - 1} C${l.x1 + w * .3} ${y + wob} ${l.x1 + w * .62} ${y - wob} ${l.x2 + 2} ${y + 1}"${ani(dur, at)}/>`;
-          paths += `<path class="u2" pathLength="1" d="M${l.x1 + 5} ${y + 2.5} C${l.x1 + w * .4} ${y + 1.5} ${l.x1 + w * .7} ${y + 3} ${l.x2 - w * .12} ${y + 2}"${ani(dur * .9, at + 50)}/>`;
-          at += dur + 70;
-        });
-        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'ul'); svg.setAttribute('aria-hidden', 'true');
-        svg.innerHTML = paths; a.appendChild(svg);
-      });
-    };
-    chalk(lead.querySelector('h1 a'), head(b), !isRead(b), bfLines);
+    chalk(lead.querySelector('h1 a'), head(b), !isRead(b));
     article(b).then(({tldr, lede, rt}) => { const p = lead.querySelector('.tl'), t = tldr || lede; if (t) { p.textContent = t; p.hidden = false; } if (rt) lead.querySelector('.rt').textContent = `，讀 ${rt} 分鐘`; });
   }
   // 黑板右邊：國際早報的拆解（黑板上兩篇早報都看得到）
