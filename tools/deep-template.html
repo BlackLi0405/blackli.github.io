@@ -13,6 +13,7 @@
     品牌列改成 <a href="../weekly.html#life">生活週報</a>（科技 #tech 科技週報、社會 #society 社會週報）
     <title> 改成「【標題】｜生活週報｜BlackLi Board」；頁尾連結改成「← 看其他生活週報」連到 ../weekly.html#life
     「還不知道的事」的金色 box 改寫成「這跟你有什麼關係」，具體說明對一般讀者的影響，結尾保留「未來可能的發展」一行
+    週報可省略「這篇要回答什麼」與「結論」兩段（目錄連結一起刪），其他照用
     卡片加在 weekly.html 的 LIFE:START／TECH:START／SOCIETY:START 標記後面，格式同下方註解，
     但 .d 寫「YYYY.MM.DD・生活週報」、<span> 寫主題分類（2 字）
 -->
@@ -92,21 +93,28 @@ footer a{color:var(--gold);text-decoration:none}
   <div class="brand"><a href="../deep.html">深度拆解</a> · BlackLi Board</div>
   <div class="date">【YYYY.MM.DD】・閱讀約【N】分鐘</div>
   <h1>【標題：標題要符合內文：問句只在文章真的回答了這個問題時才用，文章沒有給出答案的就寫成直述句，直接說發生什麼、關鍵數字；不要為了吸引點擊而用問句，例如：黃仁勳 11 天內辭職又回任，輝達董事會的決定經過】</h1>
-  <div class="tldr"><b>一句話看懂</b>【用一兩句話說清楚這件事是什麼、為什麼大家在討論】</div>
+  <div class="tldr"><b>一句話看懂</b>【這篇要回答的問題、答案、為什麼重要，一兩句】</div>
 </div></header>
 
 <nav class="toc"><div class="wrap">
-  <a href="#timeline">時間線</a><a href="#facts">事實</a><a href="#views">各方觀點</a><a href="#stances">立場</a><a href="#interests">利益</a><a href="#unknown">還不知道的事</a><a href="#sources">來源</a>
+  <a href="#question">問題</a><a href="#timeline">來龍去脈</a><a href="#facts">事實</a><a href="#views">各方觀點</a><a href="#stances">立場</a><a href="#interests">利益</a><a href="#unknown">其他解釋</a><a href="#conclusion">結論</a><a href="#sources">來源</a>
 </div></nav>
 
 <main class="wrap">
 
+<section id="question">
+  <h2>這篇要回答什麼</h2>
+  <p>【開頭用事件裡的一個細節或矛盾帶出問題，例如「油價凍漲了，為什麼中油說每天虧損？」；接著一句話寫出這篇要回答的問題】</p>
+</section>
+
 <section id="timeline">
-  <h2>時間線</h2>
+  <h2>來龍去脈</h2>
   <ul class="timeline">
     <li><time>【YYYY.MM.DD】</time>【發生了什麼】</li>
     <li><time>【YYYY.MM.DD】</time>【發生了什麼】</li>
   </ul>
+  <p>【學者、智庫或研究怎麼看這類事（標明是誰、背後是誰）；以前類似的事怎麼收場】</p>
+  <p class="note">怎麼拆：【一句話：用了哪幾種資料（官方文件、各方聲明、研究報告……）、哪個思考工具】</p>
 </section>
 
 <section id="facts">
@@ -122,6 +130,7 @@ footer a{color:var(--gold);text-decoration:none}
     <tr><th>誰</th><th>怎麼解讀</th><th>依據</th></tr>
     <tr><td>【A 方】</td><td>【他們的說法】</td><td>【出處】</td></tr>
     <tr><td>【B 方】</td><td>【他們的說法】</td><td>【出處】</td></tr>
+    <tr><td>另一種解釋</td><td>【主流說法以外的原因；查不到就寫「目前沒有查到其他說法」】</td><td>【出處】</td></tr>
   </table></div>
 </section>
 
@@ -138,9 +147,14 @@ footer a{color:var(--gold);text-decoration:none}
 </section>
 
 <section id="unknown">
-  <h2>還不知道的事</h2>
-  <ul><li>【尚未證實、仍待觀察，或各方說法矛盾的地方】</li></ul>
-  <div class="box"><strong>接下來可以觀察</strong><br>【下一個關鍵時間點或指標】<br><b>未來可能的發展</b>【一兩句：接下來可能怎麼發展？有不只一種可能就分開寫，各寫出要看什麼條件或時間點；也說明這是短期波動，還是會持續一段時間的變化。只根據來源與專家說法，不預測漲跌、不下價值判斷】</div>
+  <h2>其他解釋與限制</h2>
+  <ul><li>【別的說法與它的證據；哪個解釋證據比較多（判斷證據，不判斷對錯）】</li><li>【這篇的限制：哪些資料讀不到、哪一方沒有回應】</li><li>【還不知道的事：尚未證實、仍待觀察，或各方說法矛盾的地方】</li></ul>
+</section>
+
+<section id="conclusion">
+  <h2>結論</h2>
+  <p>【回答「這篇要回答什麼」的問題，三到五句】</p>
+  <div class="box"><strong>接下來可以觀察</strong><br>【下一個關鍵時間點或指標】<br><b>未來可能的發展</b>【有不只一種可能就分開寫，各寫出要看什麼條件或時間點、出現什麼就代表這條成真，結尾標（把握：高／中／低）；也說明這是短期波動，還是會持續一段時間的變化。只根據來源與專家說法，不預測漲跌、不下價值判斷】</div>
 </section>
 
 <section id="sources">
