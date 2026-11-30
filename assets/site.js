@@ -214,12 +214,21 @@
      任何 <button data-share data-title="標題" data-hash="b1"> 都能用；沒有 data-hash 就分享整頁 */
   const shareUrl = h => location.href.split('#')[0].replace(/[?&]x=\d+/, '') + (h ? '#' + h : '');
   const closeShare = () => document.querySelectorAll('.bb-share-pop').forEach(p => p.remove());
+  // 文章頁最上面的「分享」：連同 30 秒重點一起帶出去（標題＋一句話看懂＋三行），丟 LINE 群組不用自己打字
+  const gistText = () => {
+    const h1 = document.querySelector('header h1'), tl = document.querySelector('.tldr');
+    if (!h1 || !tl) return '';
+    const lines = [...tl.querySelectorAll('.t30 li')].map(li => '・' + li.innerText.trim());
+    const tc = tl.cloneNode(true); tc.querySelectorAll('b:first-child,.t30').forEach(x => x.remove());
+    return [h1.textContent.trim(), '', tc.innerText.trim(), ...lines].join('\n').trim();
+  };
   document.addEventListener('click', async e => {
     const b = e.target.closest('[data-share]');
     if (!b) { if (!e.target.closest('.bb-share-pop')) closeShare(); return; }
     const title = b.dataset.title || document.title, url = shareUrl(b.dataset.hash);
+    const gist = (!b.dataset.hash && b.closest('.bb-tools')) ? gistText() : '';
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-      try { await navigator.share({title, url}); } catch (err) {} return;
+      try { await navigator.share(gist ? {title, text: gist, url} : {title, url}); } catch (err) {} return;
     }
     if (b.nextElementSibling && b.nextElementSibling.classList.contains('bb-share-pop')) { closeShare(); return; }
     closeShare();
@@ -228,12 +237,19 @@
     pop.innerHTML = `<a href="https://social-plugins.line.me/lineit/share?url=${u}" target="_blank" rel="noopener">LINE</a>` +
       `<a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a>` +
       `<a href="https://www.threads.net/intent/post?text=${t}%20${u}" target="_blank" rel="noopener">Threads</a>` +
+      (gist ? `<button type="button" data-copy-gist>複製重點＋連結</button>` : '') +
       `<button type="button" data-copy>複製連結</button>`;
     b.after(pop);
     if (b.closest('.bb-tools')) pop.style.left = b.offsetLeft + 'px'; // 選單對齊「分享」那顆按鈕
     pop.querySelector('[data-copy]').onclick = async ev => {
       const c = ev.currentTarget;
       try { await navigator.clipboard.writeText(url); c.textContent = '已複製'; } catch (err) { prompt('複製這個連結', url); }
+      setTimeout(closeShare, 900);
+    };
+    const cg = pop.querySelector('[data-copy-gist]');
+    if (cg) cg.onclick = async ev => {
+      const c = ev.currentTarget, all = gist + '\n\n' + url;
+      try { await navigator.clipboard.writeText(all); c.textContent = '已複製'; } catch (err) { prompt('複製這段文字', all); }
       setTimeout(closeShare, 900);
     };
   });
