@@ -272,7 +272,7 @@ a:hover .u,a:focus-visible .u{background-size:100% 2px}
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
     /* 首頁黑板頭條：往下滑時微微往上飄、慢慢淡出，像黑板被推遠 */
-    .hub .front{animation:bb-recede linear both;animation-timeline:scroll(root);animation-range:0 420px}
+    @media (min-width:861px){.hub .front{animation:bb-recede linear both;animation-timeline:scroll(root);animation-range:0 420px}}
     @keyframes bb-recede{to{transform:translateY(-30px);opacity:.6}}
     /* 區塊標題上方的粗線：滑進來時從左畫到右 */
     .hub .sh{border-top-color:transparent;background:linear-gradient(var(--ink),var(--ink)) 0 0/0 2px no-repeat;animation:bb-rule linear both;animation-timeline:view();animation-range:entry 10% entry 80%}
