@@ -1,5 +1,5 @@
 /* 今日小考：首頁、新聞頁、每篇文章底下共用。
-   BBQuiz.mount(el, {base:'', pick:true})      今天的 3 題（pick：可以選日期）
+   BBQuiz.mount(el, {base:'', pick:true})      小考「試看覓」
    BBQuiz.article(el, {base:'../', path:'reports/2026-11-28.html'})  只出跟這篇有關的題目
    成績只存在讀者自己的瀏覽器（bb.quiz、bb.quizq）。 */
 (() => {
@@ -60,24 +60,20 @@
       if (!all.length) { box.innerHTML = '<p class="qz-muted">今天的小考還沒出好，早上 7 點後再來看看。</p>'; return; }
       const start = k => {
         const qz = all[k], res = S.get('quiz', {});
-        const label = qz.date === today() ? '今天' : md(qz.date);
-        const head = () => `<div class="qz-head"><div><h3>考考你：${label} 的 ${qz.questions.length} 題</h3><p class="qz-rec">${recLine()}</p></div>
-          ${o.pick && all.length > 1 ? `<select class="qz-pick" aria-label="換一天的小考">${all.map((q, n) => `<option value="${n}"${n === k ? ' selected' : ''}>${md(q.date)}${res[q.date] ? `（${res[q.date].score}/${res[q.date].total}）` : ''}</option>`).join('')}</select>` : ''}</div>`;
-        o.bind = () => { const p = box.querySelector('.qz-pick'); if (p) p.onchange = () => start(+p.value); };
+        const head = () => `<div class="qz-head"><div><h3>試看覓</h3><p class="qz-rec">${recLine()}</p></div></div>`;
+        // 做完的評語：全對／差一題／其他／全錯
+        const say = (sc, t) => sc === t ? '明天繼續保持。' : sc === 0 ? '你確定有看嗎？' : sc === t - 1 ? '還可以啦。' : '不及格捏。';
         const finish = marks => {
           const score = marks.filter(Boolean).length, total = qz.questions.length, r = S.get('quiz', {});
           r[qz.date] = {score, total}; S.set('quiz', r);
           const wrong = qz.questions.filter((_, n) => !marks[n]);
-          const msg = score === total ? '全對，這兩天的新聞你都看懂了。' : score >= total - 1 ? '只差一題，很不錯。' : '沒關係，點進文章再看一次就記住了。';
+          const msg = say(score, total);
           box.innerHTML = head() + `<div class="qz-done"><div class="qz-big">${score}<small>/${total}</small></div><p>${msg}</p>
-            ${wrong.length ? `<ul class="qz-wrong">${wrong.map(q => `<li><a href="${esc(o.base + q.link)}">${esc(q.q)}</a></li>`).join('')}</ul>` : ''}
-            <button type="button" class="qz-again">再做一次</button></div>`;
-          o.bind(); box.querySelector('.qz-again').onclick = () => start(k);
+            ${wrong.length ? `<ul class="qz-wrong">${wrong.map(q => `<li><a href="${esc(o.base + q.link)}">${esc(q.q)}</a></li>`).join('')}</ul>` : ''}</div>`;
         };
         const prev = res[qz.date];
-        if (prev && !o.fresh) {
-          box.innerHTML = head() + `<div class="qz-done"><div class="qz-big">${prev.score}<small>/${prev.total}</small></div><p>${label}的已經做過了。</p><button type="button" class="qz-again">再做一次</button></div>`;
-          o.bind(); box.querySelector('.qz-again').onclick = () => { o.fresh = true; start(k); };
+        if (prev) {
+          box.innerHTML = head() + `<div class="qz-done"><div class="qz-big">${prev.score}<small>/${prev.total}</small></div><p>${say(prev.score, prev.total)}</p></div>`;
           return;
         }
         run(box, qz.questions, o, head, finish);

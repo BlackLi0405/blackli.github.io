@@ -45,7 +45,7 @@
     for (let i = 0; set.has(today(-i)); i++) n++;
     return n;
   }
-  /* ---------- 今日一問：每天換一題，首頁和身心頁共用 ---------- */
+  /* ---------- 問問自己：每天換一題，首頁和身心頁共用 ---------- */
   /* 每題標出參考的自我覺察書籍或研究（題目為本站自行撰寫，只取觀念、不引用原文） */
   const QUESTIONS = [
     ['今天讓你不舒服的那件事，先別問「我為什麼會這樣」，改問「是什麼讓我這樣反應」，答案是什麼？', '《深度洞察力》'],
@@ -120,10 +120,9 @@
     const follow = (c, where, how = 'append') => {
       const col = COLS.find(x => x[0] === c); if (!col || !where) return;
       const b = Object.assign(document.createElement('button'), {type: 'button', className: 'bb-follow'});
-      // 文章工具列空間小，只寫「追蹤」；其他地方寫出專欄名稱
-      const short = where.classList && where.classList.contains('bb-tools');
-      if (short) b.setAttribute('aria-label', `追蹤${col[1]}`);
-      const paint = () => { const on = followed(c); b.setAttribute('aria-pressed', String(on)); b.textContent = short ? (on ? '已追蹤' : '追蹤') : on ? `已追蹤${col[1]}` : `追蹤${col[1]}`; };
+      // 按鈕只寫「追蹤／已追蹤」，專欄名稱留給讀螢幕的人
+      b.setAttribute('aria-label', `追蹤${col[1]}`);
+      const paint = () => { const on = followed(c); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '已追蹤' : '追蹤'; };
       b.addEventListener('click', () => { toggle('follow', c); paint(); }); paint(); where[how](b);
     };
     if (here === 'weekly.html') document.querySelectorAll('.tp[id] > .tp-h, .tp[id] .tp-h').forEach(h => follow(h.closest('.tp').id, h));

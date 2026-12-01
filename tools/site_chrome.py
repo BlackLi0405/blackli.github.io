@@ -10,8 +10,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BRAND = "BlackLi Board"
 SITE = "https://blackli0405.github.io/blackli.github.io/"
 LINKS = [  # (文字, 路徑, 判斷目前頁面用的 key, 選單裡的小字說明)；點左邊的網站名稱也會回首頁
-    ("首頁", "index.html", "home", "今日拆解・小考・今日一問"),
-    ("新聞", "news.html", "news", "財經・國際・盤後・盤前・今日小考"),
+    ("首頁", "index.html", "home", "拆解・試看覓・留給自己幾分鐘"),
+    ("新聞", "news.html", "news", "財經・國際・盤後・盤前・試看覓"),
     ("專欄", "weekly.html", "weekly", "生活・科技・社會・身心・深度拆解・冷知識"),
     ("工具", "tools.html", "tools", "上班・休假・便條・飲料・出遊・理財"),
     ("關於", "about.html", "about", "網站初衷與拆解方法"),
@@ -48,19 +48,14 @@ def nav(pre, key):
 def foot(pre):
     p = pre
     small = logo(pre).replace(' width="36" height="36"', ' width="30" height="30"')
-    return (f'<!-- SITE-FOOT:START -->\n<div class="sf"><div class="sf-in">'
-            f'<div><div class="sf-brand">{small}</div>'
-            f'<p>把複雜的事寫在黑板上：分清楚事實、觀點、立場與利益，用幾分鐘看懂。</p>'
-            f'<p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div>'
-            f'<div><h5>每天讀</h5><ul><li><a href="{p}index.html">首頁</a></li><li><a href="{p}news.html">新聞</a></li>'
-            f'<li><a href="{p}weekly.html">專欄</a></li><li><a href="{p}facts.html">冷知識</a></li><li><a href="{p}mind.html">喘口氣</a></li></ul></div>'
-            f'<div><h5>工具</h5><ul><li><a href="{p}pay.html">上班算一算</a></li><li><a href="{p}leave.html">休假中心</a></li><li><a href="{p}memo.html">工作便條</a></li>'
-            f'<li><a href="{p}guide.html">按主題查</a></li><li><a href="{p}drinks.html">飲料新品</a></li><li><a href="{p}travel.html">出遊情報</a></li><li><a href="{p}tools.html">全部工具</a></li></ul></div>'
-            f'<div><h5>關於</h5><ul><li><a href="{p}about.html">關於本站</a></li>'
-            f'<li><a href="{p}method.html">我怎麼拆解資訊</a></li><li><a href="{p}method.html#sources">來源原則</a></li>'
-            f'<li><a href="{p}about.html#disclaimer">免責聲明</a></li></ul></div>'
-            f'</div><div class="sf-bottom"><span>© 2026 {BRAND}</span>'
-            f'<span>內容整理自公開資料與新聞報導，僅供參考，不構成投資建議。</span></div></div>\n<!-- SITE-FOOT:END -->')
+    links = "".join(f'<a href="{p}{href}">{t}</a>' for t, href, *_ in LINKS) + f'<a href="{p}saved.html">我的黑板</a>'
+    # 頁尾跟上方選單一致：一排連結；最下面一行左邊版權＋免責聲明，右邊外觀切換
+    return (f'<!-- SITE-FOOT:START -->\n<div class="sf"><div class="sf-in sf-v2">'
+            f'<div class="sf-brand">{small}</div>'
+            f'<nav class="sf-nav" aria-label="頁尾選單">{links}</nav>'
+            f'</div><div class="sf-bottom"><span>© 2026 {BRAND}・<a href="{p}about.html#disclaimer">免責聲明</a></span>'
+            f'<p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p>'
+            f'</div></div>\n<!-- SITE-FOOT:END -->')
 
 def apply(path):
     rel = path.relative_to(ROOT).as_posix()

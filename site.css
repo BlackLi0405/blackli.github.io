@@ -662,3 +662,30 @@ body.bb-short .bb-box-more{display:flex}
   .bb-side a.on{color:var(--ink);border-left-color:var(--hl);font-weight:700}
   .bb-side i{font-style:normal;font-size:12px;font-weight:700;margin-right:6px;color:var(--ink)}
 }
+
+/* 2026-12-01 手機：黑板上的篩選列平均分開（新聞、專欄、留給自己幾分鐘）；「下一篇預計」放在大標題右邊同一行，放不下自動換行 */
+@media (max-width:760px){
+  .hub .pills,.hub .wk-pills{justify-content:space-between}
+  .hub .ph h1:has(+ .nx:not([hidden])){display:inline-block;margin-right:14px;vertical-align:baseline}
+  .hub .ph h1 + .nx:not([hidden]){display:inline-block;margin-top:0!important;vertical-align:baseline}
+}
+
+/* 2026-12-01 頁尾改版：一排連結跟上方選單一致，最下面一行左邊版權＋免責聲明、右邊外觀 */
+.sf-in.sf-v2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;padding-bottom:20px}
+.sf-v2 .sf-brand{margin:0}
+.sf-nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+.sf-nav a{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.sf-bottom{align-items:center}
+.sf-bottom .bb-theme{margin:0}
+@media (max-width:760px){
+  .sf-in.sf-v2{padding:24px 16px 8px}
+  .sf-nav{width:100%;justify-content:space-between;gap:0 12px}
+}
+
+/* 2026-12-01 手機：黑板下方留白縮小（黑板內底部、黑板下第一區上方） */
+@media (max-width:760px){
+  .hub .ph{padding-bottom:20px}
+  .hub main > .sec:first-child,.hub main > .w.sec:first-child,.hub main > .w > .sec:first-child{padding-top:24px}
+  .hub main > .ch:first-of-type{padding-top:24px}
+  #list .day:first-child{padding-top:0}
+}
