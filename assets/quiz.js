@@ -61,7 +61,7 @@
       const start = k => {
         const qz = all[k], res = S.get('quiz', {});
         const label = qz.date === today() ? '今天' : md(qz.date);
-        const head = () => `<div class="qz-head"><div><h3>看懂了沒？${label}的 ${qz.questions.length} 題</h3><p class="qz-rec">${recLine()}</p></div>
+        const head = () => `<div class="qz-head"><div><h3>考考你：${label} 的 ${qz.questions.length} 題</h3><p class="qz-rec">${recLine()}</p></div>
           ${o.pick && all.length > 1 ? `<select class="qz-pick" aria-label="換一天的小考">${all.map((q, n) => `<option value="${n}"${n === k ? ' selected' : ''}>${md(q.date)}${res[q.date] ? `（${res[q.date].score}/${res[q.date].total}）` : ''}</option>`).join('')}</select>` : ''}</div>`;
         o.bind = () => { const p = box.querySelector('.qz-pick'); if (p) p.onchange = () => start(+p.value); };
         const finish = marks => {
