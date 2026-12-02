@@ -284,9 +284,7 @@
     const paintSave = () => { const on = isSaved(); saveBtn.setAttribute('aria-pressed', String(on)); saveBtn.textContent = on ? '已收藏' : '收藏'; };
     paintSave();
     const main = document.querySelector('main');
-    const note = document.createElement('p'); note.className = 'bb-short-note bb-keep';
-    note.textContent = '現在是 30 秒版：每段只留一句重點。想細看哪一段，按那段的「看這段全文」；要回到完整文章，再按一次「30 秒版」。';
-    main.prepend(note);
+    // 30 秒版不再在文章最上面跳出說明框（按鈕本身已經看得出是開著的）
     const pref = store.get('read', {});
     if (location.hash === '#30s') pref.short = true; // 從首頁「30 秒看重點」進來：這次直接開 30 秒版，不改存下來的偏好
     const apply = () => {
