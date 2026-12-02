@@ -55,7 +55,7 @@
 }
 .fq{list-style:none;margin:0;padding:0;max-width:900px;counter-reset:none}
 .fq li{border-top:1px solid var(--hair)}
-.fq a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:16px 0;color:var(--ink);text-decoration:none}
+.fq a{display:block;padding:16px 0;color:var(--ink);text-decoration:none}
 .fq a span{font-family:Inter,sans-serif;font-weight:900;font-size:21px;color:var(--hl-ink)}
 .fq a b{font-size:clamp(18px,2vw,22px);font-weight:800;line-height:1.5}
 .fq a em{font-style:normal;font-size:13px;color:var(--mute);font-weight:700}
@@ -287,8 +287,9 @@
 fetch('data/facts.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
   const w = d.weeks && d.weeks[0]; if (!w) return;
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  document.getElementById('fq').innerHTML = w.items.map((it, i) => `<li><a href="facts.html#f${i + 1}"><span>${i + 1}</span><b>${esc(it.q)}</b><em>${esc(it.tag)}</em></a></li>`).join('')
-    + `<li class="go"><a href="facts.html">${+w.date.slice(5, 7)}/${+w.date.slice(8)} 的 ${w.items.length} 則，從第 1 則開始看</a></li>`;
+  // 一行一題就看得出是清單：不加編號、不加分類（這一區已經叫冷知識）
+  document.getElementById('fq').innerHTML = w.items.map((it, i) => `<li><a href="facts.html#f${i + 1}"><b>${esc(it.q)}</b></a></li>`).join('')
+    + `<li class="go"><a href="facts.html">一題一題看，附圖解 →</a></li>`;
   if (w.think) document.getElementById('think').innerHTML = `<div class="think"><small>想一想</small><p>${esc(w.think)}</p></div>`;
   window.BB_FACTS = w.items; document.dispatchEvent(new Event('bb-facts'));
 }).catch(() => {});
