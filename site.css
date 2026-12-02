@@ -693,3 +693,5 @@ body.bb-short .bb-box-more{display:flex}
 .bb-tools button[data-t="big"]{min-width:44px;justify-content:center}
 /* 小考三個選項（考「為什麼」，選項是一句話）：排成一欄比較好讀 */
 .qz-opts:has(> button:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
+/* 文章頁：日期時間放在標題下面，小字灰色，是次要資訊 */
+header.hero .wrap > h1 + .date{font-size:13px;margin:8px 0 14px;letter-spacing:.02em}

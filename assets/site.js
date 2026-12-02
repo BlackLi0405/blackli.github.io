@@ -257,6 +257,9 @@
   /* ---------- 文章閱讀工具 ---------- */
   const isArticle = /\/reports\/[^/]+\.html$/.test(location.pathname) && document.querySelector('main');
   if (isArticle) {
+    // 跟一般新聞網站一樣：分類 → 標題 → 日期時間（小字）→ 簡述
+    { const d = document.querySelector('header.hero .date'), h = document.querySelector('header.hero h1');
+      if (d && h && d.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING) h.after(d); }
     // 文章開頭已經有大標題；第一則拆解如果又是同一個標題，就不再重複顯示
     { const h1 = document.querySelector('header h1'), h2 = document.querySelector('article#main > h2');
       if (h1 && h2 && h1.textContent.trim() === h2.textContent.trim()) h2.classList.add('bb-dup'); }
