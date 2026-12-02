@@ -943,9 +943,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const cards = [...document.querySelectorAll('.feed a.card')].map(parse).sort((a, b) => b.date.localeCompare(a.date));
   const latest = k => cards.find(c => c.kind === k);
   const md = d => d ? `${+d.slice(5, 7)}/${+d.slice(8)}` : '';
-  // 日期改成相對說法：今天、昨天；更早的才寫幾月幾號、週幾
-  const YD = new Date(Date.parse(T + 'T12:00:00+08:00') - 864e5).toLocaleDateString('sv-SE', {timeZone: 'Asia/Taipei'});
-  const when = d => d === T ? '今天' : d === YD ? '昨天' : `${md(d)} 週${wd(d)}`;
+  // 日期：今天出的不寫（每天都會更新，寫了是多餘）；還掛著舊的那篇才寫幾月幾號、週幾
+  const when = d => d === T ? '' : `${md(d)} 週${wd(d)}`;
+  // 「讀幾分鐘」：前面有日期才加逗號
+  const rtx = (el, rt) => { const prev = el.previousSibling; el.textContent = (prev && /\S$/.test(prev.textContent) ? '，' : '') + `讀 ${rt} 分鐘`; };
   let seen = window.BB ? BB.store.get('seen', []) : [];
   const isRead = c => seen.includes(c.href);
   // 看過的文章：日期旁畫一個粉筆勾
@@ -1016,14 +1017,14 @@ document.addEventListener('DOMContentLoaded', () => {
     lead.innerHTML = `<span class="meta"><b>財經拆解</b>　${when(b.date)}<span class="rt"></span>${tick(b)}</span><h1><a href="${esc(b.href)}"></a></h1><p class="tl" hidden></p><a class="go" href="${esc(b.href)}">讀完整拆解</a><a class="go s" href="${esc(b.href)}#30s">講重點</a>` +
       (b.items.length > 1 ? `<div class="bf">${b.items.slice(1, 3).map((it, i) => `<a href="${esc(b.href)}#b${i + 1}"><small>${esc(it.k)}</small><span class="u">${esc(it.t)}</span></a>`).join('')}</div>` : '');
     chalk(lead.querySelector('h1 a'), head(b), !isRead(b));
-    article(b).then(({tldr, lede, rt}) => { const p = lead.querySelector('.tl'), t = tldr || lede; if (t) { p.textContent = t; p.hidden = false; } if (rt) lead.querySelector('.rt').textContent = `，讀 ${rt} 分鐘`; });
+    article(b).then(({tldr, lede, rt}) => { const p = lead.querySelector('.tl'), t = tldr || lede; if (t) { p.textContent = t; p.hidden = false; } if (rt) rtx(lead.querySelector('.rt'), rt); });
   }
   // 黑板右邊：國際早報的拆解（黑板上兩篇早報都看得到）
   const w = latest('world');
   if (w) {
     const side = document.getElementById('side');
     side.innerHTML = `<a class="wl" href="${esc(w.href)}"><small>國際拆解　${when(w.date)}<span class="rt"></span>${tick(w)}</small><b class="u">${esc(head(w))}</b><p hidden></p><span class="go">讀國際拆解</span></a>`;
-    article(w).then(({h1, tldr, lede, rt}) => { const a = side.querySelector('.wl'); if (h1) a.querySelector('b').textContent = h1; if (rt) a.querySelector('.rt').textContent = `，讀 ${rt} 分鐘`; const t = tldr || lede, p = a.querySelector('p'); if (t) { p.textContent = t; p.hidden = false; } });
+    article(w).then(({h1, tldr, lede, rt}) => { const a = side.querySelector('.wl'); if (h1) a.querySelector('b').textContent = h1; if (rt) rtx(a.querySelector('.rt'), rt); const t = tldr || lede, p = a.querySelector('p'); if (t) { p.textContent = t; p.hidden = false; } });
   }
 
   // 現在這個時段最新、還沒看過的那篇（早報由黑板頭條的粉筆字負責）
@@ -1062,7 +1063,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const next = c.date === T ? '' : p.trade && weekend ? '週末休市，下週一更新' : `下一篇：今天 ${p.t}`;
     a.innerHTML = `<span class="meta"><b>${p.lab}</b>　${when(c.date)}<span class="rt"></span>${tick(c)}${c === slot && justNow(c, p.t) ? '<span class="fresh">剛更新</span>' : ''}</span><h3><span class="u">${esc(head(c))}</span></h3><p hidden></p>${next ? `<span class="next">${next}</span>` : ''}`;
     row.appendChild(a);
-    article(c).then(({h1, tldr, lede, rt}) => { if (rt) a.querySelector('.rt').textContent = `，讀 ${rt} 分鐘`; if (h1) a.querySelector('h3 .u').textContent = h1; const t = tldr || lede, el = a.querySelector('p'); if (t) { el.textContent = t; el.hidden = false; } });
+    article(c).then(({h1, tldr, lede, rt}) => { if (rt) rtx(a.querySelector('.rt'), rt); if (h1) a.querySelector('h3 .u').textContent = h1; const t = tldr || lede, el = a.querySelector('p'); if (t) { el.textContent = t; el.hidden = false; } });
   });
 
 
@@ -1074,7 +1075,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (dp && !old(dp.date)) {
       const f = document.getElementById('feat'); f.href = dp.href; f.hidden = false;
       f.innerHTML = `<span class="meta"><b>深度拆解</b>　${md(dp.date)}<span class="rt"></span>${tick(dp)}</span><h3><span class="u">${esc(head(dp))}</span></h3><p hidden></p>`;
-      article(dp).then(({tldr, rt}) => { if (rt) f.querySelector('.rt').textContent = `，讀 ${rt} 分鐘`; if (tldr) { const p = f.querySelector('p'); p.textContent = tldr; p.hidden = false; } });
+      article(dp).then(({tldr, rt}) => { if (rt) rtx(f.querySelector('.rt'), rt); if (tldr) { const p = f.querySelector('p'); p.textContent = tldr; p.hidden = false; } });
     }
     const spec = [[w, 'life', '生活'], [w, 'tech', '科技'], [w, 'society', '社會'], [m, 'mind', '身心']];
     document.getElementById('rows').innerHTML = spec.map(([doc, f, label]) => { const c = first(doc, f); if (!c || old(c.date)) return '';
