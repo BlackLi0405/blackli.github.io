@@ -210,6 +210,10 @@
 .duty small em{font-style:normal;color:var(--chalk-y);margin-right:6px}
 .duty b{display:block;margin-top:6px;font-family:var(--head);font-size:18px;line-height:1.45;font-weight:700}
 .duty .go{display:inline-block;margin-top:8px;font-size:14px;font-weight:800;color:var(--hl)}
+/* 臨時重大消息：跟盤後、盤前分開，用紅色「臨時」小標和紅框，一眼看得出不是平常的更新 */
+.duty.alert{border-color:#E8735A!important}
+.duty.alert small em{color:#FF9A85}
+.duty.alert .src{display:block;margin-top:8px;font-size:13px;font-weight:700;color:rgba(242,239,230,.7)}
 .row3:has(> .col:only-child){grid-template-columns:minmax(0,1fr)}
 @media (min-width:861px){
   .side-col .duty:not([hidden]){margin:0 0 18px 32px}
@@ -1039,6 +1043,14 @@ document.addEventListener('DOMContentLoaded', () => {
     du.hidden = false;
     article(fresh).then(({h1}) => { if (h1) du.querySelector('b.u').textContent = h1; });
   }
+  // 臨時重大消息（data/alert.json）：有效期間內蓋過盤後／盤前；只寫事實一句話＋官方來源，規則見 tools/alert-rules.md
+  fetch('data/alert.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(al => {
+    if (!al || !al.t || !al.href || !al.until || Date.now() >= Date.parse(al.until)) return;
+    const du = document.getElementById('duty'), at = al.at ? new Date(al.at).toLocaleTimeString('sv-SE', {timeZone: 'Asia/Taipei'}).slice(0, 5) : '';
+    du.classList.add('alert');
+    du.innerHTML = `<a href="${esc(al.href)}" target="_blank" rel="noopener"><small><em>臨時</em>${at ? `今天 ${at}` : ''}</small><b class="u">${esc(al.t)}</b><span class="src">來源：${esc(al.src || '')}${al.note ? `（${esc(al.note)}）` : ''} ↗</span></a>`;
+    du.hidden = false;
+  }).catch(() => {});
   // 第二層：台股盤後、美股盤前（國際早報已經在黑板上；右上角那篇不再重複），各放標題和一句重點
   const P = [{k: 'close', lab: '台股盤後', t: '16:30', trade: true}, {k: 'pre', lab: '美股盤前', t: '20:00', trade: true}];
   const row = document.getElementById('row3'); row.innerHTML = '';
