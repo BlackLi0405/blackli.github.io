@@ -266,7 +266,7 @@
     const bar = document.createElement('div'); bar.className = 'bb-tools';
     bar.innerHTML = '<button type="button" data-t="short" aria-pressed="false">30 秒版</button>' +
       ('speechSynthesis' in window ? '<button type="button" data-t="listen" aria-pressed="false">聽文章</button>' : '') +
-      '<button type="button" data-t="big" aria-pressed="false">Aa 大字</button>' +
+      '<button type="button" data-t="big" aria-pressed="false" aria-label="大字" title="大字">Aa</button>' +
       '<button type="button" data-t="save" aria-pressed="false">收藏</button>' +
       '<button type="button" data-share>分享</button>';
     if (anchor) anchor.after(bar);

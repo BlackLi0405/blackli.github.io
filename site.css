@@ -689,3 +689,5 @@ body.bb-short .bb-box-more{display:flex}
   .hub main > .ch:first-of-type{padding-top:24px}
   #list .day:first-child{padding-top:0}
 }
+/* 文章工具列的「Aa」（大字）：只有兩個字母，按鈕留夠寬，手機上好按 */
+.bb-tools button[data-t="big"]{min-width:44px;justify-content:center}
