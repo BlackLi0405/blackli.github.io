@@ -1061,7 +1061,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const c = latest(p.k); if (!c) return;
     const a = document.createElement('a'); a.className = c === slot ? 'col guide' : 'col'; a.href = c.href;
     const next = c.date === T ? '' : p.trade && weekend ? '週末休市，下週一更新' : `下一篇：今天 ${p.t}`;
-    a.innerHTML = `<span class="meta"><b>${p.lab}</b>　${when(c.date)}<span class="rt"></span>${tick(c)}${c === slot && justNow(c, p.t) ? '<span class="fresh">剛更新</span>' : ''}</span><h3><span class="u">${esc(head(c))}</span></h3><p hidden></p>${next ? `<span class="next">${next}</span>` : ''}`;
+    a.innerHTML = `<span class="meta"><b>${p.lab}</b>　${[when(c.date), p.t].filter(Boolean).join(' ')}<span class="rt"></span>${tick(c)}${c === slot && justNow(c, p.t) ? '<span class="fresh">剛更新</span>' : ''}</span><h3><span class="u">${esc(head(c))}</span></h3><p hidden></p>${next ? `<span class="next">${next}</span>` : ''}`;
     row.appendChild(a);
     article(c).then(({h1, tldr, lede, rt}) => { if (rt) rtx(a.querySelector('.rt'), rt); if (h1) a.querySelector('h3 .u').textContent = h1; const t = tldr || lede, el = a.querySelector('p'); if (t) { el.textContent = t; el.hidden = false; } });
   });
