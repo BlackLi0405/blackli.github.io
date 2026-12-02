@@ -37,9 +37,10 @@
 .ab-you{margin:0;font-size:15px;font-weight:700;color:rgba(242,239,230,.85)}
 .ab-you b{color:var(--chalk-y)}
 .demo .hl{font-size:clamp(21px,4.6vw,28px);font-weight:700;line-height:1.5;color:var(--ink);margin:0 0 6px}
-.demo .hl mark{background:none;color:inherit;box-shadow:inset 0 -.32em 0 var(--hl-soft);transition:box-shadow .4s}
+.demo .hl mark{background:none;color:inherit;box-shadow:inset 0 -.32em 0 transparent;transition:box-shadow .4s}
 .demo.open .hl mark{box-shadow:inset 0 -.32em 0 var(--hl)}
-.demo .note{font-size:14px;color:var(--mute);margin:0 0 14px}
+.demo .hl{margin-bottom:14px}
+.demo .note{font-size:14px;color:var(--mute);margin:14px 0 0}
 .demo button{font:inherit;font-size:15px;font-weight:700;color:var(--on-accent);background:var(--accent);border:0;border-radius:99px;padding:9px 20px;cursor:pointer}
 .demo .rows{margin:16px 0 0}
 .demo .row{display:grid;grid-template-columns:4em 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.7;color:var(--ink2);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;visibility:hidden}
@@ -110,7 +111,6 @@
   <h2>試著分開看</h2>
   <div class="demo" id="demo">
     <p class="hl">咖啡豆成本暴漲，連鎖咖啡<mark>不得不</mark>漲價</p>
-    <p class="note">虛構的標題，只用來示範</p>
     <button type="button" aria-expanded="false">拆開看</button>
     <div class="rows" aria-live="polite">
       <div class="row"><span class="layer fact">事實</span><span>咖啡豆期貨一年漲了不少；某品牌中杯美式調漲 5 元。</span></div>
@@ -119,6 +119,7 @@
       <div class="row"><span class="layer interest">利益</span><span>把原因說成「國際原料」，比說「想多賺一點」容易被接受。</span></div>
     </div>
     <p class="after">標題裡的「不得不」，是觀點，不是事實。</p>
+    <p class="note">虛構的標題，只用來示範</p>
   </div>
 </section>
 

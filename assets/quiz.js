@@ -12,7 +12,7 @@
   const today = (o = 0) => new Date(Date.now() + 8 * 3600e3 + o * 864e5).toISOString().slice(0, 10);
   const load = base => fetch(base + 'data/quiz.json', {cache: 'no-cache'}).then(r => r.json()).then(j => (j.quizzes || []).filter(q => q.questions && q.questions.length));
 
-  // 連續幾天有作答、這 7 天答對幾題
+  // 連續幾天有作答
   function record() {
     const r = S.get('quiz', {});
     let streak = 0;
@@ -23,8 +23,9 @@
   }
   const recLine = () => {
     const {streak, ok, all} = record();
-    if (!all) return '答錯不扣分，每題都會告訴你答案在哪篇文章。';
-    return `${streak > 1 ? `連續答題 <b>${streak}</b> 天・` : ''}這 7 天答對 <b>${ok}</b>／${all} 題`;
+    // 不秀答對幾題（這裡是幫人看懂，不是考試）；連續來的人給一句鼓勵
+    if (streak > 1) return `連續答題 <b>${streak}</b> 天，謝謝你每天來讀。`;
+    return '答錯不扣分，每題都會告訴你答案在哪篇文章。';
   };
 
   // 一題一題作答；done(marks) 在最後一題答完後呼叫

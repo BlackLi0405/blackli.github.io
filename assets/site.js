@@ -257,6 +257,9 @@
   /* ---------- 文章閱讀工具 ---------- */
   const isArticle = /\/reports\/[^/]+\.html$/.test(location.pathname) && document.querySelector('main');
   if (isArticle) {
+    // 跟一般新聞網站一樣：分類 → 標題 → 日期時間（小字）→ 簡述
+    { const d = document.querySelector('header.hero .date'), h = document.querySelector('header.hero h1');
+      if (d && h && d.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING) h.after(d); }
     // 文章開頭已經有大標題；第一則拆解如果又是同一個標題，就不再重複顯示
     { const h1 = document.querySelector('header h1'), h2 = document.querySelector('article#main > h2');
       if (h1 && h2 && h1.textContent.trim() === h2.textContent.trim()) h2.classList.add('bb-dup'); }
@@ -266,7 +269,7 @@
     const bar = document.createElement('div'); bar.className = 'bb-tools';
     bar.innerHTML = '<button type="button" data-t="short" aria-pressed="false">30 秒版</button>' +
       ('speechSynthesis' in window ? '<button type="button" data-t="listen" aria-pressed="false">聽文章</button>' : '') +
-      '<button type="button" data-t="big" aria-pressed="false">Aa 大字</button>' +
+      '<button type="button" data-t="big" aria-pressed="false" aria-label="大字" title="大字">Aa</button>' +
       '<button type="button" data-t="save" aria-pressed="false">收藏</button>' +
       '<button type="button" data-share>分享</button>';
     if (anchor) anchor.after(bar);
@@ -284,9 +287,7 @@
     const paintSave = () => { const on = isSaved(); saveBtn.setAttribute('aria-pressed', String(on)); saveBtn.textContent = on ? '已收藏' : '收藏'; };
     paintSave();
     const main = document.querySelector('main');
-    const note = document.createElement('p'); note.className = 'bb-short-note bb-keep';
-    note.textContent = '現在是 30 秒版：每段只留一句重點。想細看哪一段，按那段的「看這段全文」；要回到完整文章，再按一次「30 秒版」。';
-    main.prepend(note);
+    // 30 秒版不再在文章最上面跳出說明框（按鈕本身已經看得出是開著的）
     const pref = store.get('read', {});
     if (location.hash === '#30s') pref.short = true; // 從首頁「30 秒看重點」進來：這次直接開 30 秒版，不改存下來的偏好
     const apply = () => {

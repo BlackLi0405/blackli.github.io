@@ -555,7 +555,7 @@ header.cb h1{color:var(--chalk)}
 header.cb .wrap > h1{font-size:clamp(28px,5vw,40px)!important;line-height:1.25!important;margin:6px 0 10px}
 
 /* ===== 按鈕：全站只用三種 =====
-   1. 主要按鈕（實心黃）：一頁裡最重要的那個動作，例如「開始」「寫進小本子」「排出我的行程」
+   1. 主要按鈕（實心黃）：一頁裡最重要的那個動作，例如「開始」「寫進小本本」「排出我的行程」
    2. 次要按鈕（細框）：追蹤、釘選、匯出、分享篩選、對調這類
    3. 文字按鈕（只有底線）：文章上方的工具列、「分享這則」——樣式在別處，這裡不動
    選項／篩選（全部、2026 年、實領薪水…）用次要按鈕的樣子，選到的那個變實心。 */
@@ -689,3 +689,9 @@ body.bb-short .bb-box-more{display:flex}
   .hub main > .ch:first-of-type{padding-top:24px}
   #list .day:first-child{padding-top:0}
 }
+/* 文章工具列的「Aa」（大字）：只有兩個字母，按鈕留夠寬，手機上好按 */
+.bb-tools button[data-t="big"]{min-width:44px;justify-content:center}
+/* 小考三個選項（考「為什麼」，選項是一句話）：排成一欄比較好讀 */
+.qz-opts:has(> button:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
+/* 文章頁：日期時間放在標題下面，小字灰色，是次要資訊 */
+header.hero .wrap > h1 + .date{font-size:13px;margin:8px 0 14px;letter-spacing:.02em}

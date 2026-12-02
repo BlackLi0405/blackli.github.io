@@ -27,8 +27,6 @@
 .tl-eq small{flex-basis:100%;font-size:13px;color:var(--chalk-y);text-decoration:underline;text-underline-offset:4px}
 .tl-hero h1{font-size:clamp(28px,5vw,40px);margin:8px 0 12px;line-height:1.25}
 .tl-hero p{max-width:620px;font-size:17px;line-height:1.8;opacity:.88;margin:0}
-.tl-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:rgba(242,239,230,.72)}
-.tl-meta b{color:var(--hl);font-weight:800;margin-right:4px}
 /* 手機跟新聞頁一樣：大標「工具」、一行小字、一排文字分頁（放不下就左右滑） */
 .tl-m{display:none}
 @media (max-width:979px){
@@ -36,7 +34,7 @@
   .tl-hero .kick,.tl-d{display:none!important}
   .tl-m{display:inline}
   .tl-hero h1{font-size:28px;line-height:1.15;margin:8px 0 10px}
-  .tl-meta{margin-top:14px;gap:4px 14px}
+  .tl-hero p.tl-sub{display:block;font-size:15px;opacity:.78;margin:0}
   .tl-tabs.tl-m{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px 22px;margin-top:18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .tl-tabs::-webkit-scrollbar{display:none}
   .tl-tabs a{flex:none;white-space:nowrap;padding:8px 0;font-size:14px;font-weight:700;color:rgba(242,239,230,.72);text-decoration:none}
@@ -117,8 +115,8 @@
   <div class="tl-hl">
   <div class="kick">工具</div>
   <h1><span class="tl-m">工具</span><span class="tl-d">我自己需要，<em>所以自己做</em></span></h1>
+  <p class="tl-m tl-sub">我自己需要，所以自己做。</p>
   <p class="tl-d">平常用的小工具，不是要錢就是難用，還得開好幾個 App。<br>乾脆自己做，全部放在同一個地方，打開就能用。</p>
-  <ul class="tl-meta"><li><b id="tkn">10</b>個工具</li><li><b>0</b>元，全部免費</li><li>不用註冊</li></ul>
   <nav class="tl-tabs tl-m" aria-label="工具"><a href="pay.html">上班算一算</a><a href="leave.html">休假中心</a><a href="memo.html">工作便條</a><a href="travel.html">出遊情報</a><a href="guide.html">按主題查</a><a href="drinks.html">飲料新品</a><a href="calc.html">理財</a><a href="trip.html">排行程</a><a href="skills.html">通用技能</a><a href="career.html">專業技能</a></nav>
   </div>
   <div class="tl-board chalk-t" aria-label="黑板">
@@ -147,7 +145,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const fmt = n => Math.round(n).toLocaleString('zh-TW');
   const today = new Date().toLocaleDateString('sv-SE', {timeZone: 'Asia/Taipei'});
-  $('tkn').textContent = document.querySelectorAll('.bt:not(.w6)').length;
   // 上班算一算：你上次算的
   const p = get('bb-pay-last');
   if (p && p.s) $('m-pay').innerHTML = `<div class="m-tabs"><span>實領薪水</span><span>加班費</span><span>資遣費</span></div><div class="m-row"><div class="m-f">月薪<b>${fmt(p.s)}</b></div><span class="m-arr">→</span><div class="m-f">實領<b>${fmt(p.out)}</b></div></div><div class="m-k">你上次算的（${p.yr} 年規定）</div>`;

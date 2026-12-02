@@ -35,14 +35,6 @@
 .more-b{background:none;border:0;color:var(--ink2);font:inherit;font-size:14px;font-weight:700;padding:10px 0 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .empty{border:1.5px dashed var(--line);border-radius:10px;padding:18px 20px;color:var(--mute);font-size:15px}
 .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
-/* 深度拆解：獨佔一屏，主文大、右邊列更早的 */
-.solo{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
-.solo .lead h3{font-size:clamp(28px,4vw,46px);line-height:1.3}
-.solo .lead .ex{-webkit-line-clamp:5;font-size:19px;line-height:1.85}
-.solo .side{padding-top:20px}
-.solo .side h4{font-size:14px;font-weight:800;color:var(--mute);margin:20px 0 0;letter-spacing:.04em}
-.solo .side .past{margin-top:8px}
-.solo .all{display:inline-block;margin-top:14px;font-weight:800;color:var(--accent)}
 /* 原始清單（排程寫在這裡）：程式讀完會藏起來，程式沒跑就照原樣顯示 */
 .src-feed a.card{display:block}
 /* 右側的主題導覽：標出現在在哪一屏 */
@@ -58,12 +50,12 @@
 /* 每一區照內容高度排，不再硬撐成一整個螢幕（之前上下留太多空白） */
 @media (min-width:900px){.duo .tp-d{min-height:3.4em}}
 @media (max-width:899px){
-  .duo,.solo{grid-template-columns:minmax(0,1fr)}
+  .duo{grid-template-columns:minmax(0,1fr)}
   .duo>.tp+.tp{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:40px;padding-top:40px}
 }
 .fq{list-style:none;margin:0;padding:0;max-width:900px;counter-reset:none}
 .fq li{border-top:1px solid var(--hair)}
-.fq a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:16px 0;color:var(--ink);text-decoration:none}
+.fq a{display:block;padding:16px 0;color:var(--ink);text-decoration:none}
 .fq a span{font-family:Inter,sans-serif;font-weight:900;font-size:21px;color:var(--hl-ink)}
 .fq a b{font-size:clamp(18px,2vw,22px);font-weight:800;line-height:1.5}
 .fq a em{font-style:normal;font-size:13px;color:var(--mute);font-weight:700}
@@ -192,7 +184,7 @@
   <div class="tp" id="deep" style="--c:var(--hl)">
     <div class="tp-h"><i></i><h2>深度拆解</h2></div>
     <p class="tp-d">事情沒那麼簡單，別只看標題。</p>
-    <div class="solo"><div class="view"></div><div class="side"></div></div>
+    <div class="view"></div>
     <div class="feed src-feed" data-feed="deep"><div class="empty"><b>第一篇準備中</b>可以先看看<a href="method.html">我怎麼拆解資訊</a>。</div></div>
   </div>
 </div></section>
@@ -295,8 +287,9 @@
 fetch('data/facts.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
   const w = d.weeks && d.weeks[0]; if (!w) return;
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  document.getElementById('fq').innerHTML = w.items.map((it, i) => `<li><a href="facts.html#f${i + 1}"><span>${i + 1}</span><b>${esc(it.q)}</b><em>${esc(it.tag)}</em></a></li>`).join('')
-    + `<li class="go"><a href="facts.html">${+w.date.slice(5, 7)}/${+w.date.slice(8)} 的 ${w.items.length} 則，從第 1 則開始看</a></li>`;
+  // 一行一題就看得出是清單：不加編號、不加分類（這一區已經叫冷知識）
+  document.getElementById('fq').innerHTML = w.items.map((it, i) => `<li><a href="facts.html#f${i + 1}"><b>${esc(it.q)}</b></a></li>`).join('')
+    + `<li class="go"><a href="facts.html">一題一題看，附圖解 →</a></li>`;
   if (w.think) document.getElementById('think').innerHTML = `<div class="think"><small>想一想</small><p>${esc(w.think)}</p></div>`;
   window.BB_FACTS = w.items; document.dispatchEvent(new Event('bb-facts'));
 }).catch(() => {});
@@ -320,9 +313,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const render = (tp, cards) => {
     if (!cards.length) return; latest[tp.id] = parse(cards[0]); const cs = cards.map(parse), view = tp.querySelector('.view');
     view.innerHTML = lead(cs[0]); excerpt(cs[0].href, view.querySelector('.ex'));
-    const side = tp.querySelector('.side');
-    if (side) side.innerHTML = (cs.length > 1 ? '<h4>更早的拆解</h4>' + past(cs.slice(1), 4) : '') + '<a class="all" href="deep.html">全部深度拆解</a>';
-    else view.insertAdjacentHTML('beforeend', past(cs.slice(1), 2));
+    // 每一區同一種排法（深度拆解也一樣）：最新一篇＋前兩篇標題，更早的收進「看更早的文章」
+    view.insertAdjacentHTML('beforeend', past(cs.slice(1), 2));
     tp.querySelector('.src-feed').hidden = true;
   };
   document.querySelectorAll('.tp').forEach(tp => render(tp, [...tp.querySelectorAll('.src-feed a.card')]));
