@@ -172,6 +172,9 @@
   .col.guide{order:-1;padding-left:0;border-left:0}
   .row3:has(.guide) .col:first-child:not(.guide){padding-left:18px;border-left:1px solid var(--line)}
   .col h3{font-size:19px}
+  /* 盤後／盤前左右滑：只有滑到眼前那一篇畫底線，滑走的那篇底線收起來 */
+  .row3 .col .u,.row3 .col.guide .u{animation:none;background-size:0 2px;transition:background-size .35s ease-out}
+  .row3 .col.vis .u{background-size:100% 2px}
   /* 休息一下、工具箱：細線格子，每格有名稱和一行說明 */
   .duo2{gap:48px}
   .duo2 .lst{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
@@ -931,6 +934,13 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.hub .sh').forEach(h => { h.classList.add('js-rule'); io.observe(h); });
   }
   // 手機：標題平常不畫黃色底線，只有點下去那一下才畫（太多線會刺眼）
+  // 例外：盤後／盤前左右滑那一排，滑到眼前的那篇畫底線，滑走的收起來
+  if (matchMedia('(max-width: 760px)').matches && 'IntersectionObserver' in window) {
+    const row = document.getElementById('row3');
+    const vo = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('vis', e.intersectionRatio >= .6)), {root: row, threshold: [0, .6]});
+    const watchRow = () => row && row.querySelectorAll('.col:not([data-vo])').forEach(c => { c.dataset.vo = '1'; vo.observe(c); });
+    watchRow(); if (row) new MutationObserver(watchRow).observe(row, {childList: true});
+  }
   const T = window.BB ? BB.today() : new Date().toLocaleDateString('sv-SE', {timeZone: 'Asia/Taipei'});
   const WD = '日一二三四五六';
   const wd = d => WD[new Date(d + 'T12:00:00+08:00').getDay()];
