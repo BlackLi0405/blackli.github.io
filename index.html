@@ -296,12 +296,12 @@
 
 <section class="sec"><div class="w duo2">
   <div>
-    <div class="sh"><h2>留給自己幾分鐘</h2><a href="mind.html">我的小本子</a></div>
+    <div class="sh"><h2>留給自己幾分鐘</h2><a href="mind.html">我的小本本</a></div>
     <div class="ask">
       <p class="ask-k">問問自己</p>
       <p class="ask-q" data-bb-question>今天有什麼小事讓你覺得被理解？</p>
       <textarea id="ask-a" rows="2" placeholder="寫一句就好，只存在你自己的手機或電腦裡。"></textarea>
-      <div class="ask-r"><button class="btn" type="button" id="ask-s">寫進小本子</button><span id="ask-st"></span></div>
+      <div class="ask-r"><button class="btn" type="button" id="ask-s">寫進小本本</button><span id="ask-st"></span></div>
       <p class="ask-more"><a href="mind.html#breathe">深呼吸</a><a href="mind.html#body">動一動身體</a></p>
     </div>
   </div>
@@ -1103,14 +1103,14 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('fq-home').innerHTML = w.items.slice(0, 3).map((it, i) => `<li><a href="facts.html#f${i + 1}"><b class="u">${esc(it.q)}</b><span>${esc(it.tag)}</span></a></li>`).join('')
       + `<li><a href="facts.html"><span>${md(w.date.replace(/-/g, '.'))} 共 ${w.items.length} 則，看全部</span></a></li>`;
   }).catch(() => {});
-  // 問問自己：直接在首頁寫，跟「留給自己幾分鐘」頁同一本小本子
+  // 問問自己：直接在首頁寫，跟「留給自己幾分鐘」頁同一本小本本
   if (window.BB) {
     const book = BB.store.get('journal', {}), ta = document.getElementById('ask-a'), st = document.getElementById('ask-st');
     if (book[T]) { ta.value = book[T].a; st.textContent = '今天寫過了，可以再改。'; }
     document.getElementById('ask-s').onclick = () => {
       const a = ta.value.trim(); if (!a) { st.textContent = '先寫一點點吧。'; return; }
       const b = BB.store.get('journal', {}); b[T] = {q: BB.question(T), a}; BB.store.set('journal', b);
-      st.innerHTML = `寫好了，你已經寫了 ${Object.keys(b).length} 天。<a href="mind.html">看小本子</a>`;
+      st.innerHTML = `寫好了，你已經寫了 ${Object.keys(b).length} 天。<a href="mind.html">看小本本</a>`;
     };
   }
   fetch('data/drinks-new.csv', {cache: 'no-cache'}).then(r => r.ok ? r.text() : '').then(t => {
