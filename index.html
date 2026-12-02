@@ -1024,15 +1024,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const hm = new Date().toLocaleTimeString('sv-SE', {timeZone: 'Asia/Taipei'}).slice(0, 5);
   const slot = (hm >= '19:30' ? ['pre', 'close'] : hm >= '16:00' ? ['close'] : []).map(latest).find(c => c && c.date === T && !isRead(c));
 
-  // 黑板右上角：最新的一篇盤後或盤前（發出兩小時內標「剛更新」，早上就放前一個交易日的）
+  // 黑板右上角：即時更新區（發出兩小時內標「剛更新」）
   const LAB = {close: ['台股盤後', '16:30'], pre: ['美股盤前', '20:00']};
   // 「剛更新」只標在發出後兩小時內（盤後 16:30～18:30、盤前 20:00～22:00），過了就只寫時間
   const mins = t => +t.slice(0, 2) * 60 + +t.slice(3, 5);
   const justNow = (c, t) => c.date === T && mins(hm) >= mins(t) && mins(hm) - mins(t) < 120;
-  const fresh = ['pre', 'close'].map(latest).filter(Boolean).sort((x, y) => y.date.localeCompare(x.date) || (x.kind === 'pre' ? -1 : 1))[0];
+  // 即時更新區：只放「今天」的盤後或盤前，過時就收起來
+  // 台股盤後 16:30 出來就放，20:00 美股盤前出來就換掉；美股一開盤（冬令 22:30、夏令 21:30）整區收起來，等隔天有新的再放
+  const usOpen = (() => { try { const z = new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', timeZoneName: 'shortOffset'}).formatToParts(new Date()).find(x => x.type === 'timeZoneName').value; return z === 'GMT-4' ? '21:30' : '22:30'; } catch (e) { return '22:30'; } })();
+  const fresh = mins(hm) >= mins(usOpen) ? null : ['pre', 'close'].map(latest).find(c => c && c.date === T);
   if (fresh) {
     const du = document.getElementById('duty');
-    du.innerHTML = `<a href="${esc(fresh.href)}"><small>${justNow(fresh, LAB[fresh.kind][1]) ? '<em>剛更新</em>' : ''}${fresh.date === T ? '今天' : when(fresh.date)} ${LAB[fresh.kind][1]}・${LAB[fresh.kind][0]}${tick(fresh)}</small><b class="u">${esc(head(fresh))}</b><span class="go">讀${LAB[fresh.kind][0]}</span></a>`;
+    du.innerHTML = `<a href="${esc(fresh.href)}"><small>${justNow(fresh, LAB[fresh.kind][1]) ? '<em>剛更新</em>' : ''}今天 ${LAB[fresh.kind][1]}・${LAB[fresh.kind][0]}${tick(fresh)}</small><b class="u">${esc(head(fresh))}</b><span class="go">讀${LAB[fresh.kind][0]}</span></a>`;
     du.hidden = false;
     article(fresh).then(({h1}) => { if (h1) du.querySelector('b.u').textContent = h1; });
   }
