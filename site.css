@@ -691,3 +691,5 @@ body.bb-short .bb-box-more{display:flex}
 }
 /* 文章工具列的「Aa」（大字）：只有兩個字母，按鈕留夠寬，手機上好按 */
 .bb-tools button[data-t="big"]{min-width:44px;justify-content:center}
+/* 小考三個選項（考「為什麼」，選項是一句話）：排成一欄比較好讀 */
+.qz-opts:has(> button:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
