@@ -19,15 +19,15 @@ header p{color:var(--ink2)}
 .layers span{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--ink2)}
 .layers b{color:var(--gold);margin-right:4px}
 main{padding:30px 22px 56px}
-.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;margin-bottom:14px;transition:border-color .2s,transform .2s}
-.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.card{display:block;text-decoration:none;color:inherit;border-top:1px solid var(--line);padding:20px 0 18px}
+.card:hover li:first-child{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 .card .d{color:var(--gold);font-weight:700;font-size:14px;letter-spacing:.06em}
 .card ol{list-style:none;margin-top:10px}
 .card li{font-size:19px;font-weight:700;padding:6px 0;border-top:1px solid var(--line);display:flex;gap:12px}
 .card li:first-child{border-top:0}
 .card li span{color:var(--mute);font-weight:500;font-size:13px;min-width:3.2em;padding-top:4px;flex:none}
 .card .more{color:var(--mute);font-size:14px;margin-top:8px}
-.empty{background:var(--panel);border:1px dashed var(--line);border-radius:18px;padding:26px 22px;color:var(--ink2)}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:26px 22px;color:var(--ink2)}
 .empty b{display:block;color:var(--gold);font-size:17px;margin-bottom:6px}
 .empty a{color:var(--gold)}
 .feed:has(a.card) .empty{display:none}
