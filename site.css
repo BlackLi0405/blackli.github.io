@@ -436,7 +436,6 @@ nav.toc a b{display:none}
 .qz-wrong li:before{content:"再讀一次：";color:var(--mute);font-size:13px}
 .qz-again{background:none;border:0;font:inherit;font-size:14px;font-weight:700;color:var(--ink2);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .qz-muted{color:var(--mute);margin:0}
-.qz-art{margin:40px auto 0}
 @media (max-width:620px){.qz-opts{grid-template-columns:minmax(0,1fr)}}
 
 /* ===== 好點：手指點的地方至少 44px 高（WCAG 2.5.5），用鍵盤時看得到停在哪 ===== */

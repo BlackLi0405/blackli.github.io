@@ -1,6 +1,5 @@
-/* 今日小考：首頁、新聞頁、每篇文章底下共用。
+/* 今日小考：首頁、新聞頁（電腦版在黑板上的便利貼）共用；文章頁不放（12/4 站長決定）。
    BBQuiz.mount(el, {base:'', pick:true})      小考「試誇賣」
-   BBQuiz.article(el, {base:'../', path:'reports/2026-11-28.html'})  只出跟這篇有關的題目
    成績只存在讀者自己的瀏覽器（bb.quiz、bb.quizq）。 */
 (() => {
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -83,20 +82,5 @@
     }).catch(() => { box.innerHTML = '<p class="qz-muted">小考暫時載入不了，請稍後再試。</p>'; });
   }
 
-  function article(box, o = {}) {
-    o = {base: '../', ...o};
-    load(o.base).then(all => {
-      const qs = []; all.forEach(z => z.questions.forEach(q => { if (q.link === o.path) qs.push(q); }));
-      if (!qs.length) return;
-      const head = () => `<div class="qz-head"><div><h3>這篇有 ${qs.length} 題，答答看？</h3><p class="qz-rec">答完可以去做今天其他題。</p></div></div>`;
-      box.hidden = false;
-      box.innerHTML = head() + `<button type="button" class="btn qz-go">開始</button>`;
-      box.querySelector('.qz-go').onclick = () => run(box, qs, o, head, marks => {
-        const s = marks.filter(Boolean).length;
-        box.innerHTML = head() + `<div class="qz-done"><div class="qz-big">${s}<small>/${qs.length}</small></div><p>${s === qs.length ? '這篇你看懂了' : '再往上看一次就記住了'}</p><a class="btn" href="${o.base}index.html#quiz">去做今天的小考</a></div>`;
-      });
-    }).catch(() => {});
-  }
-
-  window.BBQuiz = {mount, article, record};
+  window.BBQuiz = {mount, record};
 })();
