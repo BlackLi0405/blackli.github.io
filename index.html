@@ -51,7 +51,7 @@
 .side a:first-of-type{border-top:0}
 .side small{display:block;font-size:12px;font-weight:800;color:rgba(242,239,230,.6);letter-spacing:.08em;margin-bottom:2px}
 .side b{font-size:16px;line-height:1.6;font-weight:700}
-.side .wl small{color:var(--hl)}
+.side .wl small{color:rgba(242,239,230,.7)}.side .wl small .wl-k{color:var(--hl);font-weight:800} /* 12/4 跟財經拆解一樣：只有分類名稱是黃色 */
 .side .wl b{display:inline;font-family:var(--head);font-size:21px;line-height:1.45}
 .side .wl p{margin:10px 0 0;font-size:15px;line-height:1.75;opacity:.85;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .side .wl .go{display:inline-block;margin-top:12px;font-size:15px;font-weight:800;color:var(--hl)}
@@ -103,7 +103,9 @@
 .ask textarea{width:100%;background:var(--s1);border:1px solid var(--hair2);border-radius:12px;color:var(--ink);font:inherit;font-size:16px;line-height:1.6;padding:10px 12px;resize:vertical}
 .ask textarea:focus{outline:none;border-color:var(--ink)}
 .ask-r{display:flex;align-items:center;gap:12px;margin:10px 0 0;flex-wrap:wrap}
-.ask-r span{font-size:14px;color:var(--mute)}
+.ask-r span{font-size:14px;color:var(--mute);flex:1 1 auto}
+/* 12/4「寫進小本本」：平常用全站的框線按鈕（.btn.ghost）靠右，開始打字才拿掉 ghost 變黃色實心 */
+.ask-r .btn{margin-left:auto}
 .ask-more{display:flex;gap:18px;margin:16px 0 0;font-size:14px}
 .ask-more a{color:var(--mute);font-weight:700}
 .lst{list-style:none;margin:0;padding:0}
@@ -127,12 +129,13 @@
 .hello a{color:var(--hl);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .hello button{font:inherit;font-size:14px;font-weight:700;color:var(--chalk);background:none;border:1.5px solid rgba(242,239,230,.45);border-radius:99px;padding:4px 14px;min-height:36px;cursor:pointer}
 .lead h1 a{color:inherit;text-decoration:none}
-.lead .go{display:inline-block;margin-right:20px;text-decoration:none}
-.lead .go.s{color:rgba(242,239,230,.8);padding-left:20px;border-left:1px solid rgba(242,239,230,.3)}
+.lead .go{display:inline-block;margin-right:28px;text-decoration:none}
+.lead .go.s{color:rgba(242,239,230,.7)}
 .lead .nx{float:right;font-size:13px;color:rgba(242,239,230,.6)}
 @media (max-width:760px){.lead .nx{float:none;display:block;margin-top:4px}}
-/* 手機：「讀完整拆解」和「講重點」左右平分，分隔線在正中間 */
-@media (max-width:760px){.lead .gos{display:grid;grid-template-columns:1fr 1fr;align-items:center}.lead .gos .go{margin:0;justify-content:center;text-align:center}.lead .gos .go.s{padding-left:0}}
+/* 12/4：「繼續讀 →」「只看重點」手機、電腦都靠左，不用分隔線 */
+/* 12/4 首頁小考電腦版：放寬到整排，選項排成一列，右邊不再空一塊 */
+@media (min-width:861px){#quiz .qz{max-width:none}#quiz .qz-opts,#quiz .qz-opts:has(> button:nth-child(3):last-child){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
 @media (max-width:760px){.hub .dateline .w span.dl-r{display:flex}.sched{display:none}}
 
 /* ===== 2026-11 設計檢查後的調整 =====
@@ -144,7 +147,7 @@
 .side b{font-size:17px}
 .lead .tl{font-size:17px}
 .lead .go{font-size:15px}
-.lead .go.s{font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(242,239,230,.4)}
+.lead .go.s{font-weight:500}
 .col h3{font-size:21px}
 .feat h3{font-size:28px}
 .feat p,.col p{font-size:15px}
@@ -199,7 +202,8 @@
   a:active .u{background-size:100% 2px;transition-duration:.1s}
   .u{transition-duration:.6s}
 }
-@media (max-width:760px){.intro{margin-top:24px;padding-top:12px}.intro .say{font-size:16px}.intro .how2{font-size:12px;gap:4px 10px}}
+/* 12/4 手機介紹：字級回到 13／17 的規範，「跟著我一起看事情」靠右收尾 */
+@media (max-width:760px){.intro{margin-top:24px;padding-top:12px}.intro .say{font-size:17px}.intro .how2{font-size:13px;gap:4px 10px;width:100%}.intro .how2 a{margin-left:auto}}
 /* 不支援「滑到才畫」的瀏覽器（例如 iPhone）：區塊標題上的粗線改用程式觸發 */
 .hub .sh.js-rule{border-top-color:transparent;background:linear-gradient(var(--ink),var(--ink)) 0 0/0 2px no-repeat;transition:background-size .7s ease-out}
 .hub .sh.js-rule.in{background-size:100% 2px}
@@ -258,7 +262,7 @@
 </head>
 <body class="hub">
 <!-- SITE-NAV:START -->
-<div class="sb"><div class="sb-in"><a class="sb-logo" href="index.html" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="index.html" aria-current="page">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a></nav><a class="sb-my" href="saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="index.html" aria-current="page">首頁<small>拆解・試看覓・留給自己幾分鐘</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・試看覓</small></a><a href="weekly.html">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
+<div class="sb"><div class="sb-in"><a class="sb-logo" href="index.html" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="index.html" aria-current="page">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a></nav><a class="sb-my" href="saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="index.html" aria-current="page">首頁<small>拆解・試誇賣・留給自己幾分鐘</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・試誇賣</small></a><a href="weekly.html">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
 <!-- SITE-NAV:END -->
 <div class="dateline"><div class="w"><span id="dl"></span><span class="dl-r"><span class="sched">財經・國際 07:00　盤後 16:30　盤前 20:00</span></span></div></div>
 
@@ -268,7 +272,7 @@
   <div class="side-col"><div class="duty chalk-box chalk-t" id="duty" hidden></div>
   <div class="side" id="side"><p class="sk"><span></span><span></span></p><p class="sk"><span></span><span></span></p></div>
   </div>
-  <p class="intro"><b class="say">每天幾分鐘，把重要的事看明白。</b><span class="how2">每則拆解都分成<span class="layer fact">事實</span><span class="layer view">觀點</span><span class="layer stance">立場</span><span class="layer interest">利益</span><a href="method.html">跟著我一起看事情</a></span></p>
+  <p class="intro"><b class="say">每天幾分鐘，把重要的事看明白</b><span class="how2">每則拆解都分成<span class="layer fact">事實</span><span class="layer view">觀點</span><span class="layer stance">立場</span><span class="layer interest">利益</span><a href="method.html">跟著我一起看事情</a></span></p>
 </div>
 <div class="cb-ledge" aria-hidden="true"><div class="w"><span class="sp"></span><span class="cb-stick"></span><span class="cb-stick y"></span><span class="cb-stick"></span></div></div>
 </section>
@@ -301,7 +305,7 @@
       <p class="ask-k">問問自己</p>
       <p class="ask-q" data-bb-question>今天有什麼小事讓你覺得被理解？</p>
       <textarea id="ask-a" rows="2" placeholder="寫一句就好，只存在你自己的手機或電腦裡。"></textarea>
-      <div class="ask-r"><button class="btn" type="button" id="ask-s">寫進小本本</button><span id="ask-st"></span></div>
+      <div class="ask-r"><span id="ask-st"></span><button class="btn ghost" type="button" id="ask-s">寫進小本本</button></div>
       <p class="ask-more"><a href="mind.html#breathe">深呼吸</a><a href="mind.html#body">動一動身體</a></p>
     </div>
   </div>
@@ -1020,8 +1024,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const md = d => d ? `${+d.slice(5, 7)}/${+d.slice(8)}` : '';
   // 日期：今天出的不寫（每天都會更新，寫了是多餘）；還掛著舊的那篇才寫幾月幾號、週幾
   const when = d => d === T ? '' : `${md(d)} 週${wd(d)}`;
-  // 「讀幾分鐘」：前面有日期才加逗號
-  const rtx = (el, rt) => { const prev = el.previousSibling; el.textContent = (prev && /\S$/.test(prev.textContent) ? '，' : '') + `讀 ${rt} 分鐘`; };
+  // 「約幾分鐘讀完」：前面有日期才加逗號
+  const rtx = (el, rt) => { const prev = el.previousSibling; el.textContent = (prev && /\S$/.test(prev.textContent) ? '，' : '') + `約 ${rt} 分鐘讀完`; };
   let seen = window.BB ? BB.store.get('seen', []) : [];
   const isRead = c => seen.includes(c.href);
   // 看過的文章：日期旁畫一個粉筆勾
@@ -1033,7 +1037,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const article = c => fetch(c.href, {cache: 'no-cache'}).then(r => r.ok ? r.text() : '')
     .then(t => { const d = new DOMParser().parseFromString(t, 'text/html'), q = s => { const e = d.querySelector(s); return e ? e.textContent.trim() : ''; };
       const tl = d.querySelector('.tldr'); if (tl && tl.querySelector('b')) tl.querySelector('b').remove();
-      const rt = (q('.date').match(/閱讀約\s*(\d+)/) || [])[1] || '';
+      const rt = (q('.date').match(/約\s*(\d+)\s*分鐘/) || [])[1] || '';
       return {rt, h1: q('h1'), tldr: tl ? tl.textContent.trim() : '', lede: q('.lede').replace(/今天(深入)?拆解[^。]*(。|$)[\s\S]*$/, '').trim()}; }).catch(() => ({}));
 
   // 黑板頭條的標題像粉筆一個字一個字寫出來（整段約 0.8 秒；頭條還沒看過才播）
@@ -1089,7 +1093,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const b = latest('brief');
   if (b) {
     const lead = document.getElementById('lead');
-    lead.innerHTML = `<span class="meta"><b>財經拆解</b>　${when(b.date)}<span class="rt"></span>${tick(b)}</span><h1><a href="${esc(b.href)}"></a></h1><p class="tl" hidden></p><div class="gos"><a class="go" href="${esc(b.href)}">讀完整拆解</a><a class="go s" href="${esc(b.href)}#30s">講重點</a></div>` +
+    lead.innerHTML = `<span class="meta"><b>財經拆解</b>　${when(b.date)}<span class="rt"></span>${tick(b)}</span><h1><a href="${esc(b.href)}"></a></h1><p class="tl" hidden></p><div class="gos"><a class="go" href="${esc(b.href)}">繼續讀 →</a><a class="go s" href="${esc(b.href)}#30s">只看重點</a></div>` +
       (b.items.length > 1 ? `<div class="bf">${b.items.slice(1, 3).map((it, i) => `<a href="${esc(b.href)}#b${i + 1}"><small>${esc(it.k)}</small><span class="u">${esc(it.t)}</span></a>`).join('')}</div>` : '');
     chalk(lead.querySelector('h1 a'), head(b), !isRead(b));
     article(b).then(({tldr, lede, rt}) => { const p = lead.querySelector('.tl'), t = tldr || lede; if (t) { p.textContent = t; p.hidden = false; } if (rt) rtx(lead.querySelector('.rt'), rt); });
@@ -1098,7 +1102,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const w = latest('world');
   if (w) {
     const side = document.getElementById('side');
-    side.innerHTML = `<a class="wl" href="${esc(w.href)}"><small>國際拆解　${when(w.date)}<span class="rt"></span>${tick(w)}</small><b class="u">${esc(head(w))}</b><p hidden></p><span class="go">讀國際拆解</span></a>`;
+    side.innerHTML = `<a class="wl" href="${esc(w.href)}"><small><span class="wl-k">國際拆解</span>　${when(w.date)}<span class="rt"></span>${tick(w)}</small><b class="u">${esc(head(w))}</b><p hidden></p><span class="go">繼續讀 →</span></a>`;
     article(w).then(({h1, tldr, lede, rt}) => { const a = side.querySelector('.wl'); if (h1) a.querySelector('b').textContent = h1; if (rt) rtx(a.querySelector('.rt'), rt); const t = tldr || lede, p = a.querySelector('p'); if (t) { p.textContent = t; p.hidden = false; } });
   }
 
@@ -1117,7 +1121,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const fresh = mins(hm) >= mins(usOpen) ? null : ['pre', 'close'].map(latest).find(c => c && c.date === T);
   if (fresh) {
     const du = document.getElementById('duty');
-    du.innerHTML = `<a href="${esc(fresh.href)}"><small>${justNow(fresh, LAB[fresh.kind][1]) ? '<em>剛更新</em>' : ''}今天 ${LAB[fresh.kind][1]}・${LAB[fresh.kind][0]}${tick(fresh)}</small><b class="u">${esc(head(fresh))}</b><span class="go">讀${LAB[fresh.kind][0]}</span></a>`;
+    du.innerHTML = `<a href="${esc(fresh.href)}"><small>${justNow(fresh, LAB[fresh.kind][1]) ? '<em>剛更新</em>' : ''}今天 ${LAB[fresh.kind][1]}・${LAB[fresh.kind][0]}${tick(fresh)}</small><b class="u">${esc(head(fresh))}</b><span class="go">繼續讀 →</span></a>`;
     du.hidden = false;
     article(fresh).then(({h1}) => { if (h1) du.querySelector('b.u').textContent = h1; });
   }
@@ -1163,13 +1167,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // 冷知識：這週前 3 則
   fetch('data/facts.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
     const w = d.weeks && d.weeks[0]; if (!w || old(w.date.replace(/-/g, '.'))) return;
-    document.getElementById('fq-home').innerHTML = w.items.slice(0, 3).map((it, i) => `<li><a href="facts.html#f${i + 1}"><b class="u">${esc(it.q)}</b><span>${esc(it.tag)}</span></a></li>`).join('')
-      + `<li><a href="facts.html"><span>${md(w.date.replace(/-/g, '.'))} 共 ${w.items.length} 則，看全部</span></a></li>`;
+    document.getElementById('fq-home').innerHTML = w.items.slice(0, 3).map((it, i) => `<li><a href="facts.html#f${i + 1}"><b class="u">${esc(it.q)}</b><span>${esc(it.tag)}</span></a></li>`).join('');
   }).catch(() => {});
   // 問問自己：直接在首頁寫，跟「留給自己幾分鐘」頁同一本小本本
   if (window.BB) {
     const book = BB.store.get('journal', {}), ta = document.getElementById('ask-a'), st = document.getElementById('ask-st');
     if (book[T]) { ta.value = book[T].a; st.textContent = '今天寫過了，可以再改。'; }
+    const sb = document.getElementById('ask-s'), lit = () => sb.classList.toggle('ghost', !ta.value.trim()); ta.addEventListener('input', lit); lit();
     document.getElementById('ask-s').onclick = () => {
       const a = ta.value.trim(); if (!a) { st.textContent = '先寫一點點吧。'; return; }
       const b = BB.store.get('journal', {}); b[T] = {q: BB.question(T), a}; BB.store.set('journal', b);

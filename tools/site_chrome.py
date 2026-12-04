@@ -10,8 +10,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BRAND = "BlackLi Board"
 SITE = "https://blackli0405.github.io/blackli.github.io/"
 LINKS = [  # (文字, 路徑, 判斷目前頁面用的 key, 選單裡的小字說明)；點左邊的網站名稱也會回首頁
-    ("首頁", "index.html", "home", "拆解・試看覓・留給自己幾分鐘"),
-    ("新聞", "news.html", "news", "財經・國際・盤後・盤前・試看覓"),
+    ("首頁", "index.html", "home", "拆解・試誇賣・留給自己幾分鐘"),
+    ("新聞", "news.html", "news", "財經・國際・盤後・盤前・試誇賣"),
     ("專欄", "weekly.html", "weekly", "生活・科技・社會・身心・深度拆解・冷知識"),
     ("工具", "tools.html", "tools", "上班・休假・便條・飲料・出遊・理財"),
     ("關於", "about.html", "about", "網站初衷與拆解方法"),

@@ -1,5 +1,5 @@
 /* 今日小考：首頁、新聞頁、每篇文章底下共用。
-   BBQuiz.mount(el, {base:'', pick:true})      小考「試看覓」
+   BBQuiz.mount(el, {base:'', pick:true})      小考「試誇賣」
    BBQuiz.article(el, {base:'../', path:'reports/2026-11-28.html'})  只出跟這篇有關的題目
    成績只存在讀者自己的瀏覽器（bb.quiz、bb.quizq）。 */
 (() => {
@@ -25,7 +25,7 @@
     const {streak, ok, all} = record();
     // 不秀答對幾題（這裡是幫人看懂，不是考試）；連續來的人給一句鼓勵
     if (streak > 1) return `連續答題 <b>${streak}</b> 天，謝謝你每天來讀。`;
-    return '答錯不扣分，每題都會告訴你答案在哪篇文章。';
+    return '';
   };
 
   // 一題一題作答；done(marks) 在最後一題答完後呼叫
@@ -61,9 +61,9 @@
       if (!all.length) { box.innerHTML = '<p class="qz-muted">今天的小考還沒出好，早上 7 點後再來看看。</p>'; return; }
       const start = k => {
         const qz = all[k], res = S.get('quiz', {});
-        const head = () => `<div class="qz-head"><div><h3>試看覓</h3><p class="qz-rec">${recLine()}</p></div></div>`;
+        const head = () => `<div class="qz-head"><div><h3>試誇賣</h3>${recLine() ? `<p class="qz-rec">${recLine()}</p>` : ''}</div></div>`;
         // 做完的評語：全對／差一題／其他／全錯
-        const say = (sc, t) => sc === t ? '明天繼續保持。' : sc === 0 ? '你確定有看嗎？' : sc === t - 1 ? '還可以啦。' : '不及格捏。';
+        const say = (sc, t) => sc === t ? '明天繼續保持' : sc === 0 ? '你確定有在看' : sc === t - 1 ? '還可以啦' : '不及格捏';
         const finish = marks => {
           const score = marks.filter(Boolean).length, total = qz.questions.length, r = S.get('quiz', {});
           r[qz.date] = {score, total}; S.set('quiz', r);
@@ -93,7 +93,7 @@
       box.innerHTML = head() + `<button type="button" class="btn qz-go">開始</button>`;
       box.querySelector('.qz-go').onclick = () => run(box, qs, o, head, marks => {
         const s = marks.filter(Boolean).length;
-        box.innerHTML = head() + `<div class="qz-done"><div class="qz-big">${s}<small>/${qs.length}</small></div><p>${s === qs.length ? '這篇你看懂了。' : '再往上看一次就記住了。'}</p><a class="btn" href="${o.base}index.html#quiz">去做今天的小考</a></div>`;
+        box.innerHTML = head() + `<div class="qz-done"><div class="qz-big">${s}<small>/${qs.length}</small></div><p>${s === qs.length ? '這篇你看懂了' : '再往上看一次就記住了'}</p><a class="btn" href="${o.base}index.html#quiz">去做今天的小考</a></div>`;
       });
     }).catch(() => {});
   }

@@ -695,3 +695,11 @@ body.bb-short .bb-box-more{display:flex}
 .qz-opts:has(> button:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
 /* 文章頁：日期時間放在標題下面，小字灰色，是次要資訊 */
 header.hero .wrap > h1 + .date{font-size:13px;margin:8px 0 14px;letter-spacing:.02em}
+
+/* ===== 2026-12-04 電腦版：各頁大標題統一從同一個高度開始（只調上方留白，內容不動） =====
+   標題區上方一律 72px；左右兩欄的標題區改成靠上，不再垂直置中（切換分頁時標題不會上下跳） */
+@media (min-width:861px){
+  section.cb > .w.wk-top,section.cb > .w.ab-top,section.cb > .w.tl-hero{align-items:start}
+  section.cb > .w.tl-hero,section.cb > .w.py-top,section.cb > .w.mo-top,section.cb > .w.wk-top,section.cb > .w.ab-top,section.cb > .w.ph{padding-top:72px}
+  header.hero.cb{padding-top:72px}
+}
