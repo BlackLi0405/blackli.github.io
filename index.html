@@ -44,6 +44,15 @@
 .lead .bf a{text-decoration:none;color:var(--chalk)}
 .lead .bf small{display:block;font-size:13px;font-weight:700;color:rgba(242,239,230,.6);margin-bottom:4px}
 .lead .bf span{font-size:16px;font-weight:700;line-height:1.6}
+/* 12/4 電腦版：右邊那篇拆解下面放它的兩則快訊，沒有盤後、盤前時右邊才不會空一大塊；有盤後、盤前（#duty）時收起來，手機不顯示 */
+.side .sbf{display:none}
+@media (min-width:861px){
+  .side .sbf{display:grid;gap:16px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(242,239,230,.16)}
+  .side-col:has(#duty:not([hidden])) .sbf{display:none}
+}
+.side .sbf a{text-decoration:none;color:var(--chalk)}
+.side .sbf small{display:block;font-size:13px;font-weight:700;color:rgba(242,239,230,.6);margin-bottom:4px}
+.side .sbf span{font-size:15px;font-weight:700;line-height:1.6}
 @media (max-width:760px){.lead .bf{grid-template-columns:minmax(0,1fr);gap:14px}}
 .side{padding-left:32px}
 .side h2{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--hl);margin:4px 0 4px}
@@ -1018,7 +1027,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const parse = a => { const href = a.getAttribute('href') || ''; const m = href.match(/(\d{4}-\d{2}-\d{2})/);
     const items = [...a.querySelectorAll('li')].map(li => { const s = li.querySelector('span'); return {k: s ? s.textContent.trim() : '', t: li.textContent.replace(s ? s.textContent : '', '').trim()}; });
     const kind = /\/close-/.test(href) ? 'close' : /\/pre-/.test(href) ? 'pre' : /\/world-/.test(href) ? 'world' : 'brief';
-    return {href, date: m ? m[1] : '', kind, items}; };
+    return {href, date: m ? m[1] : '', kind, items, top: a.hasAttribute('data-top')}; };
   const cards = [...document.querySelectorAll('.feed a.card')].map(parse).sort((a, b) => b.date.localeCompare(a.date));
   const latest = k => cards.find(c => c.kind === k);
   const md = d => d ? `${+d.slice(5, 7)}/${+d.slice(8)}` : '';
@@ -1090,19 +1099,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // 第一層：最新財經早報的今日拆解＋快訊
-  const b = latest('brief');
+  // 黑板頭條：財經、國際兩篇拆解都是挑重要的；早報排程再從兩篇裡選今天比較多人在關注的那篇，
+  // 在卡片加 data-top，那篇放左邊大字，另一篇放右邊。沒標就照舊財經在左（12/4 站長決定）
+  const fb = latest('brief'), fw = latest('world');
+  const worldTop = fw && fw.top && (!fb || fw.date >= fb.date);
+  const b = worldTop ? fw : fb, w = worldTop ? fb : fw;
+  const LEAD = {brief: '財經拆解', world: '國際拆解'};
   if (b) {
     const lead = document.getElementById('lead');
-    lead.innerHTML = `<span class="meta"><b>財經拆解</b>　${when(b.date)}<span class="rt"></span>${tick(b)}</span><h1><a href="${esc(b.href)}"></a></h1><p class="tl" hidden></p><div class="gos"><a class="go" href="${esc(b.href)}">繼續讀 →</a><a class="go s" href="${esc(b.href)}#30s">只看重點</a></div>` +
+    lead.innerHTML = `<span class="meta"><b>${LEAD[b.kind]}</b>　${when(b.date)}<span class="rt"></span>${tick(b)}</span><h1><a href="${esc(b.href)}"></a></h1><p class="tl" hidden></p><div class="gos"><a class="go" href="${esc(b.href)}">繼續讀 →</a><a class="go s" href="${esc(b.href)}#30s">只看重點</a></div>` +
       (b.items.length > 1 ? `<div class="bf">${b.items.slice(1, 3).map((it, i) => `<a href="${esc(b.href)}#b${i + 1}"><small>${esc(it.k)}</small><span class="u">${esc(it.t)}</span></a>`).join('')}</div>` : '');
     chalk(lead.querySelector('h1 a'), head(b), !isRead(b));
     article(b).then(({tldr, lede, rt}) => { const p = lead.querySelector('.tl'), t = tldr || lede; if (t) { p.textContent = t; p.hidden = false; } if (rt) rtx(lead.querySelector('.rt'), rt); });
   }
-  // 黑板右邊：國際早報的拆解（黑板上兩篇早報都看得到）
-  const w = latest('world');
+  // 黑板右邊：另一篇拆解（黑板上兩篇早報都看得到）
   if (w) {
     const side = document.getElementById('side');
-    side.innerHTML = `<a class="wl" href="${esc(w.href)}"><small><span class="wl-k">國際拆解</span>　${when(w.date)}<span class="rt"></span>${tick(w)}</small><b class="u">${esc(head(w))}</b><p hidden></p><span class="go">繼續讀 →</span></a>`;
+    side.innerHTML = `<a class="wl" href="${esc(w.href)}"><small><span class="wl-k">${LEAD[w.kind]}</span>　${when(w.date)}<span class="rt"></span>${tick(w)}</small><b class="u">${esc(head(w))}</b><p hidden></p><span class="go">繼續讀 →</span></a>` +
+      (w.items.length > 1 ? `<div class="sbf">${w.items.slice(1, 3).map((it, i) => `<a href="${esc(w.href)}#b${i + 1}"><small>${esc(it.k)}</small><span class="u">${esc(it.t)}</span></a>`).join('')}</div>` : '');
     article(w).then(({h1, tldr, lede, rt}) => { const a = side.querySelector('.wl'); if (h1) a.querySelector('b').textContent = h1; if (rt) rtx(a.querySelector('.rt'), rt); const t = tldr || lede, p = a.querySelector('p'); if (t) { p.textContent = t; p.hidden = false; } });
   }
 
