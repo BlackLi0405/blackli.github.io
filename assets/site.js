@@ -193,6 +193,40 @@
       logo.before(b);
     };
     document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', addBack) : addBack();
+    // 12/4 站長：像 Safari 一樣，從螢幕左邊緣往右滑＝上一頁，從右邊緣往左滑＝下一頁。
+    // 只在 iPhone 主畫面 App 裡做（Safari 本身已經有這個手勢，重複做會打架）；只認邊緣起手，不影響一般左右滑動的區塊
+    const EDGE = 28, GO = 90;
+    let sx = 0, sy = 0, side = '', dot = null, ready = false;
+    const canFwd = () => !(window.navigation && navigation.canGoForward === false);
+    const reset = () => { side = ''; ready = false; if (dot) { dot.classList.remove('on', 'ok'); dot.style.transform = ''; } };
+    addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return reset();
+      const t = e.touches[0], w = innerWidth;
+      sx = t.clientX; sy = t.clientY;
+      side = sx <= EDGE ? 'back' : (sx >= w - EDGE && canFwd()) ? 'fwd' : '';
+      if (!side) return;
+      if (!dot) { dot = Object.assign(document.createElement('div'), {className: 'bb-swipe', ariaHidden: 'true'}); document.body.append(dot); }
+      dot.textContent = side === 'back' ? '‹' : '›';
+      dot.classList.toggle('r', side === 'fwd');
+      dot.style.top = Math.min(Math.max(sy - 22, 60), innerHeight - 104) + 'px';
+    }, {passive: true});
+    addEventListener('touchmove', e => {
+      if (!side) return;
+      const t = e.touches[0], dx = (t.clientX - sx) * (side === 'back' ? 1 : -1), dy = Math.abs(t.clientY - sy);
+      if (dy > 40 && dy > dx) return reset();
+      const p = Math.max(0, Math.min(dx, 160));
+      ready = dx >= GO && dx > dy * 1.5;
+      dot.classList.toggle('on', p > 12); dot.classList.toggle('ok', ready);
+      dot.style.transform = `translateX(${(side === 'back' ? 1 : -1) * Math.min(p * .45, 64)}px)`;
+    }, {passive: true});
+    addEventListener('touchend', () => {
+      if (!side) return;
+      const go = ready && side;
+      reset();
+      if (go === 'back') { if (history.length > 1) history.back(); else { const l = document.querySelector('.sb-logo'); if (l && !/index\.html$|\/$/.test(location.pathname)) location.href = l.href; } }
+      else if (go === 'fwd') history.forward();
+    }, {passive: true});
+    addEventListener('touchcancel', reset, {passive: true});
   }
   let deferred = null;
   const showBtns = () => document.querySelectorAll('[data-bb-install]').forEach(b => { b.hidden = !deferred; });
