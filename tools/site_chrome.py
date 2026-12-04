@@ -23,7 +23,7 @@ def page_key(rel):
     if re.match(r"reports/fun-|tools/fun", rel): return "weekly"
     if rel.startswith("reports/") or re.match(r"tools/(brief|close|pre)-", rel): return "news"
     return {"index.html": "home", "news.html": "news", "finance.html": "news", "world.html": "news",
-            "weekly.html": "weekly", "deep.html": "weekly", "mind.html": "home", "fun.html": "weekly", "facts.html": "weekly", "drinks.html": "tools",
+            "weekly.html": "weekly", "deep.html": "weekly", "mind.html": "home", "facts.html": "weekly", "drinks.html": "tools",
             "tools.html": "tools", "calc.html": "tools", "trip.html": "tools", "travel.html": "tools",
             "about.html": "about", "method.html": "about", "app.html": "tools", "leave.html": "tools", "skills.html": "tools", "career.html": "tools", "guide.html": "tools", "saved.html": "mine", "memo.html": "tools", "pay.html": "tools", "offline.html": ""}.get(rel, "")
 

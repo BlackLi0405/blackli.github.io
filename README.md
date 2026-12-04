@@ -28,7 +28,6 @@ _最後更新：2026-11-15_
 | --- | --- | --- |
 | `weekly.html` | 生活／科技／社會週報 | 2026-11-15（日） |
 | `mind.html` | 身心專欄 | 2026-11-15（日） |
-| `fun.html` | 本週冷知識 | 2026-11-21（六） |
 | `index.html` | 台股盤後 | 2026-11-16（一） |
 | `index.html` | 美股盤前 | 2026-11-16（一） |
 | `deep.html` | 深度拆解 | 尚未排定 |
@@ -49,7 +48,7 @@ _最後更新：2026-11-15_
 | 07:45 | 每天 | 財經早報＋國際早報（各一則拆解＋兩則快訊）、IG 限動圖卡（財經 4 張、國際 1 張）、今日小考 3 題 | `reports/YYYY-MM-DD.html`、`reports/world-YYYY-MM-DD.html`、`data/quiz.json`、首頁 |
 | 16:07 | 週一～週五（台股休市暫停） | 台股盤後：加權指數、三大法人、亞洲股市收盤，圖卡 1 張 | `reports/close-YYYY-MM-DD.html`、首頁 |
 | 20:43 | 週一～週五（美股休市暫停） | 美股盤前：今晚數據與事件、期貨表現，圖卡 1 張 | `reports/pre-YYYY-MM-DD.html`、首頁 |
-| 週六 10:17 | 每週 | 輕鬆：本週冷知識，圖卡 1 張 | `reports/fun-YYYY-MM-DD.html`、`fun.html` |
+| 週六 10:17 | 每週 | 輕鬆：本週冷知識，圖卡 1 張 | `reports/fun-YYYY-MM-DD.html`、`data/facts.json` |
 | 週日 10:13 | 每週 | 專欄四篇：生活、科技、社會週報＋身心專欄 | `reports/life-`／`tech-`／`society-`／`mind-YYYY-MM-DD.html`、`weekly.html`、`mind.html` |
 
 首頁課表顯示的上課時間：早報 07:45、盤後 16:30、盤前 21:00；週末盤後與盤前顯示「休市」。
@@ -66,7 +65,6 @@ world.html        國際早報列表
 weekly.html       專欄（LIFE／TECH／SOCIETY 標記）
 mind.html         身心（MIND 標記）
 deep.html         深度拆解（DEEP 標記）
-fun.html          輕鬆・下課十分鐘（FUN 標記）＋今日小考
 tools.html        工具總覽；travel.html、trip.html、calc.html
 about.html        關於；method.html 拆解方法與來源原則
 app.html          裝到手機（安裝教學）；offline.html 沒網路時顯示的頁面

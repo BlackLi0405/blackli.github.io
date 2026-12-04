@@ -20,6 +20,6 @@
   "shortcuts": [
     {"name": "新聞", "short_name": "新聞", "url": "./news.html", "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192"}]},
     {"name": "專欄", "short_name": "專欄", "url": "./weekly.html", "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192"}]},
-    {"name": "輕鬆・今日小考", "short_name": "輕鬆", "url": "./fun.html", "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192"}]}
+    {"name": "試誇賣", "short_name": "試誇賣", "url": "./index.html#quiz", "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192"}]}
   ]
 }
