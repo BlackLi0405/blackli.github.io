@@ -702,3 +702,13 @@ header.hero .wrap > h1 + .date{font-size:13px;margin:8px 0 14px;letter-spacing:.
   section.cb > .w.tl-hero,section.cb > .w.py-top,section.cb > .w.mo-top,section.cb > .w.wk-top,section.cb > .w.ab-top,section.cb > .w.ph{padding-top:72px}
   header.hero.cb{padding-top:72px}
 }
+
+/* ===== 2026-12-04 頁尾留出「回到頂端」的位置 =====
+   捲到最底時，「回到頂端」浮在右下角，會蓋住外觀的「深色／淺色」，按了等於按到回到頂端。
+   回到頂端不動，頁尾最下面多留一塊空間，讓外觀按鈕停在它上面 */
+.sf-bottom{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+
+/* ===== 2026-12-04 iPhone 加到主畫面後的「上一頁」 =====
+   從主畫面打開時沒有瀏覽器的返回鍵，也不能從左邊滑回去；首頁以外在網站名稱左邊放一個返回箭頭 */
+.bb-back{flex:none;width:36px;height:44px;margin-left:-8px;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:30px;line-height:1;color:var(--ink);background:none;border:0;padding:0;cursor:pointer}
+.sb-in:has(.bb-back) .sb-logo{margin-right:auto}

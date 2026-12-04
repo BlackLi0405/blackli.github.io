@@ -182,6 +182,18 @@
   const ua = navigator.userAgent;
   const platform = standalone ? 'installed' : /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(ua) ? 'android' : 'desktop';
   document.documentElement.dataset.bbPlatform = platform;
+  // iPhone 加到主畫面後沒有返回鍵、也不能滑回上一頁：首頁以外在網站名稱左邊放「‹」（Android 有系統的返回，不用加）
+  if (navigator.standalone === true || window.BB_TEST_BACK) {
+    const addBack = () => {
+      const logo = document.querySelector('.sb-logo'), here = location.pathname.split('/').pop() || 'index.html';
+      if (!logo || here === 'index.html' || document.querySelector('.bb-back')) return;
+      const b = Object.assign(document.createElement('button'), {type: 'button', className: 'bb-back', textContent: '‹'});
+      b.setAttribute('aria-label', '上一頁');
+      b.addEventListener('click', () => { if (history.length > 1) history.back(); else location.href = logo.href; });
+      logo.before(b);
+    };
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', addBack) : addBack();
+  }
   let deferred = null;
   const showBtns = () => document.querySelectorAll('[data-bb-install]').forEach(b => { b.hidden = !deferred; });
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; showBtns(); });
