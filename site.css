@@ -214,11 +214,11 @@ nav.toc a:hover{color:var(--accent);text-decoration:underline;text-underline-off
 .tool.big .go{color:var(--accent)!important}
 .tool .ic{display:none}
 
-/* ===== 品牌語言（2026-11 與 Gemini 討論定案） ===== */
+/* ===== 品牌語言（2026-11 定案） ===== */
 :root{
   /* 全站字體：昭源黑體（標題粗、內文細），沒載到時退回思源黑體 */
-  --head:'Chiron Hei HK','Noto Sans TC','PingFang TC',sans-serif;
-  --body:'Chiron Hei HK','Noto Sans TC','PingFang TC',sans-serif;
+  --head:'Noto Sans TC','PingFang TC',sans-serif;
+  --body:'Noto Sans TC','PingFang TC',sans-serif;
   --chalk-pink:#F2A6B3;
   /* 四層拆解的固定色票：事實、觀點、立場、利益。全站只用這四色代表四層，不拿來當分類色 */
   --l-fact:#1F2A24;--l-view:#D9AE1E;--l-stance:#D9728A;--l-interest:#3F9A88;
@@ -446,7 +446,7 @@ nav.toc a b{display:none}
 .sf li{margin:0}
 .dk-list summary,.fx summary,details.book summary,details summary{min-height:44px;display:flex;align-items:center}
 .dk-list summary{display:grid}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+:focus-visible{outline:2px dashed var(--accent);outline-offset:3px;border-radius:4px}
 .chalkboard :focus-visible,.sb :focus-visible{outline-color:var(--hl)}
 .hub .card li a{min-height:44px;align-items:center}
 .toc .wrap a,footer .wrap a.top,footer .top a,.top a,.hero .brand,a.brand,a.go{min-height:44px;display:inline-flex;align-items:center}
@@ -594,7 +594,7 @@ main h2,.hub h2{font-weight:700!important}
 .chalkboard nav button[data-c]{min-width:44px;justify-content:center}
 
 /* 文章頁最上方「BlackLi Board」「財經早報」這類小連結：字不變，手指可以點的範圍加大到 44 高 */
-.brand a{display:inline-flex;align-items:center;min-height:44px}
+.brand a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
 
 /* ===== 載入中：灰色佔位條（先撐出位置，內容出來時版面不會跳） ===== */
 .bb-sk{display:block;padding:8px 0}
@@ -634,7 +634,19 @@ p.msg::before,p.dk-empty::before,p.none::before,#mt .empty::before,#fl .empty::b
 .bb-related a{display:block;padding:13px 0;color:var(--ink);text-decoration:none;font-size:17px;font-weight:700;line-height:1.5}
 .bb-related a span{display:block;font-size:13px;font-weight:700;color:var(--hl-ink);margin-bottom:2px}
 .bb-related a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
-@media print{.bb-related{display:none}}
+.bb-pn{max-width:760px;margin:44px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.bb-pn a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-size:16px;font-weight:700;line-height:1.5}
+.bb-pn a span{display:block;font-size:14px;color:var(--hl-ink);margin-bottom:2px}
+.bb-pn .n{text-align:right}
+.bb-pn a:hover{border-color:var(--accent)}
+@media (max-width:759px){.bb-pn{grid-template-columns:minmax(0,1fr)}.bb-pn>span{display:none}.bb-pn .n{text-align:left}}
+.bb-old{margin:14px 0 0;font-size:15px;opacity:.85}
+.bb-old a{color:inherit;text-decoration:underline;text-underline-offset:3px;margin-left:4px}
+.bb-hi{max-width:760px;margin:44px auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 16px;border:1.5px dashed var(--line);border-radius:12px;font-size:15px;line-height:1.7}
+.bb-hi span{flex:1 1 260px;text-wrap:balance}
+.bb-hi a{color:var(--accent);font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.bb-hi button{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:99px;padding:4px 14px;min-height:36px;cursor:pointer}
+@media print{.bb-related,.bb-pn,.bb-old,.bb-hi{display:none}}
 
 /* 30 秒版：每段一句重點，可單獨展開；結尾那段只留前兩句 */
 .bb-gist,.bb-more{display:none}
@@ -718,3 +730,20 @@ header.hero .wrap > h1 + .date{font-size:13px;margin:8px 0 14px;letter-spacing:.
 .bb-swipe.r{left:auto;right:-44px}
 .bb-swipe.on{opacity:.9}
 .bb-swipe.ok{background:var(--hl);opacity:1}
+
+/* 搜尋框（按主題查、新聞、專欄共用，12/5） */
+.g-search{display:block;width:100%;max-width:560px;margin-top:20px;font:inherit;font-size:17px;color:var(--chalk);background:rgba(242,239,230,.07);border:1.5px solid rgba(242,239,230,.35);border-radius:12px;padding:12px 14px}
+.g-search::placeholder{color:rgba(242,239,230,.55)}
+.g-search:focus{outline:none;border-color:var(--hl)}
+
+/* 按下回饋：粉筆灰（12/5）。一圈虛線點從按的位置散開後淡掉 */
+.bb-dust{position:fixed;z-index:9999;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px dotted var(--accent);pointer-events:none;animation:bb-dust .5s ease-out forwards}
+.bb-dust.on-board{border-color:rgba(242,239,230,.85)}
+@keyframes bb-dust{0%{transform:scale(1);opacity:.9}100%{transform:scale(5.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bb-dust{display:none}}
+
+/* 左右滑動換主選單：內容往滑的方向淡出一點點（12/5） */
+body.bb-go-l main,body.bb-go-r main{transition:transform .16s ease-in,opacity .16s ease-in;opacity:.4}
+body.bb-go-l main{transform:translateX(-24px)}
+body.bb-go-r main{transform:translateX(24px)}
+

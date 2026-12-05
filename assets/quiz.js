@@ -69,12 +69,23 @@
           const wrong = qz.questions.filter((_, n) => !marks[n]);
           const msg = say(score, total);
           box.innerHTML = head() + `<div class="qz-done"><div class="qz-big">${score}<small>/${total}</small></div><p>${msg}</p>
-            ${wrong.length ? `<ul class="qz-wrong">${wrong.map(q => `<li><a href="${esc(o.base + q.link)}">${esc(q.q)}</a></li>`).join('')}</ul>` : ''}</div>`;
+            ${wrong.length ? `<ul class="qz-wrong">${wrong.map(q => `<li><a href="${esc(o.base + q.link)}">${esc(q.q)}</a></li>`).join('')}</ul>` : ''}${shareBtn}</div>`;
+          share(score, total);
+        };
+        // 分享成績：只帶分數和網址（12/5 定），手機叫出分享選單，電腦複製到剪貼簿
+        const shareBtn = '<button type="button" class="qz-again qz-share">分享成績</button>';
+        const share = (sc, t) => {
+          const b = box.querySelector('.qz-share'); if (!b) return;
+          const url = 'https://blackli0405.github.io/blackli.github.io/', text = `我今天在 BlackLi Board 試誇賣答對 ${sc}/${t} 題，你也來試試：`;
+          b.onclick = async () => {
+            if (navigator.share) { try { await navigator.share({text, url}); } catch (e) {} return; }
+            try { await navigator.clipboard.writeText(text + url); b.textContent = '已複製，可以貼給朋友'; } catch (e) { b.textContent = '複製不了，請手動分享網址'; }
+          };
         };
         const prev = res[qz.date];
         if (prev) {
-          box.innerHTML = head() + `<div class="qz-done"><div class="qz-big">${prev.score}<small>/${prev.total}</small></div><p>${say(prev.score, prev.total)}</p></div>`;
-          return;
+          box.innerHTML = head() + `<div class="qz-done"><div class="qz-big">${prev.score}<small>/${prev.total}</small></div><p>${say(prev.score, prev.total)}</p>${shareBtn}</div>`;
+          share(prev.score, prev.total); return;
         }
         run(box, qz.questions, o, head, finish);
       };

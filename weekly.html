@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>專欄｜BlackLi Board</title>
-<meta name="description" content="每週一早上更新的生活、科技、社會專欄，加上深度拆解：把一週最值得弄懂的事，分成事實、觀點、立場與利益說清楚。">
+<meta name="description" content="週一到週五早上輪流更新的生活、科技、社會、身心專欄，加上深度拆解：把一週最值得弄懂的事，分成事實、觀點、立場與利益說清楚。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -68,6 +68,12 @@
 .wk-pills a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(242,239,230,.22);color:var(--chalk);text-decoration:none;font-weight:700;font-size:15px}
 .wk-pills a small{font-size:12px;font-weight:700;color:rgba(242,239,230,.6)}
 .wk-pills a:hover{border-color:var(--hl);color:var(--hl)}
+.wk-found{margin-top:14px;max-width:560px}
+.wk-found p{margin:0 0 6px;font-size:15px;color:rgba(242,239,230,.7)}
+.wk-found ul{list-style:none;margin:0;padding:0}
+.wk-found li a{display:block;padding:10px 0;border-bottom:1px solid rgba(242,239,230,.15);color:var(--chalk);text-decoration:none;font-size:16px;line-height:1.5}
+.wk-found li a:hover b{color:var(--hl)}
+.wk-found li small{display:block;font-size:14px;color:rgba(242,239,230,.6)}
 .bd{display:none}
 @media (min-width:980px){
   .wk-top{grid-template-columns:minmax(min-content,1fr) minmax(0,520px);gap:48px;align-items:center}
@@ -136,7 +142,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="專欄｜BlackLi Board">
-<meta property="og:description" content="每週一早上更新的生活、科技、社會專欄，加上深度拆解：把一週最值得弄懂的事，分成事實、觀點、立場與利益說清楚。">
+<meta property="og:description" content="週一到週五早上輪流更新的生活、科技、社會、身心專欄，加上深度拆解：把一週最值得弄懂的事，分成事實、觀點、立場與利益說清楚。">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <script>(function(){var t="dark";try{t=localStorage.getItem("bb-theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t})();</script>
 <meta name="theme-color" content="#1A2C23">
@@ -146,7 +152,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BlackLi">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;500;700&family=Inter:wght@800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@800;900&display=swap">
 <link rel="stylesheet" href="site.css">
 <script src="assets/site.js" defer></script>
 <!-- SITE-HEAD:END -->
@@ -160,7 +166,9 @@
     <h1>專欄</h1>
     <p class="nx wk-nx" id="wk-nx" hidden></p>
     <p class="bd-desc">每週替你整理最值得弄懂的事，省下自己翻找、比對的時間。<br>幾分鐘讀完，就知道發生什麼、對你有什麼影響。</p>
-    <nav class="wk-pills" aria-label="專欄"><a href="#deep">深度拆解<small>週四</small></a><a href="#life">生活<small>週一</small></a><a href="#mind">身心<small>週一</small></a><a href="#tech">科技<small>週一</small></a><a href="#society">社會<small>週一</small></a><a href="#facts">冷知識<small>週六</small></a></nav>
+    <nav class="wk-pills" aria-label="專欄"><a href="#deep">深度拆解<small>週四</small></a><a href="#life">生活<small>週一</small></a><a href="#mind">身心<small>週五</small></a><a href="#tech">科技<small>週二</small></a><a href="#society">社會<small>週三</small></a><a href="#facts">冷知識<small>週六</small></a></nav>
+    <input class="g-search" id="wk-q" type="search" placeholder="搜尋專欄標題，例如：核電、新制" aria-label="搜尋專欄文章標題" autocomplete="off">
+    <div class="wk-found" id="wk-found" aria-live="polite" hidden></div>
   </div>
   <div class="bd" aria-label="這週的黑板">
     <div class="bd-frame">
@@ -220,7 +228,7 @@
       <div class="view"></div>
       <div class="feed src-feed" data-feed="mind">
 
-        <div class="empty"><b>第一篇準備中</b>每週一早上更新。</div>
+        <div class="empty"><b>第一篇準備中</b>每週五早上更新。</div>
       </div>
     </div>
 </div></section>
@@ -247,7 +255,7 @@
     <div class="more">閱讀完整內容</div>
   </a>
 <!-- TECH:END -->
-        <div class="empty"><b>第一篇準備中</b>每週一早上更新。</div>
+        <div class="empty"><b>第一篇準備中</b>每週二早上更新。</div>
       </div>
     </div>
   <div class="tp" id="society" style="--c:var(--stance)">
@@ -272,7 +280,7 @@
     <div class="more">閱讀完整內容</div>
   </a>
 <!-- SOCIETY:END -->
-        <div class="empty"><b>第一篇準備中</b>每週一早上更新。</div>
+        <div class="empty"><b>第一篇準備中</b>每週三早上更新。</div>
       </div>
     </div>
 </div></section>
@@ -309,9 +317,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (x.trim()) el.textContent = x.trim(); else el.remove(); }).catch(() => el.remove());
   const lead = c => `<a class="lead" href="${c.href}"><p class="m"><b>${esc(c.k)}</b>${esc(c.date)}</p><h3>${esc(c.title)}</h3><p class="ex"></p></a>`;
   const past = (cs, show) => cs.length ? `<ul class="past">${cs.map((c, i) => `<li${i >= show ? ' class="x"' : ''}><a href="${c.href}"><span>${md(c.date)}</span><b>${esc(c.title)}</b></a></li>`).join('')}</ul>${cs.length > show ? '<button class="more-b" type="button">看更早的文章</button>' : ''}` : '';
-  const latest = {};
+  const latest = {}, found = [];
   const render = (tp, cards) => {
     if (!cards.length) return; latest[tp.id] = parse(cards[0]); const cs = cards.map(parse), view = tp.querySelector('.view');
+    const name = tp.querySelector('h2')?.textContent || ''; cs.forEach(c => found.push({...c, name}));
     view.innerHTML = lead(cs[0]); excerpt(cs[0].href, view.querySelector('.ex'));
     // 每一區同一種排法（深度拆解也一樣）：最新一篇＋前兩篇標題，更早的收進「看更早的文章」
     view.insertAdjacentHTML('beforeend', past(cs.slice(1), 2));
@@ -323,6 +332,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const pull = (url, sel, id) => fetch(url, {cache: 'no-cache'}).then(r => r.ok ? r.text() : '').then(t => {
     const cards = [...new DOMParser().parseFromString(t, 'text/html').querySelectorAll(sel)]; render(document.getElementById(id), cards); }).catch(() => {});
   Promise.all([pull('mind.html', '.feed[data-feed="mind"] a.card', 'mind'), pull('deep.html', '.feed a.card', 'deep')]).then(board);
+  // 搜尋：打字就列出標題有提到的文章（各欄一起找，新的在前）
+  const q = document.getElementById('wk-q'), out = document.getElementById('wk-found');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) { out.hidden = true; out.innerHTML = ''; return; }
+    const hit = found.filter(c => words.every(w => (c.title + ' ' + c.k + ' ' + c.name).toLowerCase().includes(w))).sort((a, b) => b.date.localeCompare(a.date));
+    out.hidden = false;
+    out.innerHTML = hit.length ? `<p>找到 ${hit.length} 篇</p><ul>${hit.map(c => `<li><a href="${c.href}"><b>${esc(c.title)}</b><small>${esc(c.name)}・${md(c.date)}</small></a></li>`).join('')}</ul>`
+      : `<p>沒有標題提到「${esc(q.value.trim())}」，可以換個說法。</p>`;
+  });
   // ===== 小黑板：這週目錄 → 板擦擦掉出一題冷知識 → 擦開答案 =====
   function board() {
     const bd = document.getElementById('bd'); if (!bd || !getComputedStyle(bd.closest('.bd')).display || getComputedStyle(bd.closest('.bd')).display === 'none') return;
@@ -378,10 +397,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const d = t.querySelector('.tp-d'); if (read && d) d.hidden = true;
   });
 })();
-// 手機：下一篇預計（週一 生活・科技・社會・身心；週四 深度拆解；週六 冷知識）
+// 手機：下一篇預計（週一生活、週二科技、週三社會、週四深度拆解、週五身心、週六冷知識；12/5 週報拆開）
 (() => {
   const el = document.getElementById('wk-nx'); if (!el) return;
-  const plan = {1: '生活・科技・社會・身心', 4: '深度拆解', 6: '冷知識'};
+  const plan = {1: '生活週報', 2: '科技週報', 3: '社會週報', 4: '深度拆解', 5: '身心專欄', 6: '冷知識'};
   const tw = new Date(Date.now() + 8 * 3600e3);
   for (let d = 1; d <= 7; d++) {
     const day = new Date(tw.getTime() + d * 864e5), w = day.getUTCDay();

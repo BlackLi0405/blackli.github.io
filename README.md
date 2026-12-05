@@ -1,86 +1,124 @@
 # BlackLi Board
 
-把複雜的事寫在黑板上：分清楚事實、觀點、立場與利益，用幾分鐘看懂。
+每天幾分鐘，把重要的事看明白。
 
 網站：https://blackli0405.github.io/blackli.github.io/
 
-_最後更新：2026-11-15_
+讀者：忙碌的上班族，在通勤、下班或要做決定的空檔，用來看懂今天的新聞、算清楚上班和生活的事。
+
+_最後更新：2026-12-05。增刪頁面、改排程時間，要順手改這份。_
 
 ---
 
-## 目前進度
+## 網站地圖
 
-### 已完成
+```
+首頁 index.html ─── 頭條拆解、試誇賣、留給自己幾分鐘、工具捷徑
+│
+├─ 新聞 news.html ───── 財經早報、國際早報、台股盤後、美股盤前，依日期整理
+│
+├─ 專欄 weekly.html ─── 生活、科技、社會、身心專欄
+│   ├─ 深度拆解 deep.html ─ 每週一篇，把一件複雜的事完整拆開
+│   └─ 冷知識 facts.html ── 每週六的冷知識
+│
+├─ 工具 tools.html ──── 生活上用得到的工具總覽
+│   ├─ 上班算一算 pay.html ── 實領薪水、加班費、資遣費
+│   ├─ 休假中心 leave.html ── 連假倒數、放假行事曆、特休與請假試算
+│   ├─ 工作便條 memo.html ─── 隨手記，下班前整理成工作紀錄
+│   ├─ 按主題查 guide.html ── 失業、報稅、租屋、結婚、長照等可以拿到什麼
+│   ├─ 飲料新品 drinks.html ─ 連鎖手搖飲新品與優惠
+│   ├─ 出遊情報 travel.html ─ 各縣市展覽、演出、節慶
+│   │   └─ 幫我排行程 trip.html ─ 輸入條件自動排出門行程
+│   ├─ 理財小工具 calc.html ─ 財務健檢、定期定額、殖利率、匯率
+│   ├─ 專業技能 career.html ─ 六個行業要會什麼、有哪些證照
+│   └─ 通用技能 skills.html ─ 每一行都用得到的五個技能
+│
+├─ 關於 about.html ──── 網站初衷、免責聲明
+│   ├─ 我怎麼拆解資訊 method.html ─ 四層拆解、原則、來源原則
+│   └─ 更正紀錄 corrections.html ── 全部更正集中一頁（自動產生）
+│
+└─ 不在選單裡
+    ├─ 我的黑板 saved.html ──── 釘選的工具、追蹤的專欄、收藏的文章（右上角進入）
+    ├─ 留給自己幾分鐘 mind.html ─ 回答一個問題、深呼吸、動一動（首頁進入）
+    ├─ 裝到手機 app.html ────── 加到主畫面的教學（頁尾、工具頁進入）
+    ├─ 沒有網路 offline.html ── 離線時自動顯示
+    ├─ 找不到頁面 404.html ──── 網址打錯時顯示
+    └─ 舊網址轉址 finance.html、world.html → 新聞頁
+```
 
-- **品牌語言**（2026-11-26，與 Gemini 討論定案）：全站字體昭源黑體 Chiron Hei HK（2026-11-26 使用者選定，沒載到時退回 Noto Sans TC）；四層拆解固定色票與線條（事實＝實線、觀點＝黃實線、立場＝粉紅虛線、利益＝青雙線，`site.css` 的 `--l-*`），四色只代表四層、不當分類色；互動只留三個：首頁頭條粉筆逐字寫出、滑過標題畫粉筆底線、看過的文章打粉筆勾＋「今天看了 x／n」；首頁四層：黑板頭條 → 三欄快覽 → 看深一點／休息區 → 向內看／工具箱；早報與深度拆解範本加「未來可能的發展」一行（2026-11-30 由「拉長到十年看」改名）；未完成的項目（按主題查的「整理中」）不顯示。
-- **版面改版**（2026-11-26）：首頁改成報紙頭版版型（黑板頭條＋國際／盤後／盤前三欄＋專欄），每區永遠顯示最新一篇完整內容；全站套用閱讀規範（配色維持米白＋黑板綠、內文 17px／行高 1.8、段落間距 1.5em、區塊間距 56～88px、拿掉卡片框與陰影改用細線）；上方選單縮成 新聞／專欄／工具／關於，「自己」「輕鬆」從首頁與頁尾進入。樣式集中在 `site.css` 最後的「閱讀規範」段落。
-- **網站改版**（2026-11-15）：新配色與標誌、共用頁首／選單／頁尾（`tools/site_chrome.py`）、各類文章範本、圖卡產生器（`tools/render.py`）。
-- **首頁「今天的課表」**：自動讀取最新卡片，顯示四堂課（財經早報、國際早報、台股盤後、美股盤前）與「筆記本」區（生活、科技、社會、身心、深度拆解各取最新一篇）。
-- **每日早報**：已發佈 2026-11-12、11-13、11-14 的財經早報與國際早報（`reports/`），IG 限動圖卡設定檔在 `tools/`。
-- **今日小考**：`data/quiz.json`，首頁與「輕鬆」頁可作答（目前有 11-14 一份）。
-- **工具頁**：出遊情報（`travel.html`）、幫我排行程（`trip.html`）、理財小工具（`calc.html`）。
-- **關於頁**：關於小曹、我怎麼拆解資訊、來源原則、免責聲明。
-- **裝到手機（App）**（2026-11-15）：網站可以加到手機主畫面，像 App 一樣全螢幕打開；讀過的文章沒網路也能看。安裝教學在 `app.html`（工具頁與頁尾都有連結），Android／電腦會出現「一鍵安裝」按鈕。
+主選單 5 頁、底下 14 頁、選單外 5 頁、轉址 2 頁，共 26 頁。選單和頁尾寫在 `tools/site_chrome.py`，改完重跑一次就會套到每一頁。
 
-### 已建好、等第一篇內容
+## 網址規則
 
-| 頁面 | 內容 | 第一篇預計 |
+文章一律放 `reports/`，檔名是「種類-日期.html」，日期用台灣時間：
+
+| 種類 | 檔名 | 例外說明 |
 | --- | --- | --- |
-| `weekly.html` | 生活／科技／社會週報 | 2026-11-15（日） |
-| `mind.html` | 身心專欄 | 2026-11-15（日） |
-| `index.html` | 台股盤後 | 2026-11-16（一） |
-| `index.html` | 美股盤前 | 2026-11-16（一） |
-| `deep.html` | 深度拆解 | 尚未排定 |
-
-### 待辦
-
-- [ ] 深度拆解（`deep.html`）還沒有固定的更新排程。
-- [ ] 確認週日第一次專欄、週一第一次盤後／盤前發佈後版面正常。
-- [ ] 用 iPhone 與 Android 實際加到主畫面測一次。
-- [ ] （之後再評估）推播通知、上架 App Store／Google Play。
-
----
+| 財經早報 | `reports/YYYY-MM-DD.html` | 唯一沒有前綴的（最早就這樣命名，改了舊連結會壞） |
+| 國際早報 | `reports/world-YYYY-MM-DD.html` | |
+| 台股盤後 | `reports/close-YYYY-MM-DD.html` | |
+| 美股盤前 | `reports/pre-YYYY-MM-DD.html` | |
+| 生活／科技／社會 | `reports/life-`、`tech-`、`society-YYYY-MM-DD.html` | |
+| 身心專欄 | `reports/mind-YYYY-MM-DD.html` | 跟 `mind.html`（留給自己幾分鐘）是不同的東西 |
+| 深度拆解 | `reports/deep-YYYY-MM-DD.html` | 週三晚上寫，日期用週四 |
+| 冷知識 | `reports/fun-YYYY-MM-DD.html` | 檔名是 fun，網站上叫冷知識 |
 
 ## 更新排程（台灣時間）
 
-| 時間 | 頻率 | 內容 | 發佈位置 |
-| --- | --- | --- | --- |
-| 07:45 | 每天 | 財經早報＋國際早報（各一則拆解＋兩則快訊）、IG 限動圖卡（財經 4 張、國際 1 張）、今日小考 3 題 | `reports/YYYY-MM-DD.html`、`reports/world-YYYY-MM-DD.html`、`data/quiz.json`、首頁 |
-| 16:07 | 週一～週五（台股休市暫停） | 台股盤後：加權指數、三大法人、亞洲股市收盤，圖卡 1 張 | `reports/close-YYYY-MM-DD.html`、首頁 |
-| 20:43 | 週一～週五（美股休市暫停） | 美股盤前：今晚數據與事件、期貨表現，圖卡 1 張 | `reports/pre-YYYY-MM-DD.html`、首頁 |
-| 週六 10:17 | 每週 | 輕鬆：本週冷知識，圖卡 1 張 | `reports/fun-YYYY-MM-DD.html`、`data/facts.json` |
-| 週日 10:13 | 每週 | 專欄四篇：生活、科技、社會週報＋身心專欄 | `reports/life-`／`tech-`／`society-`／`mind-YYYY-MM-DD.html`、`weekly.html`、`mind.html` |
+全部由雲端排程自動寫、自動上傳。
 
-首頁課表顯示的上課時間：早報 07:45、盤後 16:30、盤前 21:00；週末盤後與盤前顯示「休市」。
+| 時間 | 內容 | 寫到哪裡 |
+| --- | --- | --- |
+| 每天 06:20 | 財經早報＋國際早報、試誇賣 3 題、選首頁頭條 | `reports/YYYY-MM-DD.html`、`world-`、`data/quiz.json`、`index.html` |
+| 每天 07:30 | 檢查今天該發的有沒有發，缺了才寄信；每月 1 號寄上個月成績 | 不改網站 |
+| 週一 05:50 | 生活週報 | `reports/life-`、`weekly.html` |
+| 週二 05:50 | 科技週報 | `reports/tech-`、`weekly.html` |
+| 週三 05:50 | 社會週報 | `reports/society-`、`weekly.html` |
+| 週三 22:00 | 深度拆解（日期用週四） | `reports/deep-`、`deep.html` |
+| 週五 05:50 | 身心專欄 | `reports/mind-`、`mind.html` |
+| 週一～週五，約 16:10 上線 | 台股盤後（休市不發） | `reports/close-` |
+| 週一～週五，約 19:45 上線 | 美股盤前（休市不發） | `reports/pre-` |
+| 週六 10:17 | 冷知識 | `reports/fun-`、`data/facts.json` |
 
----
+IG 限動圖卡 2026-12-05 起停做。
 
 ## 檔案結構
 
 ```
-index.html        首頁（今天的課表），文章卡片放在 REPORTS／WORLD 標記之間
-news.html         新聞（財經＋國際）
-finance.html      財經早報列表
-world.html        國際早報列表
-weekly.html       專欄（LIFE／TECH／SOCIETY 標記）
-mind.html         身心（MIND 標記）
-deep.html         深度拆解（DEEP 標記）
-tools.html        工具總覽；travel.html、trip.html、calc.html
-about.html        關於；method.html 拆解方法與來源原則
-app.html          裝到手機（安裝教學）；offline.html 沒網路時顯示的頁面
-manifest.webmanifest  App 名稱、圖示、顏色設定
-sw.js             離線功能（網頁先抓最新、沒網路才用手機裡的版本；改快取規則時把 VERSION 加 1）
-reports/          所有文章
-data/quiz.json    今日小考（保留最近 14 天）
-assets/           logo.svg、site.js（含 App 安裝按鈕）、icons/（App 圖示）
-site.css          全站樣式與配色變數
-tools/            文章範本（brief／close／pre／deep／mind／fun）、render.py、site_chrome.py（共用頁首含 App 設定，改完重跑）、圖卡設定檔
+*.html            上面網站地圖裡的頁面
+reports/          所有文章（檔名照上面的網址規則）
+data/             quiz.json 試誇賣、facts.json 冷知識、guide.json 按主題查、alert.json 提醒、飲料資料
+assets/           site.js（全站共用）、quiz.js（試誇賣）、drinks.js、logo.svg、og.png（分享預覽圖）、icons/（App 圖示）
+site.css          全站樣式與配色
+sw.js             離線功能；改了 site.css 或 assets/ 的檔案，要把 bb-vNN 加 1，手機才不會吃到舊的
+manifest.webmanifest  加到主畫面時的名稱、圖示、顏色
+sitemap.xml       給搜尋引擎的頁面清單，早報排程每天用 tools/sitemap.py 重新產生
+tools/
+  writing-rules.md   寫作規則（排程寫文章前先讀）
+  sources.md         來源清單
+  *-template.html    各類文章範本（brief、close、pre、deep、mind、fun）
+  site_chrome.py     共用頁首、選單、頁尾、字型
+  sitemap.py         產生 sitemap.xml，跑完順便呼叫 corrections.py
+  corrections.py     把文章最後的「更正（M/D）：…」整理到 corrections.html
 ```
+
+## 共用小功能（assets/site.js）
+
+- 文章最後：同一種文章的前一篇／後一篇、相關文章；從分享連結直接進來的新讀者看到一行「第一次來？」
+- 文章開頭：新聞超過 14 天、專欄超過 60 天，提醒「之後情況可能變了」並連到最新一篇
+- 手機平板在 5 個主選單頁，畫面中間左右滑可以換頁；按鈕、卡片按下去冒一小圈粉筆灰
+- 文章頁自動加上給搜尋引擎看的新聞格式標記（日期取自檔名）
+
+## 字型
+
+思源黑體 Noto Sans TC（2026-12-05 起，取代昭源黑體：首頁下載量從約 2.3 MB 降到約 0.1 MB）。設定在 `tools/site_chrome.py` 的字型連結和 `site.css` 的 `--head`、`--body`。
 
 ## 寫作原則
 
+詳細規則在 `tools/writing-rules.md`，最重要的幾條：
+
 - 只寫有來源的內容，數字與日期都要在原始來源確認。
-- 分清楚事實、觀點、立場、利益；未證實消息標明「據報導」「尚未獲官方證實」。
-- 政治與爭議議題平衡呈現各方說法，不加入個人評價。
+- 分清楚事實、觀點、立場、利益；未證實的消息標明「據報導」「尚未獲官方證實」。
+- 政治與爭議議題平衡呈現各方說法，不加個人評價。
 - 財經內容不預測漲跌、不給投資建議。
-- 全站繁體中文（台灣用語），手機 390px 寬不可水平捲動。
+- 全站繁體中文（台灣用語），手機 390px 寬不能左右捲動。

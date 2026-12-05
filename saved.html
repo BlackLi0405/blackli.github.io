@@ -84,7 +84,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BlackLi">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;500;700&family=Inter:wght@800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@800;900&display=swap">
 <link rel="stylesheet" href="site.css">
 <script src="assets/site.js" defer></script>
 <!-- SITE-HEAD:END -->
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* 挑選清單（釘工具／追蹤） */
   const pickers = () => {
-    $('p-tools').innerHTML = '<p>點一下釘上去，再點一下拿掉。</p>' + M.TOOLS.map(t => `<button type="button" data-k="pins" data-v="${t[0]}" aria-pressed="${M.pinned(t[0])}">${t[1]}</button>`).join('');
+    $('p-tools').innerHTML = M.TOOLS.map(t => `<button type="button" data-k="pins" data-v="${t[0]}" aria-pressed="${M.pinned(t[0])}">${t[1]}</button>`).join('');
     $('p-follow').innerHTML = '<p>追蹤之後，每次打開這裡都會看到最新一篇。</p>' + M.COLS.map((c, i) => (i && M.COLS[i - 1][2] !== c[2] ? '<small></small>' : '') +
       `<button type="button" data-k="follow" data-v="${c[0]}" aria-pressed="${M.followed(c[0])}">${c[1]}</button>`).join('');
   };

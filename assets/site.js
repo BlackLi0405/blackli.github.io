@@ -8,6 +8,23 @@
   // 手機底部的一條小工具列：「正在讀」和「回到頂端」放在一起，不各自浮在內文上
   const dock = () => document.querySelector('.bb-dock') || document.body.appendChild(Object.assign(document.createElement('div'), {className: 'bb-dock'}));
 
+  /* ---------- 文章頁：告訴搜尋引擎「這是一篇新聞、哪天發的」（日期取自檔名，新文章不用另外寫） ---------- */
+  (() => {
+    const m = location.pathname.match(/\/reports\/(?:[a-z]+-)?(\d{4}-\d{2}-\d{2})\.html$/);
+    if (!m || document.querySelector('script[type="application/ld+json"]')) return;
+    const og = p => (document.querySelector(`meta[property="og:${p}"]`) || {}).content || '';
+    const site = 'https://blackli0405.github.io/blackli.github.io/';
+    const who = {'@type': 'Organization', name: 'BlackLi Board', url: site, logo: {'@type': 'ImageObject', url: site + 'assets/icons/icon-512.png'}};
+    const data = {
+      '@context': 'https://schema.org', '@type': 'NewsArticle',
+      headline: (og('title') || document.title).replace(/｜BlackLi Board$/, '').slice(0, 110),
+      description: og('description'), image: [og('image') || site + 'assets/og.png'],
+      datePublished: m[1] + 'T06:00:00+08:00', dateModified: (document.lastModified ? new Date(document.lastModified) : new Date()).toISOString(),
+      mainEntityOfPage: site + 'reports/' + location.pathname.split('/reports/')[1], author: who, publisher: who, inLanguage: 'zh-TW'
+    };
+    document.head.appendChild(Object.assign(document.createElement('script'), {type: 'application/ld+json', textContent: JSON.stringify(data)}));
+  })();
+
   /* ---------- 外觀：黑板（預設）／白天，存在讀者自己的瀏覽器 ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     const root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
@@ -142,6 +159,14 @@
     requestAnimationFrame(step);
   };
   window.BBCountUp = countUp;
+  // 按下去有反應（12/5）：按鈕、卡片在手指或滑鼠的位置冒一小圈粉筆灰；設了減少動態就不冒
+  const DUST = 'button, .btn, a.card, a.lead, .wk-pills a, .bb-pn a, .off-list a, .fx a.a, .qz-opts button';
+  document.addEventListener('pointerdown', e => {
+    const t = e.target.closest(DUST); if (!t || still() || e.button > 0) return;
+    const d = document.createElement('i'); d.className = 'bb-dust' + (t.closest('.chalkboard, .sb, .cb') ? ' on-board' : '');
+    d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px'; d.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(d); setTimeout(() => d.remove(), 520);
+  }, {passive: true});
   // 按下去有反應：追蹤、釘選、收藏、粉筆分類這類「按一下切換」的按鈕，打勾時彈一下
   document.addEventListener('click', e => {
     const b = e.target.closest('button[aria-pressed], .cb-ledge button'); if (!b || still()) return;
@@ -161,6 +186,7 @@
       return [...a.querySelectorAll('li')].map((li, i) => { const sp = li.querySelector('span'); return {u: href.replace(/^reports\//, '') + (/reports\/\d{4}-/.test(href) && jump[i] ? jump[i] : ''), file: href.split('/').pop(), d, k: sp ? sp.textContent.trim() : '', t: li.textContent.replace(sp ? sp.textContent : '', '').trim()}; });
     })).catch(() => []);
     Promise.all(['index.html', 'weekly.html', 'deep.html', 'mind.html'].map(pull)).then(all => {
+      neighbors(all.flat());
       const seen = new Set(), list = all.flat().filter(x => x.t && x.file !== me && !seen.has(x.u) && seen.add(x.u));
       const scored = list.map(x => { let n = 0; grams(x.t).forEach(g => { if (mine.has(g) && !COMMON.has(g)) n++; }); return {...x, n}; })
         .filter(x => x.n >= 3).sort((a, b) => b.n - a.n || b.d.localeCompare(a.d)).slice(0, 3);
@@ -170,6 +196,34 @@
       box.innerHTML = `<h2 id="bb-rel-h">相關文章</h2><ul>${scored.map(x => `<li><a href="${esc(x.u)}"><span>${x.k ? esc(x.k) + '・' : ''}${x.d.slice(5).replace('-', '/')}</span>${esc(x.t)}</a></li>`).join('')}</ul>`;
       main.appendChild(box);
     });
+  };
+  /* ---------- 第一次來：首頁一行介紹；從分享連結直接進文章的人，文章最後提一句去首頁（按知道了或去過首頁就不再出現） ---------- */
+  const hello = () => {
+    const ls = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) { return '1'; } };
+    const h = document.getElementById('hello');
+    if (h) { ls('bb-home', '1'); if (ls('bb-hello') !== '1') { h.hidden = false; document.getElementById('hello-x').onclick = () => { h.hidden = true; ls('bb-hello', '1'); }; } return; }
+    const main = document.querySelector('main');
+    if (!/\/reports\/[^/]+\.html$/.test(location.pathname) || !main || ls('bb-home') === '1' || ls('bb-hello') === '1') return;
+    main.insertAdjacentHTML('beforeend', '<p class="bb-hi"><span>第一次來？每天早上拆兩則新聞，附 3 題試誇賣。</span><a href="../index.html">去首頁看看</a><button type="button">知道了</button></p>');
+    const box = main.lastElementChild; box.querySelector('button').onclick = () => { box.remove(); ls('bb-hello', '1'); };
+  };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', hello) : hello();
+  /* ---------- 文章最後：同一種的前一篇／後一篇；太舊的文章在開頭提醒（12/5） ---------- */
+  const neighbors = rows => {
+    const me = location.pathname.split('/').pop(), kind = f => (f.match(/^([a-z]+)-\d/) || ['', 'brief'])[1], k = kind(me);
+    const LABEL = {brief: '今日財經', world: '今日國際', close: '台股盤後', pre: '美股盤前', life: '生活週報', tech: '科技週報', society: '社會週報', mind: '身心專欄', deep: '深度拆解'};
+    const files = new Map(); rows.forEach(x => { if (kind(x.file) === k && !files.has(x.file)) files.set(x.file, x); });
+    const list = [...files.values()].sort((a, b) => a.d.localeCompare(b.d)), i = list.findIndex(x => x.file === me);
+    if (i < 0) return;
+    const esc = t => t.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+    const md = d => +d.slice(5, 7) + '/' + +d.slice(8);
+    const cell = (x, cls, word) => x ? `<a class="${cls}" href="${esc(x.file)}"><span>${word}・${md(x.d)}</span>${esc(x.t)}</a>` : '<span></span>';
+    const prev = list[i - 1], next = list[i + 1], main = document.querySelector('main');
+    if (main && (prev || next)) main.insertAdjacentHTML('beforeend', `<nav class="bb-pn" aria-label="${LABEL[k] || ''}的前後篇">${cell(prev, 'p', '← 前一篇')}${cell(next, 'n', '後一篇 →')}</nav>`);
+    // 新聞過了 14 天、專欄過了 60 天，開頭提醒一句，並給同一種的最新一篇（身心不提醒：不太會過時）
+    const age = (Date.now() - new Date(list[i].d + 'T12:00:00+08:00')) / 864e5, limit = {brief: 14, world: 14, close: 14, pre: 14}[k] || (k === 'mind' ? Infinity : 60);
+    const hero = document.querySelector('header.hero .wrap'), last = list[list.length - 1];
+    if (hero && age > limit && last.file !== me) hero.insertAdjacentHTML('beforeend', `<p class="bb-old">這篇是 ${md(list[i].d)} 寫的，之後情況可能變了。<a href="${esc(last.file)}">看最新的${LABEL[k] || ''}</a></p>`);
   };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', related) : related();
   window.BB = {store, today, streak, question, questionSrc, total: () => days.length, app: () => document.documentElement.dataset.bbPlatform};
@@ -550,4 +604,31 @@
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('bb-term')) e.target.click(); });
   }
+
+  /* ---------- 左右滑動換主選單（12/5 定案）：只在 5 個主選單頁、手機平板；畫面中間起手、一指明顯橫滑才換 ----------
+     邊緣 28px 留給 iPhone 自己的上一頁（以及主畫面 App 的邊緣滑動）；從可以左右捲的區塊、輸入框、小黑板開始滑都不換頁 */
+  (() => {
+    const PAGES = ['index.html', 'news.html', 'weekly.html', 'tools.html', 'about.html'];
+    const here = location.pathname.split('/').pop() || 'index.html', at = PAGES.indexOf(here);
+    if (at < 0 || !matchMedia('(hover: none) and (pointer: coarse)').matches) return;
+    const scrollsX = el => { for (; el && el !== document.body; el = el.parentElement) { const o = getComputedStyle(el).overflowX; if ((o === 'auto' || o === 'scroll') && el.scrollWidth > el.clientWidth + 2) return true; } return false; };
+    let sx = 0, sy = 0, st = 0, ok = false;
+    addEventListener('touchstart', e => {
+      ok = false; if (e.touches.length !== 1) return;
+      const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now();
+      ok = sx > 28 && sx < innerWidth - 28 && !e.target.closest('input, textarea, select, .bd, [data-noswipe]') && !scrollsX(e.target);
+    }, {passive: true});
+    addEventListener('touchend', e => {
+      if (!ok) return; ok = false;
+      const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) < 80 || Math.abs(dx) < Math.abs(dy) * 2 || Date.now() - st > 700 || (getSelection() + '').length) return;
+      const to = at + (dx < 0 ? 1 : -1); if (to < 0 || to >= PAGES.length) return;
+      // 選單的黃線先跟著移到要去的那一頁，再換頁
+      document.querySelectorAll('.sb-links a').forEach(a => a.getAttribute('href').split('/').pop() === PAGES[to] ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+      const go = () => { location.href = document.querySelector(`.sb-links a[href$="${PAGES[to]}"]`)?.href || PAGES[to]; };
+      if (still()) return go();
+      document.body.classList.add(dx < 0 ? 'bb-go-l' : 'bb-go-r'); setTimeout(go, 160);
+    }, {passive: true});
+    addEventListener('pageshow', () => document.body.classList.remove('bb-go-l', 'bb-go-r'));
+  })();
 })();

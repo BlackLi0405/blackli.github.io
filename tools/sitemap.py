@@ -1,0 +1,41 @@
+"""產生 sitemap.xml，讓搜尋引擎找到每一頁（BlackLi Board）。
+
+用法：python3 tools/sitemap.py
+每個發文排程推送前都會跑一次；新增或刪除頁面後也可以手動跑。
+跑完會順便更新更正紀錄頁（tools/corrections.py）。
+轉址頁、離線頁、noindex 的頁面不列。日期用檔案最後一次 git 提交的日期，沒提交過就用今天。
+"""
+import pathlib, re, subprocess, datetime, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = "https://blackli0405.github.io/blackli.github.io/"
+
+def lastmod(p):
+    try:
+        d = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(p)], cwd=ROOT,
+                           capture_output=True, text=True).stdout.strip()
+    except Exception:
+        d = ""
+    return d or datetime.date.today().isoformat()
+
+def skip(s):
+    return 'http-equiv="refresh"' in s or "noindex" in s
+
+urls = []
+for p in sorted(ROOT.glob("*.html")) + sorted((ROOT / "reports").glob("*.html"), reverse=True):
+    s = p.read_text(encoding="utf-8", errors="ignore")
+    if skip(s):
+        continue
+    rel = p.relative_to(ROOT).as_posix()
+    loc = SITE if rel == "index.html" else SITE + rel
+    urls.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod(p)}</lastmod></url>")
+
+out = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n"
+(ROOT / "sitemap.xml").write_text(out, encoding="utf-8")
+print(f"sitemap.xml：{len(urls)} 頁")
+
+# 順便更新更正紀錄頁（出錯不影響 sitemap）
+try:
+    sys.path.insert(0, str(ROOT / "tools")); import corrections; corrections.main()
+except Exception as e:
+    print("更正紀錄沒更新：", e)

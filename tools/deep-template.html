@@ -11,7 +11,7 @@
   發佈時：在 deep.html 的 DEEP:START 標記後面加一張卡片（格式見檔案最下方註解）。
   每週專欄（生活／科技／社會週報）也用這個範本：
     檔名 reports/life-YYYY-MM-DD.html、reports/tech-YYYY-MM-DD.html、reports/society-YYYY-MM-DD.html
-    品牌列改成 <a href="../weekly.html#life">生活週報</a>（科技 #tech 科技週報、社會 #society 社會週報）
+    品牌列第一個連結改成 <a href="../weekly.html#life">生活週報</a>（科技 #tech 科技週報、社會 #society 社會週報），後面的「 · BlackLi Board」保留
     <title> 改成「【標題】｜生活週報｜BlackLi Board」；頁尾連結改成「← 看其他生活週報」連到 ../weekly.html#life
     「還不知道的事」的金色 box 改寫成「這跟你有什麼關係」，具體說明對一般讀者的影響，結尾保留「未來可能的發展」一行
     週報可省略「這篇要回答什麼」與「結論」兩段（目錄連結一起刪），其他照用
@@ -81,7 +81,7 @@ footer a{color:var(--gold);text-decoration:none}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BlackLi">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;500;700&family=Inter:wght@800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@800;900&display=swap">
 <link rel="stylesheet" href="../site.css">
 <script src="../assets/site.js" defer></script>
 <!-- SITE-HEAD:END -->
@@ -91,7 +91,7 @@ footer a{color:var(--gold);text-decoration:none}
 <div class="sb"><div class="sb-in"><a class="sb-logo" href="../index.html" aria-label="BlackLi Board 首頁"><img src="../assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="../index.html">首頁</a><a href="../news.html">新聞</a><a href="../weekly.html" aria-current="page">專欄</a><a href="../tools.html">工具</a><a href="../about.html">關於</a></nav><a class="sb-my" href="../saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="../index.html">首頁<small>拆解・試誇賣・留給自己幾分鐘</small></a><a href="../news.html">新聞<small>財經・國際・盤後・盤前・試誇賣</small></a><a href="../weekly.html" aria-current="page">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="../tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="../about.html">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
 <!-- SITE-NAV:END -->
 <header class="hero"><div class="wrap">
-  <div class="brand"><a href="../deep.html">深度拆解</a> · BlackLi Board</div>
+  <div class="brand"><a href="../deep.html">深度拆解</a> · <a href="../">BlackLi Board</a></div>
   <div class="date">【YYYY.MM.DD】・約【N】分鐘讀完</div>
   <h1>【標題：標題要符合內文：問句只在文章真的回答了這個問題時才用，文章沒有給出答案的就寫成直述句，直接說發生什麼、關鍵數字；不要為了吸引點擊而用問句，例如：黃仁勳 11 天內辭職又回任，輝達董事會的決定經過】</h1>
   <div class="tldr"><b>一句話看懂</b>【這篇要回答的問題、答案、為什麼重要，一兩句】</div>

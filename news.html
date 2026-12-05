@@ -27,6 +27,7 @@
 .nx{font-size:14px!important;color:rgba(242,239,230,.7);margin:14px 0 0!important}
 .nx b{color:var(--hl);font-weight:800;margin:0 4px}
 .qz-side{display:none}
+.found{color:var(--mute);font-size:15px;margin:0 0 4px}
 @media (min-width:980px){
   .cb #tabs{display:none}
   .qz-side{--ink:#1F2A24;--ink2:#3B4A41;--mute:#5F6A62;--line:#D9D2C2;--paper:#FFFDF8;--panel:#FFFDF8;--panel2:#EFEBE1;--accent:#2F5A45;--on-accent:#FFFDF8;--hl-ink:#7A5B00;
@@ -82,7 +83,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BlackLi">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;500;700&family=Inter:wght@800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@800;900&display=swap">
 <link rel="stylesheet" href="site.css">
 <script src="assets/site.js" defer></script>
 <!-- SITE-HEAD:END -->
@@ -94,12 +95,13 @@
 <section class="chalkboard cb"><div class="w ph">
   <h1>新聞</h1>
   <p class="nx" id="nx" hidden></p>
+  <input class="g-search" id="q" type="search" placeholder="搜尋標題，例如：關稅、聯準會" aria-label="搜尋新聞標題" autocomplete="off">
   <a class="nl" id="nl" hidden></a>
   <div class="pills" id="tabs" role="group" aria-label="篩選"></div>
   <div class="qz qz-side" id="quiz"></div>
 </div>
 <div class="cb-ledge"><div class="w" id="chalks" role="group" aria-label="用粉筆選分類">
-  <span class="hint">拿一支粉筆，只看這一類</span><span class="sp"></span>
+  <span class="sp"></span>
   <button type="button" data-k="all"><span class="cb-stick"></span>全部</button>
   <button type="button" data-k="brief"><span class="cb-stick y"></span>財經</button>
   <button type="button" data-k="world"><span class="cb-stick b"></span>國際</button>
@@ -122,18 +124,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const kindOf = h => /\/close-/.test(h) ? 'close' : /\/pre-/.test(h) ? 'pre' : /\/world-/.test(h) ? 'world' : 'brief';
   const ORDER = {brief: 0, world: 1, close: 2, pre: 3};
   const WD = '日一二三四五六';
-  let ALL = [], days = 7, cur = new URLSearchParams(location.search).get('type') || 'all';
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  let ALL = [], days = 7, q = '', cur = new URLSearchParams(location.search).get('type') || 'all';
   if (!KINDS.some(k => k[0] === cur)) cur = 'all';
   function render() {
     document.getElementById('tabs').innerHTML = KINDS.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${l}</button>`).join('');
-    const list = ALL.filter(c => cur === 'all' || c.kind === cur);
     const box = document.getElementById('list');
+    // 有打字：搜這個分類全部的標題，不分頁
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const list = ALL.filter(c => (cur === 'all' || c.kind === cur) && words.every(w => c.text.includes(w)));
+    if (words.length && !list.length) { box.innerHTML = `<p class="msg">沒有標題提到「${esc(q)}」。可以換個說法${cur === 'all' ? '' : '，或改選「全部」'}。</p>`; return; }
     if (!list.length) { box.innerHTML = '<p class="msg">' + (ALL.length ? '這個類型還沒有文章，交易日會自動更新。' : '目前還沒有文章。') + '</p>'; return; }
     const g = new Map(); list.forEach(c => { if (!g.has(c.date)) g.set(c.date, []); g.get(c.date).push(c); });
-    const all = [...g], rest = all.length - days;
+    const all = [...g], show = words.length ? all.length : days, rest = all.length - show;
     // 今年的不寫年份（跨年時，去年的才寫）
     const YR = new Date().toLocaleDateString('sv-SE', {timeZone: 'Asia/Taipei'}).slice(0, 4);
-    box.innerHTML = all.slice(0, days).map(([d, cs]) => { const w = WD[new Date(d + 'T12:00:00+08:00').getDay()];
+    box.innerHTML = (words.length ? `<p class="found">找到 ${list.length} 篇</p>` : '') + all.slice(0, show).map(([d, cs]) => { const w = WD[new Date(d + 'T12:00:00+08:00').getDay()];
       return `<div class="day"><h2>${+d.slice(5, 7)} 月 ${+d.slice(8)} 日<small>${d.slice(0, 4) === YR ? '' : d.slice(0, 4) + '・'}星期${w}</small></h2><div class="cards">${cs.sort((a, b) => ORDER[a.kind] - ORDER[b.kind]).map(c => c.html).join('')}</div></div>`; }).join('')
       + (rest > 0 ? `<button type="button" class="older">看更早的 ${Math.min(rest, 7)} 天</button>` : '');
   }
@@ -147,6 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('list').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   });
   paintChalk();
+  document.getElementById('q').addEventListener('input', e => { q = e.target.value.trim(); days = 7; render(); });
   document.getElementById('tabs').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; cur = b.dataset.k; days = 7;
     history.replaceState(null, '', location.pathname + (cur === 'all' ? '' : '?type=' + cur)); render(); paintChalk();
@@ -163,7 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const more = a.querySelector('.more'); if (more) more.innerHTML = `<a href="${href}">${more.innerHTML}</a>`;
       const box = document.createElement('div'); box.className = 'card'; box.innerHTML = a.innerHTML;
-      return {href, kind, date: m ? m[1] : '', html: box.outerHTML};
+      return {href, kind, date: m ? m[1] : '', html: box.outerHTML, text: box.textContent.replace(/\s+/g, ' ').toLowerCase()};
     }).sort((a, b) => b.date.localeCompare(a.date));
     render();
     // 電腦版：標題下面空著的地方放最新一篇（手機不顯示，避免跟列表重複太近）
