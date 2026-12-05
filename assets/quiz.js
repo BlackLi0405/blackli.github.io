@@ -57,7 +57,7 @@
   function mount(box, o = {}) {
     o = {base: '', pick: false, ...o};
     load(o.base).then(all => {
-      if (!all.length) { box.innerHTML = '<p class="qz-muted">今天的小考還沒出好，早上 7 點後再來看看。</p>'; return; }
+      if (!all.length) { box.innerHTML = '<p class="qz-muted">今天的試誇賣還沒出好，早上 7 點後再來看看。</p>'; return; }
       const start = k => {
         const qz = all[k], res = S.get('quiz', {});
         const head = () => `<div class="qz-head"><div><h3>試誇賣</h3>${recLine() ? `<p class="qz-rec">${recLine()}</p>` : ''}</div></div>`;
@@ -79,7 +79,7 @@
         run(box, qz.questions, o, head, finish);
       };
       start(0);
-    }).catch(() => { box.innerHTML = '<p class="qz-muted">小考暫時載入不了，請稍後再試。</p>'; });
+    }).catch(() => { box.innerHTML = '<p class="qz-muted">試誇賣暫時載入不了，請稍後再試。</p>'; });
   }
 
   window.BBQuiz = {mount, record};
