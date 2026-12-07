@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 找到加密弱點一週後：Chrome 訂下換憑證期限，美國國安局據報要管 AI 密碼研究｜科技週報｜BlackLi Board</title>
+<meta name="description" content="美國國安局說 AI 公司找到現行加密的數學弱點後，Chrome 訂 2027 年 3 月 15 日停信 P-256 憑證機構，國安局據報研議限制 AI 密碼學研究；一般人目前沒有立即風險。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans TC',sans-serif;line-height:1.8;font-size:17px;}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+header.hero{padding:52px 0 32px;border-bottom:1px solid var(--line)}
+.brand{color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:14px}
+.brand a{color:inherit;text-decoration:none}
+.date{color:var(--mute);font-size:14px;margin-top:6px}
+h1{font-size:clamp(30px,7vw,46px);font-weight:900;line-height:1.25;margin:18px 0 14px}
+.tldr{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:8px}
+.tldr b{color:var(--gold);font-size:14px;letter-spacing:.08em;display:block;margin-bottom:4px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--glass);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+section{padding:40px 0 10px;border-bottom:1px solid var(--line)}
+h2{font-size:24px;font-weight:900;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+.lab{font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;color:var(--bg)}
+.lab.fact{background:var(--fact)}.lab.view{background:var(--view)}.lab.stance{background:var(--stance)}.lab.interest{background:var(--interest)}
+p{margin:0 0 14px;color:var(--ink2)}
+ul{margin:0 0 14px 1.2em;color:var(--ink2)}
+li{margin-bottom:8px}
+.timeline{list-style:none;margin:0;border-left:2px solid var(--line);padding-left:18px}
+.timeline li{position:relative;margin-bottom:16px}
+.timeline li::before{content:"";position:absolute;left:-25px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
+.timeline time{display:block;color:var(--gold);font-weight:700;font-size:14px}
+.tbl{overflow-x:auto;margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+@media (max-width:560px){table{font-size:14px}td,th{padding:9px 5px}td:first-child{white-space:normal;min-width:4.5em}}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td:first-child{font-weight:700;white-space:nowrap}
+.note{font-size:14px;color:var(--mute)}
+.box{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:16px 18px;margin:16px 0}
+.box strong{color:var(--gold)}
+.src{font-size:14px;color:var(--mute)}
+.src a{color:var(--ink2)}
+.src li{margin-bottom:6px}
+footer{padding:36px 0 60px;font-size:14px;color:var(--mute)}
+footer a{color:var(--gold);text-decoration:none}
+</style>
+<!-- SITE-HEAD:START -->
+<meta property="og:site_name" content="BlackLi Board">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://blackli0405.github.io/blackli.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="AI 找到加密弱點一週後：Chrome 訂下換憑證期限，美國國安局據報要管 AI 密碼研究｜科技週報｜BlackLi Board">
+<meta property="og:description" content="美國國安局說 AI 公司找到現行加密的數學弱點後，Chrome 訂 2027 年 3 月 15 日停信 P-256 憑證機構，國安局據報研議限制 AI 密碼學研究；一般人目前沒有立即風險。">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<script>(function(){var t="dark";try{t=localStorage.getItem("bb-theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t})();</script>
+<meta name="theme-color" content="#1A2C23">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BlackLi">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@800;900&display=swap">
+<link rel="stylesheet" href="../site.css">
+<script src="../assets/site.js" defer></script>
+<script data-goatcounter="https://blackliboard.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- SITE-HEAD:END -->
+</head>
+<body>
+<!-- SITE-NAV:START -->
+<div class="sb"><div class="sb-in"><a class="sb-logo" href="../index.html" aria-label="BlackLi Board 首頁"><img src="../assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="../index.html">首頁</a><a href="../news.html">新聞</a><a href="../weekly.html" aria-current="page">專欄</a><a href="../tools.html">工具</a><a href="../about.html">關於</a></nav><a class="sb-my" href="../saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="../index.html">首頁<small>拆解・試誇賣・留給自己幾分鐘</small></a><a href="../news.html">新聞<small>財經・國際・盤後・盤前・試誇賣</small></a><a href="../weekly.html" aria-current="page">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="../tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="../about.html">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
+<!-- SITE-NAV:END -->
+<header class="hero"><div class="wrap">
+  <div class="brand"><a href="../weekly.html#tech">科技週報</a> · <a href="../">BlackLi Board</a></div>
+  <div class="date">2026.12.08・約 4 分鐘讀完</div>
+  <h1>AI 找到加密弱點一週後：Chrome 訂下換憑證期限，美國國安局據報要管 AI 密碼研究</h1>
+  <div class="tldr"><b>一句話看懂</b>美國國安局 12 月 2 日說 AI 公司找到影響現行加密的數學弱點，細節沒公開，更換已經開始：Chrome 定 2027 年 3 月 15 日起，憑證鏈用到 P-256 金鑰的網站會跳全頁警告，國安局也據報研議限制 AI 業者的密碼學研究。一般人目前沒有立即風險，要換的是網站和機關背後的加密系統。<br><br><b>大局</b>AI 與科技：AI 解數學的能力變強，全球換新加密的時程往前推。</div>
+</div></header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#timeline">時間線</a><a href="#facts">事實</a><a href="#views">各方觀點</a><a href="#stances">立場</a><a href="#interests">利益</a><a href="#unknown">還不知道的事</a><a href="#sources">來源</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="timeline">
+  <h2>時間線</h2>
+  <ul class="timeline">
+    <li><time>2026.12.02</time>國安局單獨聲明稱發現構成「重大威脅」，但它與網路安全暨基礎設施安全局（CISA）、白宮國家網路總監辦公室的聯合聲明評估「不構成立即且廣泛的威脅」。Google、OpenAI、Anthropic、Cloudflare 等公司聯合呼籲加速換新加密。</li>
+    <li><time>2026.12.03</time>Chrome 宣布停止信任 P-256 憑證機構金鑰；Mozilla 調整 Firefox 加密設定。</li>
+    <li><time>2026.12.04</time>義大利要求企業與公部門盤點加密系統；台灣數位發展部資安署說年底前發布政府遷移策略。</li>
+    <li><time>2026.12.05</time>OpenAI 與 Anthropic 把自家系統轉換提前到 2027 年上半年。</li>
+    <li><time>2026.12.06</time>據路透報導，國安局研議限制 AI 業者的密碼學研究。</li>
+  </ul>
+</section>
+
+<section id="facts">
+  <h2><span class="lab fact">事實</span>確定發生了什麼</h2>
+  <p>「公開金鑰加密」用來確認網站是真的、讓傳輸的資料別人看不懂，常見的有 RSA 和「橢圓曲線密碼」，P-256 是最常用的橢圓曲線。「後量子密碼」是美國國家標準暨技術研究院（NIST）訂的新標準，數學原理不同。</p>
+  <ul>
+    <li><strong>弱點是什麼，沒有公開：</strong>OpenAI 與 Anthropic 說，兩家測試未公開模型時分別找到部分網路密碼技術的弱點，問題在底層數學，不影響 NIST 的後量子標準，不公開方法、不點名演算法。</li>
+    <li><strong>Chrome 的期限：</strong>2027 年 3 月 15 日起，Chrome 164 以後的版本不再信任用 P-256 金鑰的憑證機構，憑證鏈經過它們的網站會出現全頁警告。Chrome 根憑證計畫統計，截至 12 月 2 日約 330 張中繼憑證、3 張根憑證受影響，分屬 8 家機構；相關憑證約占 Chrome 信任憑證的 25%，超過 99% 會在期限前自然到期。</li>
+    <li><strong>Firefox：</strong>Firefox 已有 52% 的加密連線用上後量子保護；沒有後量子選項時改優先用較強的 P-384，是否淘汰 P-256 憑證還在評估。</li>
+    <li><strong>研究暫停：</strong>據路透引述匿名人士，Google、OpenAI、Anthropic 已應國安局要求暫停相關研究；研議中的規範包括研究人員須有政府安全許可、重大發現先交國安局審閱，是否成為正式規定仍未確認。</li>
+  </ul>
+</section>
+
+<section id="views">
+  <h2><span class="lab view">觀點</span>各方怎麼解讀</h2>
+  <div class="tbl"><table>
+    <tr><th>誰</th><th>怎麼解讀</th><th>依據</th></tr>
+    <tr><td>美國三機關</td><td>AI 已解出過去解不開的數學問題，沒有立即威脅，但現在就要升級。</td><td>CISA 聯合聲明</td></tr>
+    <tr><td>OpenAI、Anthropic</td><td>放慢正當研究擋不住對手做出類似發現，重點是照國安局的步驟升級。</td><td>兩家聯合聲明</td></tr>
+    <tr><td>Cloudflare 執行長普林斯</td><td>應假設用 RSA 或橢圓曲線的系統都有風險。</td><td>中央社引路透</td></tr>
+    <tr><td>Mozilla</td><td>推估至少一種常用系統可能落入國家級攻擊者的能力範圍，是針對高價值目標、「立即但範圍窄」的威脅。</td><td>Mozilla 部落格</td></tr>
+    <tr><td>另一種解釋</td><td>The Intercept 認為國安局聲明含糊、沒有可執行的情報，是業者高層的說法放大了恐慌。</td><td>The Intercept</td></tr>
+  </table></div>
+  <h3 style="margin:22px 0 10px;font-size:18px">各方怎麼報</h3>
+  <p><strong>差在哪：</strong>中國官媒強調美國兩份聲明說法矛盾，美國公共媒體強調一般人不必慌，台灣通訊社聚焦業者的應對。</p>
+  <ul>
+    <li><strong>中國（新華社，中國官方媒體）：</strong>「美政府呼籲升級加密系統以防 AI 破解」，內文並列「重大威脅」與「並非即時」兩種說法。</li>
+    <li><strong>美國（NPR，非營利公共媒體）：</strong>「國安局說 AI 實驗室發現加密工具的漏洞」，記者說一般罪犯大概做不到。</li>
+    <li><strong>台灣（中央社，政府捐助的財團法人）：</strong>「AI 威脅加密技術 Google、Mozilla 擬淘汰舊標準」，把瀏覽器的動作放在標題。</li>
+  </ul>
+</section>
+
+<section id="stances">
+  <h2><span class="lab stance">立場</span>各方站在哪裡</h2>
+  <ul>
+    <li><strong>美國國安局：</strong>要國家安全系統的擁有者和廠商加速轉換。</li>
+    <li><strong>OpenAI、Anthropic：</strong>把自家轉換提前到 2027 年上半年；阿特曼說何時揭露、向誰揭露應由政府主導。</li>
+    <li><strong>Google、Mozilla：</strong>先改瀏覽器，Mozilla 還在與憑證機構協調。</li>
+    <li><strong>台灣資安署：</strong>目標 2035 年完成政府機關遷移，高風險系統優先。</li>
+  </ul>
+</section>
+
+<section id="interests">
+  <h2><span class="lab interest">利益</span>背後的動機</h2>
+  <div class="tbl"><table>
+    <tr><th>誰</th><th>可能得到</th><th>可能失去</th><th>根據</th></tr>
+    <tr><td>美國國安局</td><td>對 AI 密碼研究的優先審閱權</td><td>—</td><td>路透報導（中央社轉載）</td></tr>
+    <tr><td>AI 公司</td><td>與政府更緊密的合作</td><td>研究自由</td><td>兩家聲明、路透報導</td></tr>
+    <tr><td>用 P-256 的憑證機構、網站業者</td><td>—</td><td>換金鑰、換憑證的時間與成本</td><td>Chrome 根憑證計畫公告</td></tr>
+  </table></div>
+  <p>國安局本身負責破解密碼（中央社），由它優先審閱弱點，接著要問的是審閱後多久公開，目前沒有說明。</p>
+  <p class="note">※ 利益分析引用自公開報導，不代表當事人承認。</p>
+</section>
+
+<section id="unknown">
+  <h2>還不知道的事</h2>
+  <ul>
+    <li>弱點到底在哪種演算法。密碼學者施奈爾說有可靠消息來源告訴他 P-256 已被破解，但不知細節（BleepingComputer），尚未獲官方證實；Google 沒說明 Chrome 的決定是否和這次發現有關。</li>
+    <li>國安局的研究限制會不會成為正式規定、範圍多大。</li>
+    <li>Safari、Edge 會不會跟進；金管會對銀行的時程，目前沒查到說法。</li>
+  </ul>
+  <div class="box"><strong>這跟你有什麼關係</strong><br>一般人不用改密碼、換手機，官方和業者都說沒有立即且廣泛的威脅；讓瀏覽器和手機系統保持自動更新即可，加密多半透過更新換掉。2027 年 3 月 15 日以後，若某網站在 Chrome 跳出全頁警告，不要硬點繼續。自己架網站、開網店的人，要在期限前確認憑證鏈有沒有經過 P-256 憑證機構；12 月 15 日以後從這類機構申請的 90 天憑證會提前失效。資安署的政府遷移策略預計今年底公布。<br><b>未來可能的發展</b>一是更多國家和企業提前換加密（把握：中，美國三機關與兩家 AI 公司的評估）；二是攻擊方法公開或受影響演算法被點名，影響擴大到銀行與通訊（把握：低，兩家公司說不公開方法）；三是國安局限制正式上路，AI 密碼研究改在政府監督下進行（把握：低，目前只有路透引述匿名人士）。</div>
+</section>
+
+<section id="sources">
+  <h2>資料來源</h2>
+  <ol class="src">
+    <li><a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">CISA：Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities</a>（官方資料，美國三機關聯合聲明）</li>
+    <li><a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic：OpenAI 與 Anthropic 關於密碼學的聯合聲明</a>（當事方說法）</li>
+    <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Google：Keeping HTTPS Connections Safe in Chrome</a>（當事方說法）</li>
+    <li><a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">Chrome 根憑證計畫：CCADB 公開論壇公告</a>（官方資料，受影響憑證統計）</li>
+    <li><a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/">Mozilla：Accelerating our post-quantum transition</a>（當事方說法）</li>
+    <li><a href="https://www.cna.com.tw/news/ait/202612030260.aspx">中央社：科技巨頭聯名疾呼升級加密技術 美國安局示警AI新發現構成威脅</a>（通訊社，政府捐助的財團法人）</li>
+    <li><a href="https://www.cna.com.tw/news/ait/202612050092.aspx">中央社：AI威脅加密技術 Google、Mozilla擬淘汰舊標準</a>（通訊社）</li>
+    <li><a href="https://www.cna.com.tw/news/ait/202612050205.aspx">中央社：義大利要求對加密系統進行盤點升級</a>（通訊社）</li>
+    <li><a href="https://www.cna.com.tw/news/ait/202612060006.aspx">中央社：密碼安全受威脅 Anthropic、OpenAI加速升級防護</a>（通訊社）</li>
+    <li><a href="https://www.cna.com.tw/news/ait/202612070012.aspx">中央社：傳美國安局擬限制AI業者密碼學研究</a>（通訊社轉載路透，據報導）</li>
+    <li><a href="https://www.cna.com.tw/news/ait/202612070045.aspx">中央社：阿特曼稱美政府有意介入監管</a>（通訊社轉載法新社）</li>
+    <li><a href="https://www.cna.com.tw/news/afe/202612040272.aspx">中央社：資安署拚年底發布政府後量子密碼遷移策略</a>（通訊社，轉述官方說明）</li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/">BleepingComputer：Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings</a>（資安媒體）</li>
+    <li><a href="https://theintercept.com/2026/12/03/nsa-ai-cybersecurity-encryption/">The Intercept：Decoding the NSA's Cryptic Cryptography Press Release</a>（美國非營利調查媒體）</li>
+    <li><a href="https://www.nprillinois.org/2026-12-04/nsa-says-ai-labs-have-discovered-vulnerabilities-in-encryption-tools">NPR：NSA says AI labs have discovered vulnerabilities in encryption tools</a>（美國非營利公共媒體）</li>
+    <li><a href="https://www.news.cn/20261203/a15fc16cab974dc6bd338b5ee5984ecc/c.html">新華社：美政府呼籲升級加密系統以防AI破解</a>（中國官方媒體）</li>
+  </ol>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p>本文整理自公開資料，只呈現各方說法，不加入個人評價，僅供參考。發現錯誤歡迎告訴我，確認後會更正並註明。</p>
+  <p><a href="../weekly.html#tech">← 看其他科技週報</a>　<a href="../method.html">我怎麼拆解資訊 →</a></p>
+</div></footer>
+<!-- SITE-FOOT:START -->
+<div class="sf"><div class="sf-in sf-v2"><div class="sf-brand"><img src="../assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="../index.html">首頁</a><a href="../news.html">新聞</a><a href="../weekly.html">專欄</a><a href="../tools.html">工具</a><a href="../about.html">關於</a><a href="../saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="../about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
+<!-- SITE-FOOT:END -->
+</body>
+</html>
