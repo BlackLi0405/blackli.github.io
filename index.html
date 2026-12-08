@@ -247,6 +247,12 @@
   .duty b{font-size:16px;margin-top:4px}
   .duty .go{display:none}
 }
+/* 風格 A＋（12/8）：手機上頭條摘要最多 5 行、國際拆解標題降一級，一眼分得出誰是頭條；電腦版不動 */
+@media (max-width:860px){
+  .lead .tl{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+  .side .wl b{font-size:17px;line-height:1.6}
+  .side .wl p{-webkit-line-clamp:3}
+}
 </style>
 <!-- SITE-HEAD:START -->
 <meta property="og:site_name" content="BlackLi Board">
