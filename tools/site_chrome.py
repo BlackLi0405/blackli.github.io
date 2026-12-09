@@ -37,7 +37,7 @@ def nav(pre, key):
     links = "".join(a(*l, False) for l in LINKS)
     my_cur = ' aria-current="page"' if key == "mine" else ""
     drop = "".join(a(*l, True) for l in LINKS)
-    return (f'<!-- SITE-NAV:START -->\n<div class="sb"><div class="sb-in">'
+    return (f'<!-- SITE-NAV:START -->\n<div class="sb" role="navigation" aria-label="網站頁首"><div class="sb-in">'
             f'<a class="sb-logo" href="{pre}index.html" aria-label="{BRAND} 首頁">{logo(pre)}</a>'
             f'<nav class="sb-links" aria-label="主選單">{links}</nav>'
             f'<a class="sb-my" href="{pre}saved.html"{my_cur} aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a>'
@@ -45,12 +45,14 @@ def nav(pre, key):
             f'<nav class="sb-drop" aria-label="主選單">{drop}</nav></details>'
             f'</div></div>\n<!-- SITE-NAV:END -->')
 
-def foot(pre):
+def foot(pre, role='contentinfo'):
+    # 頁面自己有 <footer>（文章、部分工具）時，全站頁尾改成導覽區，避免兩個頁尾地標
+    role = role if role == 'contentinfo' else 'navigation" aria-label="網站頁尾'
     p = pre
     small = logo(pre).replace(' width="36" height="36"', ' width="30" height="30"')
     links = "".join(f'<a href="{p}{href}">{t}</a>' for t, href, *_ in LINKS) + f'<a href="{p}saved.html">我的黑板</a>'
     # 頁尾跟上方選單一致：一排連結；最下面一行左邊版權＋免責聲明，右邊外觀切換
-    return (f'<!-- SITE-FOOT:START -->\n<div class="sf"><div class="sf-in sf-v2">'
+    return (f'<!-- SITE-FOOT:START -->\n<div class="sf" role="{role}"><div class="sf-in sf-v2">'
             f'<div class="sf-brand">{small}</div>'
             f'<nav class="sf-nav" aria-label="頁尾選單">{links}</nav>'
             f'</div><div class="sf-bottom"><span>© 2026 {BRAND}・<a href="{p}about.html#disclaimer">免責聲明</a></span>'
@@ -86,7 +88,7 @@ def apply(path):
             # 計數器（12/7 起）：GoatCounter 只算每頁被看幾次，不用 cookie、認不出是誰；本機預覽不會算進去
             f'<script data-goatcounter="https://blackliboard.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
     s = s.replace("</head>", f"<!-- SITE-HEAD:START -->\n{head}\n<!-- SITE-HEAD:END -->\n</head>", 1)
-    n, f = nav(pre, page_key(rel)), foot(pre)
+    n, f = nav(pre, page_key(rel)), foot(pre, 'contentinfo' if not re.search(r'<footer[\s>]', s) else 'nav')
     if "<!-- SITE-NAV:START -->" in s:
         s = re.sub(r'<!-- SITE-NAV:START -->.*?<!-- SITE-NAV:END -->', lambda m: n, s, flags=re.S)
     else:

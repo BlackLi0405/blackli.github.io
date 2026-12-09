@@ -53,6 +53,11 @@
       last = y;
     }, {passive: true});
   });
+
+  /* 大6 無障礙：可以左右捲的表格，鍵盤也要能選到、捲得動（WCAG） */
+  document.addEventListener('DOMContentLoaded', () => {
+    let n = 0; document.querySelectorAll('.tbl').forEach(t => { if (t.scrollWidth > t.clientWidth + 1 && !t.hasAttribute('tabindex')) { t.tabIndex = 0; t.setAttribute('role', 'region'); t.setAttribute('aria-label', `表格 ${++n}（可左右捲動）`); } });
+  });
   const today = (off = 0) => new Date(Date.now() + off * 864e5).toLocaleDateString('sv-SE', {timeZone: 'Asia/Taipei'});
 
   /* ---------- 連續來訪天數 ---------- */
