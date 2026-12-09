@@ -71,7 +71,7 @@ h1{font-size:clamp(32px,8vw,46px);font-weight:900;line-height:1.2;margin:10px 0 
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--paper);border:1px solid var(--gold);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:14px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 main{padding-bottom:60px}
-@container (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.filters{position:static}}
+@media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.filters{position:static}}
 .ev .img.noimg{aspect-ratio:auto;height:auto;background:none;display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 0}
 .ev .img.noimg .ph{display:none}
 .ev .img.noimg .ty{position:static}

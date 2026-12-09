@@ -17,7 +17,7 @@
 .fx-t .bb-follow{order:3;margin-left:auto;align-self:center}
 /* 電腦版標題區太空，加一句說明（站長給的「多懂一點，沒有不好」）；手機只留三樣，不顯示 */
 .fx-say{display:none}
-@media (min-width:1024px){.fx-say{display:block;margin:14px 0 0;max-width:36em;font-size:17px;line-height:1.7;color:rgba(242,239,230,.78)}.fx-say b{color:var(--chalk);font-weight:700}}
+@media (min-width:861px){.fx-say{display:block;margin:14px 0 0;max-width:36em;font-size:17px;line-height:1.7;color:rgba(242,239,230,.78)}.fx-say b{color:var(--chalk);font-weight:700}}
 .fx{border-top:1px solid var(--hair);padding:clamp(40px,6vw,72px) 0;scroll-margin-top:66px}
 .fx>.w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
 .fx .no{font-family:Inter,sans-serif;font-weight:800;font-size:14px;color:var(--mute);margin:0 0 10px;display:flex;gap:10px;align-items:center}
@@ -89,14 +89,14 @@
 .fx-pos{position:fixed;right:16px;top:80px;z-index:20;font-family:Inter,sans-serif;font-weight:800;font-size:14px;background:var(--s2);border:1px solid var(--hair2);border-radius:999px;padding:6px 12px;opacity:0;transition:opacity .2s;pointer-events:none}
 .fx-pos.on{opacity:1}
 .fx-pos b{color:var(--hl-ink,var(--hl))}
-@media (min-width:1024px) and (min-height:620px){
+@media (min-width:900px) and (min-height:620px){
   html{scroll-snap-type:y proximity;scroll-padding-top:66px}
   .fx-hero{scroll-snap-align:start}
   .fx{scroll-margin-top:0}
   .fx{min-height:calc(100svh - 66px);display:flex;align-items:center;scroll-snap-align:start}
   .fx>.w{width:100%}
 }
-@media (max-width:1023px){
+@media (max-width:820px){
   .fx>.w{grid-template-columns:minmax(0,1fr);gap:20px}
   .fx .vz{order:2}.fx .tx{display:contents}
   .fx .no{order:0}.fx h2{order:1;margin:0}.fx .ans{order:3}.fx details{order:4}.fx .bb-share-row{order:5;margin:0}

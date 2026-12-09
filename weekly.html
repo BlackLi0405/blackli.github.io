@@ -39,7 +39,7 @@
 .src-feed a.card{display:block}
 /* 右側的主題導覽：標出現在在哪一屏 */
 .rail{display:none}
-@media (min-width:1024px){
+@media (min-width:1320px){
   .rail{display:flex;flex-direction:column;gap:10px;position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:20;list-style:none;margin:0;padding:0}
   .rail{transition:opacity .25s}.rail.off{opacity:0;pointer-events:none}
   .rail a{display:flex;align-items:center;justify-content:flex-end;gap:8px;text-decoration:none;font-size:13px;font-weight:700;color:var(--mute);opacity:.55;transition:opacity .2s,color .2s}
@@ -48,8 +48,8 @@
   .rail a.on i{transform:scale(1.6);background:var(--hl)}
 }
 /* 每一區照內容高度排，不再硬撐成一整個螢幕（之前上下留太多空白） */
-@media (min-width:1024px){.duo .tp-d{min-height:3.4em}}
-@media (max-width:1023px){
+@media (min-width:900px){.duo .tp-d{min-height:3.4em}}
+@media (max-width:899px){
   .duo{grid-template-columns:minmax(0,1fr)}
   .duo>.tp+.tp{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:40px;padding-top:40px}
 }
@@ -75,7 +75,7 @@
 .wk-found li a:hover b{color:var(--hl)}
 .wk-found li small{display:block;font-size:14px;color:rgba(242,239,230,.6)}
 .bd{display:none}
-@media (min-width:1024px){
+@media (min-width:980px){
   .wk-top{grid-template-columns:minmax(min-content,1fr) minmax(0,520px);gap:48px;align-items:center}
   .wk-pills{flex-wrap:nowrap;gap:6px}
   .wk-pills a{padding:0 11px;white-space:nowrap}
@@ -100,7 +100,7 @@
 .bd-more{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--chalk-y)}
 .chalkboard.wk-hero{position:relative;padding-bottom:0!important}
 /* 手機：專欄說明不放（下面的按鈕已寫出哪天更新），黑板一進來就看到各專欄 */
-@media (max-width:1023px){
+@media (max-width:979px){
   .bd-desc{display:none}
   /* 手機跟新聞頁一樣：一行「下一篇預計」＋一排文字分頁，放不下就左右滑 */
   .wk-pills{flex-wrap:nowrap;overflow-x:auto;gap:4px 22px;margin-top:18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -109,13 +109,13 @@
   .wk-pills a:hover{color:var(--chalk)}
   .wk-pills a small{display:none}
 }
-@media (min-width:1024px){.wk-nx{display:none}}
+@media (min-width:980px){.wk-nx{display:none}}
 .wk-nx{font-size:14px!important;color:rgba(242,239,230,.7);margin:14px 0 0!important}
 .wk-nx b{color:var(--hl);font-weight:800;margin:0 4px}
 /* 手機：只留一條咖啡色木條（右邊的黑板和板擦只在電腦版，說明和按鈕也就不用） */
 .bd-ledge{display:block;margin-top:0;height:12px;background:linear-gradient(var(--wood),var(--wood-dark));box-shadow:0 -1px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.12)}
 .bd-ledge .w{display:none!important}
-@media (min-width:1024px){.bd-ledge{margin-top:0;height:auto}.bd-ledge .w{display:flex!important}}
+@media (min-width:980px){.bd-ledge{margin-top:0;height:auto}.bd-ledge .w{display:flex!important}}
 .bd-tray{display:flex;align-items:center;gap:14px;min-height:46px}
 .bd-tray button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;background:none;border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:700;color:var(--chalk);border-radius:8px}
 .bd-tray button:hover{background:rgba(255,255,255,.08)}
@@ -128,7 +128,7 @@
 @media (prefers-reduced-motion:reduce){.bd-eraser.go{animation:none}.bd-ink{transition:none}}
 /* 冷知識：左邊 5 題，右邊「想一想」 */
 .fq-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
-@media (min-width:1024px){.fq-wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:start}}
+@media (min-width:980px){.fq-wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:start}}
 .think{border:1px dashed rgba(242,239,230,.28);border-radius:16px;padding:22px 24px;background:var(--s1,rgba(255,255,255,.03))}
 .think small{display:block;font-size:13px;font-weight:800;color:var(--hl-ink);letter-spacing:.06em;margin-bottom:8px}
 .think p{font-size:19px;font-weight:700;line-height:1.6;margin:0 0 14px}

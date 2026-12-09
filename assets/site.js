@@ -49,7 +49,6 @@
       const y = scrollY, d = y - last;
       if (Math.abs(d) < 6) return;
       sb.classList.toggle('bb-hide', d > 0 && y > 160);
-      document.body.classList.toggle('bb-down', d > 0 && y > 160);
       last = y;
     }, {passive: true});
   });
