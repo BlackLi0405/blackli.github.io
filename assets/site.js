@@ -30,7 +30,7 @@
     const root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
     const set = t => {
       root.dataset.theme = t;
-      if (meta) meta.content = t === 'light' ? '#F6F3EC' : '#1A2C23';
+      if (meta) meta.content = t === 'light' ? '#F1F5F2' : '#1A2C23';
       document.querySelectorAll('[data-set-theme]').forEach(b => b.setAttribute('aria-pressed', b.dataset.setTheme === t));
     };
     set(root.dataset.theme === 'light' ? 'light' : 'dark');

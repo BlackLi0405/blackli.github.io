@@ -1,17 +1,18 @@
 /* BlackLi Board 全站共用：配色、上方選單、頁尾、閱讀工具。每頁都會引用這個檔案。
    白天：米白底＋黑板綠；晚上（手機或電腦設定為深色）：黑板綠底＋粉筆白。 */
 :root{
-  --bg:#F6F3EC;--paper:#FFFDF8;--panel:#FFFDF8;--panel2:#EFEBE1;--line:#E2DDD0;
-  --ink:#1F2A24;--ink2:#3B4A41;--mute:#5F6A62;
-  --gold:#2F5A45;--accent:#2F5A45;--on-accent:#FFFDF8;
+  --bg:#F1F5F2;--paper:#FFFFFF;--panel:#FFFFFF;--panel2:#E6EDE8;--line:#DCE5DF;
+  --ink:#1F2A24;--ink2:#3B4A41;--mute:#56635B;
+  --gold:#2F5A45;--accent:#2F5A45;--on-accent:#FFFFFF;
   --hl:#F4D35E;--hl-ink:#7A5B00;--hl-soft:rgba(244,211,94,.32);
   --board:#23392F;--board2:#2F4A3D;--chalk:#F2EFE6;
   /* 固定色：黑板上的粉筆、木框木條、黃色底上的深色字（白天、晚上都一樣） */
   --chalk-y:#F4D35E;--chalk-g:#7EC8B8;--chalk-b:#8FB7EA;--on-hl:#1A2C23;
   --wood:#7A4E2C;--wood-dark:#5A381F;--wood-edge:#6B4325;
-  --up:#D7263D;--down:#16834A;--ok:#16834A;--blue:#3E6FB0;
-  --fact:#3E6FB0;--view:#8A5BB8;--stance:#B9792A;--interest:#2F8A6E;
-  --glass:rgba(246,243,236,.94);--shadow:0 1px 2px rgba(31,42,36,.06),0 6px 18px rgba(31,42,36,.06);
+  --up:#CA2439;--down:#147844;--ok:#147844;--blue:#3C6BAA;
+  /* 分類色（不是四層色）：時間軸標籤、專欄分區、請假徽章用 */
+  --cat-blue:#3C6BAA;--cat-purple:#8452B4;--cat-orange:#8F5E21;--cat-green:#28755D;
+  --glass:rgba(241,245,242,.94);--shadow:0 1px 2px rgba(31,42,36,.06),0 6px 18px rgba(31,42,36,.06);
   color-scheme:light;
 }
 :root:not([data-theme="light"]){
@@ -20,8 +21,8 @@
   --gold:#F4D35E;--accent:#F4D35E;--on-accent:#1A2C23;
   --hl:#F4D35E;--hl-ink:#F4D35E;--hl-soft:rgba(244,211,94,.16);
   --board:#13241C;--board2:#2F4A3D;
-  --up:#FF7A86;--down:#4ADE80;--ok:#4ADE80;--blue:#8DB6F0;
-  --fact:#6E9FE0;--view:#B98AE0;--stance:#E0A04F;--interest:#4FB89A;
+  --up:#FF848F;--down:#4ADE80;--ok:#4ADE80;--blue:#8DB6F0;
+  --cat-blue:#81ACE4;--cat-purple:#C39AE4;--cat-orange:#E0A04F;--cat-green:#54BA9D;
   --glass:rgba(26,44,35,.94);--shadow:0 1px 2px rgba(0,0,0,.2),0 8px 22px rgba(0,0,0,.18);
   color-scheme:dark;
 }
@@ -136,13 +137,13 @@ body.bb-big main p,body.bb-big main li{font-size:19px}
   .tbl:not(:has(th.r)){overflow:visible}
   .tbl:not(:has(th.r)) table,.tbl:not(:has(th.r)) tbody,.tbl:not(:has(th.r)) tr,.tbl:not(:has(th.r)) td{display:block;width:100%;min-width:0}
   .tbl:not(:has(th.r)) tr:has(th){display:none}
-  .tbl:not(:has(th.r)) tr{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--view);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+  .tbl:not(:has(th.r)) tr{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--l-view);border-radius:12px;padding:12px 14px;margin:0 0 10px}
   .tbl:not(:has(th.r)) td{border:0;padding:2px 0;white-space:normal;min-width:0;font-size:15px;line-height:1.7}
   .tbl:not(:has(th.r)) td:first-child{font-size:16px;margin-bottom:4px}
   .tbl:not(:has(th.r)) td:nth-child(3){color:var(--mute);font-size:13px;margin-top:6px}
   .tbl:not(:has(th.r)) td:nth-child(3)::before{content:"依據：";font-weight:700}
   /* 利益表（誰｜可能得到｜可能失去｜根據） */
-  .tbl.gain:not(:has(th.r)) tr{border-left-color:var(--interest)}
+  .tbl.gain:not(:has(th.r)) tr{border-left-color:var(--ok)}
   .tbl.gain:not(:has(th.r)) td:nth-child(2)::before{content:"可能得到：";font-weight:700}
   .tbl.gain:not(:has(th.r)) td:nth-child(3){color:inherit;font-size:15px;margin-top:0}
   .tbl.gain:not(:has(th.r)) td:nth-child(3)::before{content:"可能失去：";font-weight:700}
@@ -220,18 +221,24 @@ nav.toc a:hover{color:var(--accent);text-decoration:underline;text-underline-off
   --head:'Noto Sans TC','PingFang TC',sans-serif;
   --body:'Noto Sans TC','PingFang TC',sans-serif;
   --chalk-pink:#F2A6B3;
-  /* 四層拆解的固定色票：事實、觀點、立場、利益。全站只用這四色代表四層，不拿來當分類色 */
-  --l-fact:#1F2A24;--l-view:#D9AE1E;--l-stance:#D9728A;--l-interest:#3F9A88;
+  /* 四層拆解的固定色票：只用白（深色版）／深綠黑（淺色版）與黃兩色，四層再靠線條分開。不拿來當分類色 */
+  --l-fact:#1F2A24;--l-view:#EDB200;--l-stance:#1F2A24;--l-interest:#EDB200;
+  /* 字樣「Board」的黃：淺色版用金黃（Logo 不受對比規定限制），深色版用粉筆黃 */
+  --brand-y:#EDB200;
 }
-:root:not([data-theme="light"]){--l-fact:#F2EFE6;--l-view:#F4D35E;--l-stance:#F2A6B3;--l-interest:#7EC8B8}
+:root:not([data-theme="light"]){--brand-y:#F4D35E;--l-fact:#F2EFE6;--l-view:#F4D35E;--l-stance:#F2EFE6;--l-interest:#F4D35E}
 
 /* 標題與內文都用昭源黑體 */
 body,.hub{font-family:var(--body)}
 button,input,select,textarea{font-family:inherit}
 h1,h2,.hub .ph h1,.hub .card li:first-child{font-family:var(--head);font-weight:700}
-.sb-logo,.sf-brand{font-family:Inter,'Noto Sans TC',sans-serif}
+.sb-logo,.sf-brand{font-family:Outfit,'Noto Sans TC',sans-serif;font-weight:800;letter-spacing:-.01em}
+.sb-logo b,.sf-brand b{color:var(--brand-y);font-weight:800}
+/* 淺色版黃線較淡，線加粗 1～2px 補回來 */
+[data-theme="light"] .layer.view,[data-theme="light"] .lab.view{border-left-width:4px}
+[data-theme="light"] .layer.interest,[data-theme="light"] .lab.interest{border-left-width:6px}
 
-/* 四層標記：事實＝實線、觀點＝實線黃、立場＝虛線粉、利益＝雙線青 */
+/* 四層標記：顏色分左右（白＝事實、立場；黃＝觀點、利益），線條分上下（實線＝事實、觀點；虛線＝立場；雙線＝利益）。2026-12 定案 */
 .layer,.lab.fact,.lab.view,.lab.stance,.lab.interest{display:inline-block;background:transparent!important;color:var(--ink)!important;border-radius:0!important;padding:0 0 0 9px!important;font-size:13px;font-weight:800;letter-spacing:.1em;line-height:1.4}
 .layer.fact,.lab.fact{border-left:3px solid var(--l-fact)}
 .layer.view,.lab.view{border-left:3px solid var(--l-view)}
@@ -333,7 +340,7 @@ nav.toc a b{display:none}
 .hub .pills [aria-pressed="true"]{background:none;color:var(--chalk);box-shadow:inset 0 -2px 0 var(--hl)}
 /* 手機上的「各方觀點」：不用圓角框，改成跟其他重點一樣的左邊線 */
 @media (max-width:760px){
-  .tbl:not(:has(th.r)) tr{background:transparent;border:0;border-left:3px solid var(--view);border-radius:0;padding:2px 0 2px 14px;margin:0 0 20px}
+  .tbl:not(:has(th.r)) tr{background:transparent;border:0;border-left:3px solid var(--l-view);border-radius:0;padding:2px 0 2px 14px;margin:0 0 20px}
 }
 /* 標籤字級最小 13px */
 .hub .tag,.kind,.lab,.hub .card li span{font-size:13px}
@@ -362,7 +369,7 @@ nav.toc a b{display:none}
 
 /* ===== 層次與細線（2026-11 改版：參考 Linear 的深色層次） =====
    s1 卡片、s2 浮起的元件；hair 是 1px 的低透明度細線 */
-:root{--s1:#FFFDF8;--s2:#F1EDE3;--hair:rgba(31,42,36,.10);--hair2:rgba(31,42,36,.18)}
+:root{--s1:#FFFFFF;--s2:#E8EEEA;--hair:rgba(31,42,36,.10);--hair2:rgba(31,42,36,.18)}
 :root:not([data-theme="light"]){--s1:#1F3329;--s2:#263B30;--hair:rgba(242,239,230,.08);--hair2:rgba(242,239,230,.15)}
 
 /* ===== 工具共用元件 =====
@@ -390,7 +397,7 @@ nav.toc a b{display:none}
 .tl-rows td small{display:block;color:var(--mute);font-size:13px;font-weight:500;line-height:1.6;margin-top:2px}
 .tl-rows tr.tot td{border-top:1px solid var(--hair2);font-weight:900;color:var(--ink)}
 .tl-tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;letter-spacing:.02em;border-radius:6px;padding:2px 8px;border:1px solid currentColor;line-height:1.6;vertical-align:middle}
-.tl-tag.law{color:var(--interest)}.tl-tag.est{color:var(--stance)}.tl-tag.co{color:var(--fact)}
+.tl-tag.law{color:var(--cat-green)}.tl-tag.est{color:var(--cat-orange)}.tl-tag.co{color:var(--cat-blue)}
 .tl-warn{display:flex;gap:8px;background:var(--hl-soft);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.7;margin:12px 0 0;color:var(--ink)}
 .tl-warn::before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:var(--hl);color:#1F2A24;font-weight:900;font-size:13px;display:grid;place-items:center;margin-top:2px}
 /* 手機：底部固定一條結果列，改數字時也看得到 */
