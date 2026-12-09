@@ -44,11 +44,11 @@
 .lead .bf a{text-decoration:none;color:var(--chalk)}
 .lead .bf small{display:block;font-size:13px;font-weight:700;color:rgba(242,239,230,.6);margin-bottom:4px}
 .lead .bf span{font-size:16px;font-weight:700;line-height:1.6}
-/* 12/4 電腦版：右邊那篇拆解下面放它的兩則快訊，沒有盤後、盤前時右邊才不會空一大塊；有盤後、盤前（#duty）時收起來，手機不顯示 */
+/* 12/4 電腦版：右邊那篇拆解下面放它的兩則快訊，沒有盤後、盤前時右邊才不會空一大塊；12/9 站長：有盤後、盤前時也要放，右邊才不會空；手機不顯示 */
 .side .sbf{display:none}
 @media (min-width:1024px){
   .side .sbf{display:grid;gap:16px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(242,239,230,.16)}
-  .side-col:has(#duty:not([hidden])) .sbf{display:none}
+  .side-col:has(#duty:not([hidden])) .sbf > :nth-child(n+2){display:none} /* 有盤後、盤前時只放一則，跟左邊頭條一樣長 */
 }
 .side .sbf a{text-decoration:none;color:var(--chalk)}
 .side .sbf small{display:block;font-size:13px;font-weight:700;color:rgba(242,239,230,.6);margin-bottom:4px}

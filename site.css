@@ -793,6 +793,12 @@ body:has(header.hero:not(.cb)) .box{margin:var(--sp-6) 0}
   .bb-side i{font-style:normal;font-size:12px;font-weight:700;margin-right:6px;color:var(--ink)}
 }
 
+/* 有右邊目錄時：標題區下面那條線只畫在內文欄寬，不穿過目錄 */
+@media (min-width:1024px){
+  body.bb-side-on header.hero{border-bottom:0!important;position:relative}
+  body.bb-side-on header.hero::after{content:"";position:absolute;bottom:0;left:calc(50% - 470px);width:676px;height:1px;background:var(--line)}
+}
+
 /* 手機往下讀時：浮動的「正在讀」「回到頂端」收起，不蓋住字；往上滑再出現。章節列不收（12/9 站長：收了只留空白） */
 body.bb-down .bb-dock{opacity:0;transform:translateY(16px);transition:opacity .2s,transform .2s}
 .bb-dock{transition:opacity .2s,transform .2s}

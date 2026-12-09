@@ -508,12 +508,12 @@
         side.innerHTML = `<p class="t">${isNews ? '這則拆解' : '本篇目錄'}</p>${ul(list)}` + (isNews && other.length ? `<p class="t">這一頁還有</p>${ul(other)}` : '');
         document.body.appendChild(side); document.body.classList.add('bb-side-on');
         const items = [...side.querySelectorAll('a')].map(a => [a, document.getElementById(a.getAttribute('href').slice(1))]).filter(x => x[1]);
-        // 目錄從內文開頭的高度開始，往下捲時停在選單下方
+        // 目錄從標題旁就出現（12/9 站長選乙：不然右邊一大塊空白），往下捲時停在選單下方
         const mark = () => { const mid = innerHeight * 0.4; let cur = null, best = -Infinity;
-          side.style.top = Math.max(104, main.getBoundingClientRect().top + 40) + 'px';
+          side.style.top = Math.max(104, (document.querySelector('header.hero h1') || main).getBoundingClientRect().top) + 'px';
           for (const [a, el] of items) { const t = el.getBoundingClientRect().top; if (t < mid && t > best) { best = t; cur = a; } }
           items.forEach(([a]) => a.classList.toggle('on', a === cur)); };
-        addEventListener('scroll', mark, {passive: true}); mark();
+        addEventListener('scroll', mark, {passive: true}); mark(); addEventListener('load', mark); addEventListener('resize', mark);
       }
     }
 
