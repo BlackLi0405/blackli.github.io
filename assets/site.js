@@ -198,17 +198,6 @@
       main.appendChild(box);
     });
   };
-  /* ---------- 第一次來：首頁一行介紹；從分享連結直接進文章的人，文章最後提一句去首頁（按知道了或去過首頁就不再出現） ---------- */
-  const hello = () => {
-    const ls = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) { return '1'; } };
-    const h = document.getElementById('hello');
-    if (h) { ls('bb-home', '1'); if (ls('bb-hello') !== '1') { h.hidden = false; document.getElementById('hello-x').onclick = () => { h.hidden = true; ls('bb-hello', '1'); }; } return; }
-    const main = document.querySelector('main');
-    if (!/\/reports\/[^/]+\.html$/.test(location.pathname) || !main || ls('bb-home') === '1' || ls('bb-hello') === '1') return;
-    main.insertAdjacentHTML('beforeend', '<p class="bb-hi"><span>第一次來？每天早上拆兩則新聞，附 3 題試誇賣。</span><a href="../index.html">去首頁看看</a><button type="button">知道了</button></p>');
-    const box = main.lastElementChild; box.querySelector('button').onclick = () => { box.remove(); ls('bb-hello', '1'); };
-  };
-  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', hello) : hello();
   /* ---------- 文章最後：同一種的前一篇／後一篇；太舊的文章在開頭提醒（12/5） ---------- */
   const neighbors = rows => {
     const me = location.pathname.split('/').pop(), kind = f => (f.match(/^([a-z]+)-\d/) || ['', 'brief'])[1], k = kind(me);
