@@ -46,14 +46,14 @@
 .lead .bf span{font-size:16px;font-weight:700;line-height:1.6}
 /* 12/4 電腦版：右邊那篇拆解下面放它的兩則快訊，沒有盤後、盤前時右邊才不會空一大塊；有盤後、盤前（#duty）時收起來，手機不顯示 */
 .side .sbf{display:none}
-@media (min-width:861px){
+@media (min-width:1024px){
   .side .sbf{display:grid;gap:16px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(242,239,230,.16)}
   .side-col:has(#duty:not([hidden])) .sbf{display:none}
 }
 .side .sbf a{text-decoration:none;color:var(--chalk)}
 .side .sbf small{display:block;font-size:13px;font-weight:700;color:rgba(242,239,230,.6);margin-bottom:4px}
 .side .sbf span{font-size:15px;font-weight:700;line-height:1.6}
-@media (max-width:760px){.lead .bf{grid-template-columns:minmax(0,1fr);gap:14px}}
+@container (max-width:760px){.lead .bf{grid-template-columns:minmax(0,1fr);gap:14px}}
 .side{padding-left:32px}
 .side h2{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--hl);margin:4px 0 4px}
 .side a{display:block;text-decoration:none;color:var(--chalk);padding:16px 0;border-top:1px solid rgba(242,239,230,.16)}
@@ -64,7 +64,7 @@
 .side .wl b{display:inline;font-family:var(--head);font-size:21px;line-height:1.45}
 .side .wl p{margin:10px 0 0;font-size:15px;line-height:1.75;opacity:.85;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .side .wl .go{display:inline-block;margin-top:12px;font-size:15px;font-weight:800;color:var(--hl)}
-@media (max-width:860px){
+@media (max-width:1023px){
   .front{grid-template-columns:minmax(0,1fr);padding-top:30px;padding-bottom:32px}
   .lead{padding-right:0;border-right:0;padding-bottom:22px;border-bottom:1px solid rgba(242,239,230,.2)}
   .side{padding-left:0;padding-top:12px}
@@ -82,7 +82,7 @@
 .col.guide .u{animation:bb-guide .6s .4s ease-out forwards}
 @keyframes bb-guide{to{background-size:100% 2px}}
 @media (prefers-reduced-motion:reduce){.col.guide .u{animation:none;background-size:100% 2px}}
-@media (max-width:860px){
+@media (max-width:1023px){
   .row3{grid-template-columns:minmax(0,1fr)}
   .col,.col:first-child,.col:last-child{padding:20px 0;border-left:0;border-top:1px solid var(--line)}
   .col:first-child{border-top:0;padding-top:0}
@@ -103,7 +103,7 @@
 .lite li:first-child a{border-top:0;padding-top:0}
 .lite b{display:block;font-size:15px;font-weight:800}
 .lite span{display:block;font-size:14px;color:var(--mute);line-height:1.6;margin-top:2px}
-@media (max-width:860px){.duo{grid-template-columns:minmax(0,1fr);gap:56px}.rows a{grid-template-columns:4em minmax(0,1fr)}.rows .meta{display:none}}
+@media (max-width:1023px){.duo{grid-template-columns:minmax(0,1fr);gap:56px}.rows a{grid-template-columns:4em minmax(0,1fr)}.rows .meta{display:none}}
 
 /* 第四層：休息一下 × 工具箱 */
 .duo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
@@ -122,7 +122,7 @@
 .lst li:first-child a{border-top:0;padding-top:0}
 .lst a b{font-weight:800;font-size:16px;white-space:nowrap}
 .lst a span{color:var(--mute);font-size:14px;text-align:right}
-@media (max-width:760px){.duo2{grid-template-columns:minmax(0,1fr);gap:48px}.lst a{flex-direction:column;gap:2px}.lst a span{text-align:left}}
+@container (max-width:760px){.duo2{grid-template-columns:minmax(0,1fr);gap:48px}.lst a{flex-direction:column;gap:2px}.lst a span{text-align:left}}
 
 /* 黑板最下方：一句定位＋四層 */
 .intro{grid-column:1/-1;margin:34px 0 0;padding-top:16px;border-top:1px solid rgba(242,239,230,.16);font-size:14px;color:rgba(242,239,230,.78);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
@@ -141,11 +141,11 @@
 .lead .go{display:inline-block;margin-right:28px;text-decoration:none}
 .lead .go.s{color:rgba(242,239,230,.7)}
 .lead .nx{float:right;font-size:13px;color:rgba(242,239,230,.6)}
-@media (max-width:760px){.lead .nx{float:none;display:block;margin-top:4px}}
+@container (max-width:760px){.lead .nx{float:none;display:block;margin-top:4px}}
 /* 12/4：「繼續讀 →」「只看重點」手機、電腦都靠左，不用分隔線 */
 /* 12/4 首頁小考電腦版：放寬到整排，選項排成一列，右邊不再空一塊 */
-@media (min-width:861px){#quiz .qz{max-width:none}#quiz .qz-opts,#quiz .qz-opts:has(> button:nth-child(3):last-child){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
-@media (max-width:760px){.hub .dateline .w span.dl-r{display:flex}.sched{display:none}}
+@media (min-width:1024px){#quiz .qz{max-width:none}#quiz .qz-opts,#quiz .qz-opts:has(> button:nth-child(3):last-child){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
+@container (max-width:760px){.hub .dateline .w span.dl-r{display:flex}.sched{display:none}}
 
 /* ===== 2026-11 設計檢查後的調整 =====
    字級只用 13／15／17／21／28／40；標籤不拉字距；冷知識、休息一下、工具箱用留白分隔 */
@@ -169,9 +169,9 @@
 .intro{font-size:13px}
 .intro .say{font-size:21px}
 .intro a{font-weight:500;text-decoration:underline;text-underline-offset:4px}
-@media (min-width:761px){.duo2 .lst a{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;align-items:baseline}.duo2 .lst a span{text-align:left}}
+@container (min-width:761px){.duo2 .lst a{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;align-items:baseline}.duo2 .lst a span{text-align:left}}
 /* ===== 手機版 ===== */
-@media (max-width:760px){
+@container (max-width:760px){
   /* 黑板下面不要留一大段空白 */
   body.hub main .sec{padding-top:48px}
   body.hub main .sec:first-child{padding-top:28px}
@@ -212,7 +212,7 @@
   .u{transition-duration:.6s}
 }
 /* 12/4 手機介紹：字級回到 13／17 的規範，「跟著我一起看事情」靠右收尾 */
-@media (max-width:760px){.intro{margin-top:24px;padding-top:12px}.intro .say{font-size:17px}.intro .how2{font-size:13px;gap:4px 10px;width:100%}.intro .how2 a{margin-left:auto}}
+@container (max-width:760px){.intro{margin-top:24px;padding-top:12px}.intro .say{font-size:17px}.intro .how2{font-size:13px;gap:4px 10px;width:100%}.intro .how2 a{margin-left:auto}}
 /* 不支援「滑到才畫」的瀏覽器（例如 iPhone）：區塊標題上的粗線改用程式觸發 */
 .hub .sh.js-rule{border-top-color:transparent;background:linear-gradient(var(--ink),var(--ink)) 0 0/0 2px no-repeat;transition:background-size .7s ease-out}
 .hub .sh.js-rule.in{background-size:100% 2px}
@@ -233,11 +233,11 @@
 .duty.alert small em{color:#FF9A85}
 .duty.alert .src{display:block;margin-top:8px;font-size:13px;font-weight:700;color:rgba(242,239,230,.7)}
 .row3:has(> .col:only-child){grid-template-columns:minmax(0,1fr)}
-@media (min-width:861px){
+@media (min-width:1024px){
   .side-col .duty:not([hidden]){margin:0 0 18px 32px}
   .dateline:has(~ .chalkboard #duty:not([hidden])){display:none}
 }
-@media (max-width:860px){
+@media (max-width:1023px){
   .front .side-col{display:contents}
   .front .hello{order:-2}
   .front .duty:not([hidden]){order:-1;margin:0 0 22px}
@@ -248,7 +248,7 @@
   .duty .go{display:none}
 }
 /* 風格 A＋（12/8）：手機上頭條摘要最多 5 行、國際拆解標題降一級，一眼分得出誰是頭條；電腦版不動 */
-@media (max-width:860px){
+@media (max-width:1023px){
   .lead .tl{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
   .side .wl b{font-size:17px;line-height:1.6}
   .side .wl p{-webkit-line-clamp:3}
