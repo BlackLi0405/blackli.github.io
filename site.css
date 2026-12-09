@@ -4,7 +4,7 @@
   --bg:#F1F5F2;--paper:#FFFFFF;--panel:#FFFFFF;--panel2:#E6EDE8;--line:#DCE5DF;
   --ink:#1F2A24;--ink2:#3B4A41;--mute:#56635B;
   --gold:#2F5A45;--accent:#2F5A45;--on-accent:#FFFFFF;
-  --hl:#F4D35E;--hl-ink:#7A5B00;--hl-soft:rgba(244,211,94,.32);
+  --hl:#F4D35E;--hl-ink:#2F5A45;--hl-soft:rgba(244,211,94,.32);
   --board:#23392F;--board2:#2F4A3D;--chalk:#F2EFE6;
   /* 固定色：黑板上的粉筆、木框木條、黃色底上的深色字（白天、晚上都一樣） */
   --chalk-y:#F4D35E;--chalk-g:#7EC8B8;--chalk-b:#8FB7EA;--on-hl:#1A2C23;
