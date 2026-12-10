@@ -8,7 +8,7 @@
 import pathlib, re, subprocess, datetime, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://blackli0405.github.io/blackli.github.io/"
+SITE = "https://blackliboard.com/"
 
 def lastmod(p):
     try:

@@ -76,7 +76,7 @@
         const shareBtn = '<button type="button" class="qz-again qz-share">分享成績</button>';
         const share = (sc, t) => {
           const b = box.querySelector('.qz-share'); if (!b) return;
-          const url = 'https://blackli0405.github.io/blackli.github.io/', text = `我今天在 BlackLi Board 試誇賣答對 ${sc}/${t} 題，你也來試試：`;
+          const url = 'https://blackliboard.com/', text = `我今天在 BlackLi Board 試誇賣答對 ${sc}/${t} 題，你也來試試：`;
           b.onclick = async () => {
             if (navigator.share) { try { await navigator.share({text, url}); } catch (e) {} return; }
             try { await navigator.clipboard.writeText(text + url); b.textContent = '已複製，可以貼給朋友'; } catch (e) { b.textContent = '複製不了，請手動分享網址'; }

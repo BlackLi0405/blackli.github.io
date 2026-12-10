@@ -8,7 +8,7 @@ import pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BRAND = "BlackLi Board"
-SITE = "https://blackli0405.github.io/blackli.github.io/"
+SITE = "https://blackliboard.com/"
 LINKS = [  # (文字, 路徑, 判斷目前頁面用的 key, 選單裡的小字說明)；點左邊的網站名稱也會回首頁
     ("首頁", "index.html", "home", "拆解・試誇賣・留給自己幾分鐘"),
     ("新聞", "news.html", "news", "財經・國際・盤後・盤前・試誇賣"),

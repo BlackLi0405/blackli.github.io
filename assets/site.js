@@ -13,7 +13,7 @@
     const m = location.pathname.match(/\/reports\/(?:[a-z]+-)?(\d{4}-\d{2}-\d{2})\.html$/);
     if (!m || document.querySelector('script[type="application/ld+json"]')) return;
     const og = p => (document.querySelector(`meta[property="og:${p}"]`) || {}).content || '';
-    const site = 'https://blackli0405.github.io/blackli.github.io/';
+    const site = 'https://blackliboard.com/';
     const who = {'@type': 'Organization', name: 'BlackLi Board', url: site, logo: {'@type': 'ImageObject', url: site + 'assets/icons/icon-512.png'}};
     const data = {
       '@context': 'https://schema.org', '@type': 'NewsArticle',

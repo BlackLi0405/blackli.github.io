@@ -2,7 +2,7 @@
 
 每天幾分鐘，把重要的事看明白。
 
-網站：https://blackli0405.github.io/blackli.github.io/
+網站：https://blackliboard.com/
 
 讀者：忙碌的上班族，在通勤、下班或要做決定的空檔，用來看懂今天的新聞、算清楚上班和生活的事。
 
