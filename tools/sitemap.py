@@ -19,7 +19,7 @@ def lastmod(p):
     return d or datetime.date.today().isoformat()
 
 def skip(s):
-    return 'http-equiv="refresh"' in s or "noindex" in s
+    return 'http-equiv="refresh"' in s or "noindex" in s or s.startswith("google-site-verification")
 
 urls = []
 for p in sorted(ROOT.glob("*.html")) + sorted((ROOT / "reports").glob("*.html"), reverse=True):
