@@ -47,6 +47,18 @@
 固定不變：上面的字級、間距、按鈕三種、四層拆解的顏色與線條、黑板與木條。
 可以依內容變：一頁要不要分兩欄、清單每列放幾行字、黑板上寫什麼。
 
+## 寫程式的規則
+
+以前出過事才定的。新的規則加在這裡（12/10 起只放這一份，檢查技能指向這裡）。
+
+- 新的 class、動畫名稱，先在 `site.css` 和 `assets/*.js` 搜一次，避免撞名（`.bb-pop` 事件）。
+- 全站共用的樣子寫在 `site.css`；每頁自己的 `<style>` 只寫那一頁獨有的，不要重寫 `site.css` 已經有的選擇器（12/4「寫進小本本」按鈕改了沒反應，就是被頁面樣式蓋掉）。
+- 手機的 grid 用 `minmax(0,1fr)`；`inline-flex`、`min-height` 只加在連結或按鈕本身，不加在外層容器（iPhone Safari 會被撐寬）。
+- 選單和頁尾改 `tools/site_chrome.py` 再重跑，不要一頁一頁手改。
+- 共用檔（`site.css`、`assets/*.js`）改了，`sw.js` 的 `bb-vNN` 要加 1，手機才不會吃舊的。
+- 截圖用 blackli-check 的 `shoot.js`（舊的 `.layout-check/check.js` 會逾時）。本機只有 Safari 核心，Android 的 Chrome 核心還沒裝。
+- 新功能先寫規格（`docs/spec/`），再動手。
+
 ## 改完要做
 
 1. `blackli-check` 截圖：手機、電腦、深色、淺色。
