@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>我怎麼拆解資訊｜BlackLi Board</title>
+<title>跟著我一起看事情｜BlackLi Board</title>
 <meta name="description" content="一則訊息裡混著事實、觀點、立場、利益。這一頁說明 BlackLi Board 怎麼把它們分開、各類文章怎麼寫、來源怎麼選。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,19 +15,25 @@
 .ab p,.ab li{font-size:17px;line-height:1.85;color:var(--ink2)}
 .ab p{margin:0 0 14px}
 .ab b{color:var(--ink)}
-.ab .pr{margin:0 0 14px;padding-left:1.2em}
-.ab .pr li{margin:0 0 6px}
-.ab .l4{display:grid;gap:16px;margin:0 0 18px}
-.ab .l4 .layer{display:block;margin:0 0 4px;font-size:15px}
-.ab .l4 p{margin:0 0 2px}
-.ab .l4 .q{font-size:15px;color:var(--mute);margin:0}
-.ab .flow{border-left:3px solid var(--hl);padding:4px 0 4px 14px;margin:0 0 10px;color:var(--ink)}
-.ab .ex{margin:4px 0 14px}
-.ab .st{width:100%;border-collapse:collapse;margin:4px 0 16px;font-size:16px;line-height:1.6}
-.ab .st th{text-align:left;font-size:14px;color:var(--mute);font-weight:700;border-bottom:1.5px solid var(--line);padding:6px 10px 6px 0}
-.ab .st td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top;color:var(--ink2)}
-.ab .st td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
-@container (max-width:640px){.ab .st thead{display:none}.ab .st tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}.ab .st td{display:block;border:0;padding:1px 0}.ab .st td:last-child{color:var(--mute);font-size:14px}}
+.ab .l4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.ab .l4>div{border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.ab .l4 .layer{display:inline-block;margin:0 0 6px;font-size:15px}
+.ab .l4 p{margin:0;font-size:16px;line-height:1.6;color:var(--ink);text-wrap:balance}
+.ph h1 em{display:inline-block}
+.anat{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.anat li{display:grid;grid-template-columns:13em minmax(0,1fr);gap:4px 16px;padding:12px 16px;border-top:1px solid var(--line);font-size:16px;line-height:1.6;color:var(--ink2)}
+.anat li:first-child{border-top:0}
+.anat b{color:var(--ink)}
+.anat .a-tl,.anat .a-box{border-left:3px solid var(--accent);padding-left:13px}
+.anat .a-box{border-left-color:var(--hl);background:var(--panel,rgba(255,255,255,.04))}
+.anat .a-4{display:flex;flex-wrap:wrap;gap:4px 8px}
+.anat .a-4 .layer{font-style:normal;font-size:14px}
+@container (max-width:640px){.anat li{grid-template-columns:minmax(0,1fr)}}
+.ab .ill{padding:0 0 22px}
+.ab .ill+.ill{border-top:1px dashed var(--line);padding-top:20px}
+.ab .ill h3{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px;line-height:1.5}
+.ab .ill p{margin:0 0 10px}
+.ab .ill .fix{margin:0;padding:2px 0 2px 14px;border-left:3px solid var(--accent);color:var(--ink)}
 .ab a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:4px}
 .qz{list-style:none;margin:0;padding:0}
 .qz li{border-bottom:1px solid var(--line);padding:14px 0}
@@ -48,7 +54,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="我怎麼拆解資訊｜BlackLi Board">
+<meta property="og:title" content="跟著我一起看事情｜BlackLi Board">
 <meta property="og:description" content="一則訊息裡混著事實、觀點、立場、利益。這一頁說明 BlackLi Board 怎麼把它們分開、各類文章怎麼寫、來源怎麼選。">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <script>(function(){var t="dark";try{t=localStorage.getItem("bb-theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t})();</script>
@@ -69,32 +75,53 @@
 <!-- SITE-NAV:START -->
 <div class="sb" role="navigation" aria-label="網站頁首"><div class="sb-in"><a class="sb-logo" href="index.html" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html" aria-current="page">關於</a></nav><a class="sb-my" href="saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="index.html">首頁<small>拆解・試誇賣・留給自己幾分鐘</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・試誇賣</small></a><a href="weekly.html">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html" aria-current="page">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
 <!-- SITE-NAV:END -->
-<section class="chalkboard cb" role="region" aria-label="我怎麼拆解資訊"><div class="w ph">
-  <div class="kick">我怎麼拆解資訊</div>
-  <h1>一則訊息裡，<em>混著四種東西</em></h1>
-  <p>混在一起說，某一方的說法就會被當成事實。分得出來，就不容易被帶著走。這一頁是拆解方法和我守的原則，先從四層開始。</p>
+<section class="chalkboard cb" role="region" aria-label="跟著我一起看事情"><div class="w ph">
+  <h1>你相信的事，<em>有多少是事實？</em></h1>
+  <p>滑到的新聞、群組轉來的消息、朋友隨口說的一句話，裡面常常混著看法、立場和利益，只是聽起來都像事實。</p>
 </div>
 <div class="cb-ledge" aria-hidden="true"><div class="w"><span class="sp"></span><span class="cb-stick"></span><span class="cb-stick y"></span><span class="cb-stick"></span></div></div>
 </section>
 <main><div class="w sec ab">
-
-<section class="rw" id="layers">
-  <h2>四層</h2>
+<section class="rw" id="ills">
+  <h2>四個常見的毛病</h2>
   <div>
-    <div class="l4">
-      <div><span class="layer fact">事實</span><p>已經發生、可以查證的事。換一個人來說，內容也不會變。</p><p class="q">問自己：有沒有證據？</p></div>
-      <div><span class="layer view">觀點</span><p>對事實的解讀。同一件事，可以有很多種解讀。</p><p class="q">問自己：這是誰的看法？他根據什麼？</p></div>
-      <div><span class="layer stance">立場</span><p>說話的人站在什麼位置：支持、反對，或有條件支持。</p><p class="q">問自己：說話的人是誰？站在哪裡？</p></div>
-      <div><span class="layer interest">利益</span><p>這件事如果成真，誰得到、誰失去。不只是錢，也可能是權力、自由。</p><p class="q">問自己：誰會得到好處？誰會受損？</p></div>
-    </div>
-    <p class="flow">常見的失真是這樣發生的：<b>利益</b>決定了<b>立場</b>，立場再被說成<b>事實</b>；聽的人沒時間分辨，就整包接收了。</p>
+    <div class="ill"><h3>熱門的，不一定重要</h3><p>演算法推給你的，是會讓人停下來看的，不一定是會影響你的。</p><p class="fix">我用影響多大、會持續多久來挑新聞，不看點閱。每個人打開看到的都一樣。</p></div>
+    <div class="ill"><h3>看法被說成事實</h3><p>「專家表示，房價明年會跌」，聽起來像事實，其實是一個人的預測。</p><p class="fix">事實、觀點、立場、利益分開寫，預測會寫明是誰的判斷。</p></div>
+    <div class="ill"><h3>同一件事，各家講得不一樣</h3><p>上海台辦官員來台被擋，聯合報寫「封殺」，自由時報寫國台辦「崩潰」，新華社完全沒提。</p><p class="fix">每篇都有「各方怎麼報」，把不同媒體的標題擺在一起給你看。</p></div>
+    <div class="ill"><h3>不知道說話的人背後是誰</h3><p>同一家老闆的媒體，講法常常一樣。</p><p class="fix">引用媒體時，我會寫出它背後的國家、政黨或老闆，例如半島電視台是卡達政府出資。</p></div>
   </div>
 </section>
-
-<section class="rw" id="example">
-  <h2>試誇賣</h2>
+<section class="rw" id="read">
+  <h2>一篇拆解長這樣</h2>
   <div>
-    <p>下面四句都來自同一則（虛構的）漲價新聞。每一句是哪一層？</p>
+    <ol class="anat">
+      <li class="a-tl"><b>一句話看懂</b><span>最上面先講結論，再用三行告訴你發生什麼、為什麼重要、屬於哪個大趨勢。只有一分鐘的話，讀到這裡就夠了；懶得看，也可以按「聽文章」。</span></li>
+      <li><b class="a-4"><i class="layer fact">事實</i><i class="layer view">觀點</i><i class="layer stance">立場</i><i class="layer interest">利益</i></b><span>接著把這四種拆開。你會看到哪句是查得到的，哪句只是某個人的解讀。</span></li>
+      <li><b>各方怎麼報</b><span>我會找三、四家不同立場的媒體，看他們標題怎麼下、用了什麼詞。</span></li>
+      <li><b>還不知道的事</b><span>還沒證實、還在吵的，我會直接寫出來，不假裝知道。</span></li>
+      <li class="a-box"><b>跟你有什麼關係</b><span>最後拉回你身上，講這件事會不會影響你的錢、工作或生活，接下來可能怎麼走。</span></li>
+      <li><b>資料來源</b><span>文末附上至少四個來源的連結，想核對可以自己點。</span></li>
+    </ol>
+  </div>
+</section>
+<section class="rw" id="trust">
+  <h2>怎麼知道我沒寫錯？</h2>
+  <div>
+    <p>每篇最後都附原始連結，你可以自己點進去對。</p>
+    <p>發布前，每個數字、每句引言，我都會回頭對一次原文：對不上的改掉，找不到原文的，改寫成「據某某說法」。</p>
+    <p>還是會有寫錯的時候。每天寫新文章前，我會先回頭查前一天的文章，寫錯就在原文補上更正。全部列在<a href="corrections.html">更正紀錄</a>，到現在一共 <b><!-- FIXN -->3<!-- /FIXN --></b> 則。</p>
+  </div>
+</section>
+<section class="rw" id="example">
+  <h2>換你試試</h2>
+  <div>
+    <div class="l4">
+      <div><span class="layer fact">事實</span><p>有沒有證據？</p></div>
+      <div><span class="layer view">觀點</span><p>這是誰的解讀？</p></div>
+      <div><span class="layer stance">立場</span><p>說話的人站在哪一邊？</p></div>
+      <div><span class="layer interest">利益</span><p>誰會得到好處？</p></div>
+    </div>
+    <p>下面四句來自同一則（虛構的）漲價新聞，每一句是哪一種？</p>
     <ol class="qz" id="qz">
       <li data-a="事實" data-why="可以查證，換誰來說都一樣。"><p class="s">某品牌中杯美式，下週起調漲 5 元。</p></li>
       <li data-a="觀點" data-why="「不得不」是對漲價的解讀，也有人認為咖啡豆只占成本一小部分。"><p class="s">原料大漲，業者不得不漲價。</p></li>
@@ -104,55 +131,6 @@
     <p class="qz-score" id="qz-score" aria-live="polite"></p>
   </div>
 </section>
-
-<section class="rw" id="read">
-  <h2>一篇拆解怎麼讀</h2>
-  <div>
-    <ul class="pr">
-      <li><b>先看結論</b>：第一句說這件事代表什麼，下面三行是 30 秒版。只有一分鐘，讀到這裡就夠了。</li>
-      <li><b>再看四層</b>：事實、觀點、立場、利益分開寫，再加上還不知道的事。</li>
-      <li><b>最後看跟你的關係</b>：這件事跟你有什麼關係，以及接下來可能怎麼發展。</li>
-      <li><b>早報還會標出大局</b>（2026 年 12 月起）：這件事在推動哪一股長期力量，例如 AI 與科技、人口老化、政府財政。看久了，就知道今天的事屬於哪一條長期趨勢。</li>
-      <li><b>早報還會比較各方怎麼報</b>（2026 年 12 月起）：同一件事，不同國家、不同立場的媒體標題怎麼下、用了什麼詞。看多了，就看得出報導怎麼帶方向。</li>
-      <li><b>也會寫另一種解釋</b>（2026 年 12 月起）：主流說法之外，有沒有人提出不同的原因、證據是什麼。接下來可能怎麼發展，也會標出把握有多大、是誰的判斷。</li>
-    </ul>
-  </div>
-</section>
-
-<section class="rw" id="rules">
-  <h2>我守的原則</h2>
-  <div>
-    <ul class="pr">
-      <li><b>寫重要的，不寫熱門的</b>：看影響多大、會持續多久，不看點閱和討論度。</li>
-      <li><b>每個人看到的都一樣</b>：沒有推薦演算法，也不記錄你點了什麼。</li>
-      <li><b>不替你判斷對錯</b>：有爭議的事，各方說法都寫，不說誰對誰錯。</li>
-      <li><b>利益只寫有人分析過的</b>：「利益」那格引用公開報導或具名的分析，不是當事人承認的事。</li>
-      <li><b>不給投資建議</b>：不報明牌，不預測漲跌。</li>
-    </ul>
-  </div>
-</section>
-
-<section class="rw" id="sources">
-  <h2>來源原則</h2>
-  <div>
-    <ul class="pr">
-      <li><b>數字用第一手資料</b>：優先用政府、央行、證交所、公司公告，關鍵數字盡量兩個來源核對。</li>
-      <li><b>寫明是誰說的</b>：官方說法標明是哪一方。還沒證實的照樣寫，但寫明「尚未證實」或「各方說法分歧」，說清楚目前知道到哪裡。</li>
-      <li><b>標出媒體背後是誰</b>（2026 年 12 月起）：引用媒體時寫出它背後的國家、政黨或老闆，例如「卡達政府出資（半島電視台）」。同一個老闆的媒體只算一方。</li>
-      <li><b>發布前逐項對原文</b>（2026 年 12 月起）：每個數字、引言都回頭對一次原文；對不上的改掉，找不到原文的改寫成「據某某說法」。寫完再換一個角度審一遍：有沒有哪一方沒說話、用詞有沒有偏向。</li>
-      <li><b>每篇附原始連結</b>：在文章最後，你可以自己點進去看。</li>
-    </ul>
-  </div>
-</section>
-
-<section class="rw" id="talk">
-  <h2>發現寫錯</h2>
-  <div>
-    <p>每天寫新的早報前，會先回頭查前一天有沒有寫錯；確認有誤，就在原文最後註明「更正」，寫出原本寫什麼、改成什麼。全部更正都列在<a href="corrections.html">更正紀錄</a>。</p>
-    <p>你發現遺漏或寫錯，歡迎 IG 私訊 <a href="https://www.instagram.com/willy16360405/" target="_blank" rel="noopener">@willy16360405</a>，或寫信到 <a href="mailto:willy93024040534@gmail.com">willy93024040534@gmail.com</a></p>
-  </div>
-</section>
-
 </div></main>
 <script>
 document.addEventListener('DOMContentLoaded', () => {

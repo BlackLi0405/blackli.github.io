@@ -36,6 +36,13 @@ def main():
     s = re.sub(r"<!-- FIXES:START -->.*?<!-- FIXES:END -->",
                lambda _: f"<!-- FIXES:START -->\n{block}\n<!-- FIXES:END -->", s, flags=re.S)
     PAGE.write_text(s, encoding="utf-8")
+    # 「跟著我一起看事情」頁寫著「到現在一共 N 則」，跟著更新
+    mp = ROOT / "method.html"
+    if mp.exists():
+        m = mp.read_text(encoding="utf-8")
+        m2 = re.sub(r"<!-- FIXN -->\d+<!-- /FIXN -->", f"<!-- FIXN -->{len(rows)}<!-- /FIXN -->", m)
+        if m2 != m:
+            mp.write_text(m2, encoding="utf-8")
     print(f"corrections.html：{len(rows)} 則更正")
 
 if __name__ == "__main__":
