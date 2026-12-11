@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- 分享預覽圖（assets/og.png，1200×630）的原稿（BlackLi Board，12/11）。
+改標語就改下面的字，再在 ~/claude-test/.layout-check 跑：
+node -e "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({channel:'chrome'});const p=await b.newPage({viewport:{width:1200,height:630}});await p.goto('http://localhost:8765/tools/og.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);await p.screenshot({path:process.env.HOME+'/claude-test/blackli.github.io/assets/og.png'});await b.close()})()"
+（要先在網站資料夾開 python3 -m http.server 8765） -->
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@700;800;900&family=Outfit:wght@800&display=swap">
+<link rel="stylesheet" href="../site.css">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#1A2C23}
+.og{position:absolute;inset:36px;border:1.5px solid rgba(242,239,230,.14);border-radius:28px;background:radial-gradient(120% 120% at 0% 0%,#23382d 0%,#1c2e25 55%,#1a2a22 100%);padding:76px 74px 0}
+.brand{display:flex;align-items:center;gap:22px;font-family:Outfit,sans-serif;font-weight:800;font-size:44px;color:#F2EFE6;letter-spacing:-.01em}
+.brand img{width:62px;height:62px}
+.brand b{color:#F4D35E;font-weight:800;margin-left:-8px}
+.og .hd{margin:58px 0 0;font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:76px;line-height:1.28;color:#F2EFE6;letter-spacing:.01em}
+.og .hd em{font-style:normal;color:#F4D35E;background:linear-gradient(transparent 62%,rgba(244,211,94,.35) 62%,rgba(244,211,94,.35) 92%,transparent 92%)}
+.l4{display:flex;gap:40px;margin-top:66px}
+.l4 .layer{font-size:30px!important;font-weight:900;padding-left:20px!important;color:#F2EFE6!important;line-height:1.3}
+</style>
+</head>
+<body>
+<div class="og">
+  <div class="brand"><img src="../assets/logo.svg" alt="">BlackLi <b>Board</b></div>
+  <div class="hd">每天幾分鐘，<br>把重要的事<em>看明白</em></div>
+  <div class="l4"><span class="layer fact">事實</span><span class="layer view">觀點</span><span class="layer stance">立場</span><span class="layer interest">利益</span></div>
+</div>
+</body>
+</html>
