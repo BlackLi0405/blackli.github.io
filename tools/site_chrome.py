@@ -69,7 +69,7 @@ def apply(path):
         m = re.search(r'<meta name="%s" content="([^"]*)"' % name, s); return m.group(1) if m else ''
     t = re.search(r'<title>([^<]*)</title>', s)
     og = (f'<meta property="og:site_name" content="{BRAND}">\n<meta property="og:type" content="{"article" if rel.startswith("reports/") else "website"}">\n'
-          f'<meta property="og:image" content="{SITE}assets/og.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+          f'<meta property="og:image" content="{SITE}assets/og-1211.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
           f'<meta name="twitter:card" content="summary_large_image">\n')
     if 'property="og:title"' not in s and t: og += f'<meta property="og:title" content="{t.group(1)}">\n'
     if 'property="og:description"' not in s and meta('description'): og += f'<meta property="og:description" content="{meta("description")}">\n'

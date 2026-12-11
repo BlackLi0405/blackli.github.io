@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<!-- 分享預覽圖（assets/og.png，1200×630）的原稿（BlackLi Board，12/11）。
+<!-- 分享預覽圖（assets/og-1211.png，1200×630）的原稿（BlackLi Board，12/11）。
 改標語就改下面的字，再在 ~/claude-test/.layout-check 跑：
-node -e "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({channel:'chrome'});const p=await b.newPage({viewport:{width:1200,height:630}});await p.goto('http://localhost:8765/tools/og.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);await p.screenshot({path:process.env.HOME+'/claude-test/blackli.github.io/assets/og.png'});await b.close()})()"
-（要先在網站資料夾開 python3 -m http.server 8765） -->
+node -e "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({channel:'chrome'});const p=await b.newPage({viewport:{width:1200,height:630}});await p.goto('http://localhost:8765/tools/og.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);await p.screenshot({path:process.env.HOME+'/claude-test/blackli.github.io/assets/og-1211.png'});await b.close()})()"
+（要先在網站資料夾開 python3 -m http.server 8765）
+注意：LINE、FB 會照「圖片網址」記住舊圖。換圖時要存成新檔名（例如 og-0105.png），
+再把全站的 assets/og-1211.png 換成新檔名（含 tools/site_chrome.py 和 tools/ 範本），不然分享出去還是舊圖。12/11 就是這樣踩到的。 -->
 <html lang="zh-Hant" data-theme="dark">
 <head>
 <meta charset="utf-8">
