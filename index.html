@@ -1285,12 +1285,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const draw = still => {
       h1.querySelectorAll('svg.ul').forEach(x => x.remove());
       const spans = [...el.querySelectorAll('span')]; if (!spans.length) return;
+      // 線的高度跟著字的底部走（基準線＋0.14 個字高），不跟行高走：行高改了線也不會跑到下一行的字頭上。
+      // 每個字用 getClientRects 一段一段量：數字、英文那種會折到下一行的字，才不會把兩行算成一行（12/11 修）
+      const hb = h1.getBoundingClientRect();
+      const mk = document.createElement('i'); mk.style.cssText = 'display:inline-block;width:0;height:0';
+      spans[0].before(mk); const base = mk.getBoundingClientRect().top - spans[0].getClientRects()[0].top; mk.remove();
+      const under = base + parseFloat(getComputedStyle(h1).fontSize) * .14;
       const lines = [];
-      for (const sp of spans) {
-        const top = sp.offsetTop, L = lines.find(l => Math.abs(l.top - top) < 8);
-        const r = {x1: sp.offsetLeft, x2: sp.offsetLeft + sp.offsetWidth, y: top + sp.offsetHeight};
+      for (const sp of spans) for (const rc of sp.getClientRects()) {
+        if (!rc.width) continue;
+        const top = rc.top - hb.top, L = lines.find(l => Math.abs(l.top - top) < 8);
+        const r = {x1: rc.left - hb.left, x2: rc.right - hb.left, y: top + under};
         if (L) { L.x1 = Math.min(L.x1, r.x1); L.x2 = Math.max(L.x2, r.x2); L.y = Math.max(L.y, r.y); } else lines.push({top, ...r});
       }
+      lines.sort((a, b) => a.top - b.top);
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'ul'); svg.setAttribute('aria-hidden', 'true');
       let at = anim ? Math.max(0, writeEnd - (performance.now() - t0)) : 300, paths = '';
       const ani = (dur, delay, ease) => still ? '' : ` style="animation:bb-ul ${dur}ms ${ease} ${Math.round(delay)}ms both"`;
@@ -1405,7 +1413,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('ask-s').onclick = () => {
       const a = ta.value.trim(); if (!a) { st.textContent = '先寫一點點吧。'; return; }
       const b = BB.store.get('journal', {}); b[T] = {q: BB.question(T), a}; BB.store.set('journal', b);
-      st.innerHTML = `寫好了，你已經寫了 ${Object.keys(b).length} 天。<a href="mind.html">看小本本</a>`;
+      st.textContent = '寫好了';
     };
   }
   fetch('data/drinks-new.csv', {cache: 'no-cache'}).then(r => r.ok ? r.text() : '').then(t => {

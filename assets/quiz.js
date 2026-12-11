@@ -23,7 +23,7 @@
   const recLine = () => {
     const {streak, ok, all} = record();
     // 不秀答對幾題（這裡是幫人看懂，不是考試）；連續來的人給一句鼓勵
-    if (streak > 1) return `連續答題 <b>${streak}</b> 天，謝謝你每天來讀。`;
+    if (streak > 1) return `連續答題 <b>${streak}</b> 天`;
     return '';
   };
 
@@ -68,7 +68,7 @@
           r[qz.date] = {score, total}; S.set('quiz', r);
           const wrong = qz.questions.filter((_, n) => !marks[n]);
           const msg = say(score, total);
-          box.innerHTML = head() + `<div class="qz-done"><div class="qz-big">${score}<small>/${total}</small></div><p>${msg}</p>
+          box.innerHTML = head() + `<div class="qz-done"><p class="qz-say">${msg}</p><p class="qz-sc">答對 ${score}／${total}</p>
             ${wrong.length ? `<ul class="qz-wrong">${wrong.map(q => `<li><a href="${esc(o.base + q.link)}">${esc(q.q)}</a></li>`).join('')}</ul>` : ''}${shareBtn}</div>`;
           share(score, total);
         };
@@ -84,7 +84,7 @@
         };
         const prev = res[qz.date];
         if (prev) {
-          box.innerHTML = head() + `<div class="qz-done"><div class="qz-big">${prev.score}<small>/${prev.total}</small></div><p>${say(prev.score, prev.total)}</p>${shareBtn}</div>`;
+          box.innerHTML = head() + `<div class="qz-done"><p class="qz-say">${say(prev.score, prev.total)}</p><p class="qz-sc">答對 ${prev.score}／${prev.total}</p>${shareBtn}</div>`;
           share(prev.score, prev.total); return;
         }
         run(box, qz.questions, o, head, finish);

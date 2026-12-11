@@ -32,7 +32,7 @@
 .past a span{font-size:13px;color:var(--mute);padding-top:2px}
 .past a:hover b{text-decoration:underline;text-underline-offset:4px}
 .past b{font-weight:700}
-.past li.x{display:none}.past.open li.x{display:block}
+.past li.later{display:none}.past.open li.later{display:block}
 .more-b{background:none;border:0;color:var(--ink2);font:inherit;font-size:14px;font-weight:700;padding:10px 0 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .empty{border:1.5px dashed var(--line);border-radius:12px;padding:18px 20px;color:var(--mute);font-size:15px}
 .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
@@ -333,7 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let x = ''; if (tl) { const b = tl.querySelector('b'); if (b) b.remove(); x = tl.textContent; } else if (le) x = le.textContent;
     if (x.trim()) el.textContent = x.trim(); else el.remove(); }).catch(() => el.remove());
   const lead = c => `<a class="lead" href="${c.href}"><p class="m"><b>${esc(c.k)}</b>${esc(c.date)}</p><h3>${esc(c.title)}</h3><p class="ex"></p></a>`;
-  const past = (cs, show) => cs.length ? `<ul class="past">${cs.map((c, i) => `<li${i >= show ? ' class="x"' : ''}><a href="${c.href}"><span>${md(c.date)}</span><b>${esc(c.title)}</b></a></li>`).join('')}</ul>${cs.length > show ? '<button class="more-b" type="button">看更早的文章</button>' : ''}` : '';
+  const past = (cs, show) => cs.length ? `<ul class="past">${cs.map((c, i) => `<li${i >= show ? ' class="later"' : ''}><a href="${c.href}"><span>${md(c.date)}</span><b>${esc(c.title)}</b></a></li>`).join('')}</ul>${cs.length > show ? '<button class="more-b" type="button">看更早的文章</button>' : ''}` : '';
   const latest = {}, found = [];
   const render = (tp, cards) => {
     if (!cards.length) return; latest[tp.id] = parse(cards[0]); const cs = cards.map(parse), view = tp.querySelector('.view');

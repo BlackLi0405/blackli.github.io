@@ -440,9 +440,9 @@ nav.toc a b{display:none}
 .qz-row a{font-weight:800}
 .qz-row .btn{margin-left:auto}
 .qz-done{text-align:center;padding:10px 0 4px}
-.qz-big{font-family:Inter,sans-serif;font-size:56px;font-weight:900;color:var(--hl-ink);line-height:1.1}
-.qz-big small{font-size:24px;color:var(--mute)}
-.qz-done p{margin:6px 0 10px;font-weight:700}
+/* 試誇賣結果：評語當標題、分數是小字（12/11 站長選甲：評語要比分數大）；新聞頁的卡片在 .hub .ph 裡，要蓋過那裡的 p 17px */
+.qz-done .qz-say,.hub .ph .qz-done p.qz-say{font-family:var(--head);font-size:36px;font-weight:700;line-height:1.3;color:var(--hl-ink);margin:8px 0 6px}
+.qz-done .qz-sc,.hub .ph .qz-done p.qz-sc{font-size:17px;font-weight:400;color:var(--mute);margin:0 0 12px}
 .qz-wrong{list-style:none;padding:0;margin:0 auto 12px;max-width:560px;text-align:left}
 .qz-wrong li{border-top:1px solid var(--hair);padding:8px 0;font-size:15px}
 .qz-wrong li:before{content:"再讀一次：";color:var(--mute);font-size:13px}
