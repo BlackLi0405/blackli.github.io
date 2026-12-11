@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
         : k === 'note' ? xs.sort((a, b) => b.at - a.at) : xs.sort((a, b) => a.at - b.at);
     };
     document.getElementById('board').innerHTML = COLS.map(([k, l]) => { const xs = sorted(k);
-      return `<section class="col${k === tab ? ' on' : ''}" data-col="${k}"><h2>${l}<small>${xs.length}</small></h2><div class="notes">${xs.map(card).join('') || '<p class="empty">還沒有便條</p>'}</div></section>`; }).join('');
+      return `<section class="col${k === tab ? ' on' : ''}" data-col="${k}"><h2>${l}<small>${xs.length}</small></h2><div class="notes">${xs.map(card).join('') || '<p class="empty">還沒有便條。</p>'}</div></section>`; }).join('');
     document.getElementById('tabs').innerHTML = COLS.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === tab}">${l} ${list.filter(n => n.col === k).length}</button>`).join('');
     fresh = null;
   };
