@@ -83,7 +83,7 @@ def apply(path):
             f'<meta name="apple-mobile-web-app-capable" content="yes">\n'
             f'<meta name="apple-mobile-web-app-title" content="BlackLi">\n'
             f'<meta name="apple-mobile-web-app-status-bar-style" content="default">\n'
-            f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@800;900&family=Outfit:wght@800&display=swap">\n'
+            f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@700;800;900&family=Outfit:wght@800&display=swap">\n'
             f'<link rel="stylesheet" href="{pre}site.css">\n<script src="{pre}assets/site.js" defer></script>\n'
             # 計數器（12/7 起）：GoatCounter 只算每頁被看幾次，不用 cookie、認不出是誰；本機預覽不會算進去
             f'<script data-goatcounter="https://blackliboard.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')

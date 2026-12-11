@@ -2,7 +2,7 @@
 
 用法：python3 tools/sitemap.py
 每個發文排程推送前都會跑一次；新增或刪除頁面後也可以手動跑。
-跑完會順便更新更正紀錄頁（tools/corrections.py）。
+跑完會順便更新首頁卡片的摘要（tools/cardmeta.py）和更正紀錄頁（tools/corrections.py）。
 轉址頁、離線頁、noindex 的頁面不列。日期用檔案最後一次 git 提交的日期，沒提交過就用今天。
 """
 import pathlib, re, subprocess, datetime, sys
@@ -33,6 +33,12 @@ for p in sorted(ROOT.glob("*.html")) + sorted((ROOT / "reports").glob("*.html"),
 out = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n"
 (ROOT / "sitemap.xml").write_text(out, encoding="utf-8")
 print(f"sitemap.xml：{len(urls)} 頁")
+
+# 順便把首頁卡片要用的文章摘要寫進 index.html（出錯不影響 sitemap；首頁會自己去抓）
+try:
+    sys.path.insert(0, str(ROOT / "tools")); import cardmeta; cardmeta.main()
+except Exception as e:
+    print("首頁卡片資料沒更新：", e)
 
 # 順便更新更正紀錄頁（出錯不影響 sitemap）
 try:
