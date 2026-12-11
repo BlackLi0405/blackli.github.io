@@ -5,6 +5,24 @@
     get(k, d) { try { const v = localStorage.getItem('bb.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('bb.' + k, JSON.stringify(v)); } catch (e) {} }
   };
+  /* ---------- 錯誤回報（12/11 中12）：讀者手機上網站的程式出錯，記到 GoatCounter 的「事件」 ----------
+     只記「哪一頁、什麼錯」（錯誤訊息前 80 字），不記讀者是誰、輸入了什麼。同一頁同一個錯只記一次，一頁最多 3 筆。
+     在 GoatCounter 後台看：路徑以 error/ 開頭的就是。 */
+  (() => {
+    const sent = new Set();
+    const send = (msg, tries = 0) => {
+      const page = location.pathname.replace(/^\/+/, '') || 'index.html';
+      const m = String(msg || '未知錯誤').replace(/^Uncaught /, '').replace(/https?:\/\/\S+/g, '(網址)').replace(/\s+/g, ' ').slice(0, 80);
+      const key = page + '|' + m; if (sent.has(key) || sent.size >= 3) return;
+      const gc = window.goatcounter;
+      if (!gc || !gc.count) { if (tries < 3) setTimeout(() => send(msg, tries + 1), 3000); return; }  // 計數程式是非同步載入的，還沒好就等一下
+      sent.add(key);
+      try { gc.count({path: 'error/' + page + '/' + m, title: '網站錯誤：' + m, event: true}); } catch (e) {}
+    };
+    addEventListener('error', e => { if (e.message) send(e.message); });  // 只收程式錯誤；圖片、字型載不到不算
+    addEventListener('unhandledrejection', e => send(e.reason && (e.reason.message || e.reason)));
+  })();
+
   // 手機底部的一條小工具列：「正在讀」和「回到頂端」放在一起，不各自浮在內文上
   const dock = () => document.querySelector('.bb-dock') || document.body.appendChild(Object.assign(document.createElement('div'), {className: 'bb-dock'}));
 
