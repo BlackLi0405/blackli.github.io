@@ -2,7 +2,7 @@
 
 用法：python3 tools/daily_check.py [YYYY-MM-DD，預設台灣今天]
 印出信件：第一行是主旨，空一行後是內文。07:30 排程照印出來的內容寄信。
-- 最上面：缺稿、今天寫的更正（站長最該先看的）
+- 最上面：缺稿、今天寫的更正（站長最該先看的）、首頁頭條選哪篇和理由
 - 接著：今天上線的文章（含前一晚的盤後、盤前），每篇的網址和版面檢查
 版面檢查不開瀏覽器，用規則判斷手機上可能出問題的地方：
   標題超過 50 字、表格超過 4 欄、36 個以上連在一起的英數字（長網址、長數字會撐破手機寬度）、
@@ -108,6 +108,23 @@ if missing:
     out += ["【缺稿】"] + missing + [""]
 if todays_fix:
     out += ["【今天的更正】"] + todays_fix + [""]
+# 首頁頭條的判斷（12/12 起：早報排程比「跟台灣讀者有多大關係」，三題答案寫進 data/top.json）
+import json
+top_lines = []
+try:
+    tp = json.loads((ROOT / "data" / "top.json").read_text(encoding="utf-8"))
+except Exception:
+    tp = None
+if not tp or tp.get("date") != str(day):
+    top_lines = ["- ⚠ 早報排程今天沒有寫頭條判斷（data/top.json），首頁照預設放財經"]
+else:
+    NAME = {"brief": "財經", "world": "國際"}
+    top_lines = [f"- 選了：{NAME.get(tp.get('pick'), tp.get('pick'))}。{tp.get('reason', '')}"]
+    for k in ("brief", "world"):
+        a = tp.get("why", {}).get(k, [])
+        if a:
+            top_lines.append(f"  {NAME[k]}：" + "／".join(a))
+out += ["【首頁頭條】"] + top_lines + [""]
 out.append(f"【今天上線】{day.month}/{day.day}（週{'一二三四五六日'[wd - 1]}）")
 for name, title, url, probs in rows:
     out.append(f"- {name}：{title}")
