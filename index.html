@@ -103,7 +103,7 @@
 .lite li:first-child a{border-top:0;padding-top:0}
 .lite b{display:block;font-size:15px;font-weight:800}
 .lite span{display:block;font-size:14px;color:var(--mute);line-height:1.6;margin-top:2px}
-@media (max-width:1023px){.duo{grid-template-columns:minmax(0,1fr);gap:56px}.rows a{grid-template-columns:4em minmax(0,1fr)}.rows .meta{display:none}}
+@media (max-width:1023px){.duo{grid-template-columns:minmax(0,1fr);gap:56px}#fq-home li:nth-child(n+4){display:none}.rows a{grid-template-columns:4em minmax(0,1fr)}.rows .meta{display:none}}
 
 /* 第四層：休息一下 × 工具箱 */
 .duo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
@@ -1438,10 +1438,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 今日小考（assets/quiz.js）
   const qs = document.createElement('script'); qs.src = 'assets/quiz.js'; qs.onload = () => BBQuiz.mount(document.getElementById('qz-home')); document.head.appendChild(qs);
-  // 冷知識：這週前 3 則
+  // 冷知識：電腦版放滿這週 5 則（跟左邊「閱讀更多」差不多高，12/12 站長選甲）；手機只顯示前 3 則
   fetch('data/facts.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
     const w = d.weeks && d.weeks[0]; if (!w || old(w.date.replace(/-/g, '.'))) return;
-    document.getElementById('fq-home').innerHTML = w.items.slice(0, 3).map((it, i) => `<li><a href="facts.html#f${i + 1}"><b class="u">${esc(it.q)}</b><span>${esc(it.tag)}</span></a></li>`).join('');
+    document.getElementById('fq-home').innerHTML = w.items.slice(0, 5).map((it, i) => `<li><a href="facts.html#f${i + 1}"><b class="u">${esc(it.q)}</b><span>${esc(it.tag)}</span></a></li>`).join('');
   }).catch(() => {});
   // 問問自己：直接在首頁寫，跟「留給自己幾分鐘」頁同一本小本本
   if (window.BB) {
