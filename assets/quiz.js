@@ -60,7 +60,9 @@
       if (!all.length) { box.innerHTML = '<p class="qz-muted">今天的試誇賣還沒出好，早上 7 點後再來看看。</p>'; return; }
       const start = k => {
         const qz = all[k], res = S.get('quiz', {});
-        const head = () => `<div class="qz-head"><div><h3>試誇賣</h3>${recLine() ? `<p class="qz-rec">${recLine()}</p>` : ''}</div></div>`;
+        // 早報排程（06:20）還沒出今天的題目時，顯示的是前一天那份：標出日期，不讓人以為是今天的（12/12 站長選乙）
+        const day = qz.date && qz.date !== today() ? `${md(qz.date)} 的題目` : '';
+        const head = () => { const sub = [day, recLine()].filter(Boolean).join('・'); return `<div class="qz-head"><div><h3>試誇賣</h3>${sub ? `<p class="qz-rec">${sub}</p>` : ''}</div></div>`; };
         // 做完的評語：全對／差一題／其他／全錯
         const say = (sc, t) => sc === t ? '明天繼續保持' : sc === 0 ? '你確定有在看' : sc === t - 1 ? '還可以啦' : '不及格捏';
         const finish = marks => {
@@ -69,7 +71,7 @@
           const wrong = qz.questions.filter((_, n) => !marks[n]);
           const msg = say(score, total);
           box.innerHTML = head() + `<div class="qz-done"><p class="qz-say">${msg}</p><p class="qz-sc">答對 ${score}／${total}</p>
-            ${wrong.length ? `<ul class="qz-wrong">${wrong.map(q => `<li><a href="${esc(o.base + q.link)}">${esc(q.q)}</a></li>`).join('')}</ul>` : ''}${shareBtn}</div>`;
+            ${wrong.length ? `<ul class="qz-wrong">${wrong.map(q => `<li>${q.link ? `<a href="${esc(o.base + q.link)}">${esc(q.q)}</a>` : esc(q.q)}</li>`).join('')}</ul>` : ''}${shareBtn}</div>`;
           share(score, total);
         };
         // 分享成績：只帶分數和網址（12/5 定），手機叫出分享選單，電腦複製到剪貼簿
