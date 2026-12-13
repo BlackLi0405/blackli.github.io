@@ -1,5 +1,18 @@
 /* BlackLi Board 全站共用小功能：連續天數、回到頂端、文章閱讀工具（30 秒版、聽文章、字級）、名詞小黑板 */
 (function () {
+  // 文章工具列只放圖示，文字留給讀螢幕的人和滑鼠停留提示
+  const SVG = p => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const ICON = {
+    listen: SVG('<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'),
+    stop: SVG('<rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/>'),
+    save: SVG('<path d="M6.5 3.5h11v17L12 16.5l-5.5 4z"/>'),
+    saved: SVG('<path d="M6.5 3.5h11v17L12 16.5l-5.5 4z" fill="currentColor"/>'),
+    share: SVG('<path d="M8.5 9.5H6v11h12v-11h-2.5"/><path d="M12 14.5V3M8.5 6.5 12 3l3.5 3.5"/>'),
+    follow: SVG('<path d="M12 5v14M5 12h14"/>'),
+    followed: SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>')
+  };
+  const bbIcon = (b, name, text) => { b.innerHTML = ICON[name] || name; b.setAttribute('aria-label', text); b.title = text; };
+
   'use strict';
   const store = {
     get(k, d) { try { const v = localStorage.getItem('bb.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -163,13 +176,15 @@
       const b = Object.assign(document.createElement('button'), {type: 'button', className: 'bb-follow'});
       // 按鈕只寫「追蹤／已追蹤」，專欄名稱留給讀螢幕的人
       b.setAttribute('aria-label', `追蹤${col[1]}`);
-      const paint = () => { const on = followed(c); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '已追蹤' : '追蹤'; };
+      const paint = () => { const on = followed(c); b.setAttribute('aria-pressed', String(on));
+        if (where.closest && where.closest('.bb-tools')) bbIcon(b, on ? 'followed' : 'follow', (on ? '已追蹤' : '追蹤') + col[1]); else b.textContent = on ? '已追蹤' : '追蹤'; };
       b.addEventListener('click', () => { toggle('follow', c); paint(); }); paint(); where[how](b);
     };
     if (here === 'weekly.html') document.querySelectorAll('.tp[id] > .tp-h, .tp[id] .tp-h').forEach(h => follow(h.closest('.tp').id, h));
     if (here === 'facts.html') follow('facts', document.querySelector('.chalkboard h1, main h1'), 'after');
     // 文章工具列是後面才建的，等它出現再加
-    setTimeout(() => { const bar = document.querySelector('.bb-tools'); if (bar) follow(colOf(location.pathname), bar); });
+    // 放在「分享」前面：收藏、追蹤都是留下來，分享留在最右邊
+    setTimeout(() => { const sh = document.querySelector('.bb-tools [data-share]'); if (sh) follow(colOf(location.pathname), sh, 'before'); });
   });
   /* ---------- 安靜的小動態（手機設定「減少動態效果」就全部不播） ---------- */
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -352,7 +367,7 @@
       (gist ? `<button type="button" data-copy-gist>複製重點＋連結</button>` : '') +
       `<button type="button" data-copy>複製連結</button>`;
     b.after(pop);
-    if (b.closest('.bb-tools')) pop.style.left = b.offsetLeft + 'px'; // 選單對齊「分享」那顆按鈕
+    if (b.closest('.bb-tools')) pop.style.left = Math.max(0, Math.min(b.offsetLeft, b.parentElement.clientWidth - pop.offsetWidth)) + 'px'; // 選單對齊「分享」，靠右時不超出畫面
     pop.querySelector('[data-copy]').onclick = async ev => {
       const c = ev.currentTarget;
       try { await navigator.clipboard.writeText(url); c.textContent = '已複製'; } catch (err) { prompt('複製這個連結', url); }
@@ -380,11 +395,13 @@
     if (!seen.includes(me)) { seen.push(me); store.set('seen', seen.slice(-300)); }
     const anchor = document.querySelector('header .lede') || document.querySelector('header .tldr') || document.querySelector('header h1');
     const bar = document.createElement('div'); bar.className = 'bb-tools';
-    bar.innerHTML = '<button type="button" data-t="short" aria-pressed="false">30 秒版</button>' +
-      ('speechSynthesis' in window ? '<button type="button" data-t="listen" aria-pressed="false">聽文章</button>' : '') +
+    bar.innerHTML = '<button type="button" data-t="short" aria-pressed="false" aria-label="30 秒版" title="30 秒版">30s</button>' +
+      ('speechSynthesis' in window ? '<button type="button" data-t="listen" aria-pressed="false"></button>' : '') +
       '<button type="button" data-t="big" aria-pressed="false" aria-label="大字" title="大字">Aa</button>' +
-      '<button type="button" data-t="save" aria-pressed="false">收藏</button>' +
-      '<button type="button" data-share>分享</button>';
+      '<button type="button" data-t="save" aria-pressed="false"></button>' +
+      '<button type="button" data-share></button>';
+    bar.querySelectorAll('[data-t="listen"]').forEach(b => bbIcon(b, 'listen', '聽文章'));
+    bbIcon(bar.querySelector('[data-share]'), 'share', '分享');
     if (anchor) anchor.after(bar);
     // 每則拆解、快訊最後放「分享這則」，分享出去的連結會直接跳到那一則
     document.querySelectorAll('article#main, article.brief[id]').forEach(art => {
@@ -397,7 +414,7 @@
     // 收藏：存在讀者自己的瀏覽器，首頁日期列和 saved.html 會列出來
     const saveBtn = bar.querySelector('[data-t="save"]');
     const isSaved = () => store.get('saved', []).some(x => x.u === me);
-    const paintSave = () => { const on = isSaved(); saveBtn.setAttribute('aria-pressed', String(on)); saveBtn.textContent = on ? '已收藏' : '收藏'; };
+    const paintSave = () => { const on = isSaved(); saveBtn.setAttribute('aria-pressed', String(on)); bbIcon(saveBtn, on ? 'saved' : 'save', on ? '已收藏' : '收藏'); };
     paintSave();
     const main = document.querySelector('main');
     // 30 秒版不再在文章最上面跳出說明框（按鈕本身已經看得出是開著的）
@@ -422,18 +439,18 @@
         store.set('saved', list.slice(0, 200)); paintSave(); return;
       }
       if (t === 'listen') {
-        if (speaking) { speechSynthesis.cancel(); speaking = false; b.setAttribute('aria-pressed', 'false'); b.textContent = '聽文章'; return; }
+        if (speaking) { speechSynthesis.cancel(); speaking = false; b.setAttribute('aria-pressed', 'false'); bbIcon(b, 'listen', '聽文章'); return; }
         const parts = [document.querySelector('header h1'), ...main.querySelectorAll('h2,h3,p,li,td,.tldr,.box')]
           .filter(el => el && el.offsetParent !== null && !el.closest('.src,.bb-short-note,.bb-share-row'))
           .map(el => el.innerText.trim()).filter(Boolean);
         const text = parts.join('。\n').replace(/[【】]/g, '');
         const voices = speechSynthesis.getVoices();
         const chunks = text.match(/[\s\S]{1,180}(?:[。！？\n]|$)/g) || [text];
-        speaking = true; b.setAttribute('aria-pressed', 'true'); b.textContent = '停止朗讀';
+        speaking = true; b.setAttribute('aria-pressed', 'true'); bbIcon(b, 'stop', '停止朗讀');
         chunks.forEach((c, i) => {
           const u = new SpeechSynthesisUtterance(c); u.lang = 'zh-TW'; u.rate = 1.05;
           const v = voices.find(v => /zh[-_]TW/i.test(v.lang)) || voices.find(v => /^zh/i.test(v.lang)); if (v) u.voice = v;
-          if (i === chunks.length - 1) u.onend = () => { speaking = false; b.setAttribute('aria-pressed', 'false'); b.textContent = '聽文章'; };
+          if (i === chunks.length - 1) u.onend = () => { speaking = false; b.setAttribute('aria-pressed', 'false'); bbIcon(b, 'listen', '聽文章'); };
           speechSynthesis.speak(u);
         });
       }
