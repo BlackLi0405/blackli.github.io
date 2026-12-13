@@ -248,8 +248,8 @@
     const cell = (x, cls, word) => x ? `<a class="${cls}" href="${esc(x.file)}"><span>${word}・${md(x.d)}</span>${esc(x.t)}</a>` : '<span></span>';
     const prev = list[i - 1], next = list[i + 1], main = document.querySelector('main');
     if (main && (prev || next)) main.insertAdjacentHTML('beforeend', `<nav class="bb-pn" aria-label="${LABEL[k] || ''}的前後篇">${cell(prev, 'p', '← 前一篇')}${cell(next, 'n', '後一篇 →')}</nav>`);
-    // 新聞過了 14 天、專欄過了 60 天，開頭提醒一句，並給同一種的最新一篇（身心不提醒：不太會過時）
-    const age = (Date.now() - new Date(list[i].d + 'T12:00:00+08:00')) / 864e5, limit = {brief: 14, world: 14, close: 14, pre: 14}[k] || (k === 'mind' ? Infinity : 60);
+    // 新聞過了 7 天、專欄過了 30 天（12/5 站長定），開頭提醒一句，並給同一種的最新一篇（身心不提醒：不太會過時）
+    const age = (Date.now() - new Date(list[i].d + 'T12:00:00+08:00')) / 864e5, limit = {brief: 7, world: 7, close: 7, pre: 7}[k] || (k === 'mind' ? Infinity : 30);
     const hero = document.querySelector('header.hero .wrap'), last = list[list.length - 1];
     if (hero && age > limit && last.file !== me) hero.insertAdjacentHTML('beforeend', `<p class="bb-old">這篇是 ${md(list[i].d)} 寫的，之後情況可能變了。<a href="${esc(last.file)}">看最新的${LABEL[k] || ''}</a></p>`);
   };
