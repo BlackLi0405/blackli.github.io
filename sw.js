@@ -1,14 +1,14 @@
 /* BlackLi Board 離線功能
    - 網頁、資料、樣式、程式（.html、.json、.css、.js）：先上網拿最新的，沒網路時才用手機裡存的版本。
    - 圖片：先用手機裡存的，背景再更新。
-   - 只處理本站的檔案，外部網站（字型、出遊情報的資料來源）不經過這裡。
+   - 只處理本站的檔案，外部網站（出遊情報的資料來源）不經過這裡。字型 12/14 起放在本站 assets/fonts/，當圖片一樣先用存的。
    改了這個檔案的快取規則時，把 VERSION 加 1。 */
-const VERSION = 'bb-v68';
+const VERSION = 'bb-v69';
 const PAGES = VERSION + '-pages';
 const ASSETS = VERSION + '-assets';
 const CORE = [
   './', './index.html', './news.html', './weekly.html', './mind.html', './facts.html', './drinks.html', './tools.html',
-  './about.html', './method.html', './offline.html', './site.css', './assets/site.js', './assets/quiz.js', './assets/logo.svg',
+  './about.html', './method.html', './offline.html', './site.css', './assets/fonts.css', './assets/site.js', './assets/quiz.js', './assets/logo.svg',
   './data/quiz.json', './manifest.webmanifest', './assets/icons/icon-192.png'
 ];
 const MAX_PAGES = 80; // 最多留幾頁讀過的文章
