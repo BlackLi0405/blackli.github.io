@@ -236,7 +236,8 @@ const H=[
  ['2027-12-24','2027-12-26','行憲紀念日','12/24 補假'],
  ['2027-12-31','2028-01-02','2028 元旦','12/31 補假'],
 ];
-const today=D(ymd(new Date()));
+const twToday=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}); // 用台灣的今天，人在國外也不會差一天（跟工具頁一致）
+const today=D(twToday());
 let nextFound=false;
 $('hl').innerHTML=H.map(([s,e,n,note])=>{
   const a=D(s),b=D(e),days=Math.round((b-a)/864e5)+1;
@@ -256,7 +257,7 @@ $('ics').addEventListener('click',()=>{
 });
 
 /* ---------- 02 特休 ---------- */
-$('a-now').value=ymd(new Date());
+$('a-now').value=twToday();
 const addM=(d,m)=>{const x=new Date(d);x.setMonth(x.getMonth()+m);return x;};
 const daysFor=y=>y<0.5?0:y<1?3:y<2?7:y<3?10:y<5?14:y<10?15:Math.min(30,15+Math.floor(y)-9);
 function annual(){

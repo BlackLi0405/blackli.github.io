@@ -146,13 +146,13 @@ main > article{container-type:inline-size}
   .tbl:not(:has(th.r)) td:first-child{font-size:16px;margin-bottom:4px}
   .tbl:not(:has(th.r)) td:nth-child(3){color:var(--mute);font-size:13px;margin-top:6px}
   .tbl:not(:has(th.r)) td:nth-child(3)::before{content:"依據：";font-weight:700}
-  /* 利益表（誰｜可能得到｜可能失去｜根據） */
-  .tbl.gain:not(:has(th.r)) tr{border-left-color:var(--ok)}
-  .tbl.gain:not(:has(th.r)) td:nth-child(2)::before{content:"可能得到：";font-weight:700}
-  .tbl.gain:not(:has(th.r)) td:nth-child(3){color:inherit;font-size:15px;margin-top:0}
-  .tbl.gain:not(:has(th.r)) td:nth-child(3)::before{content:"可能失去：";font-weight:700}
-  .tbl.gain:not(:has(th.r)) td:nth-child(4){color:var(--mute);font-size:13px;margin-top:6px}
-  .tbl.gain:not(:has(th.r)) td:nth-child(4)::before{content:"根據：";font-weight:700}
+  /* 利益表（誰｜可能得到｜可能失去｜根據）。12/15：排程寫週報時常漏掉 gain，四欄的表一律當利益表（全站四欄表都是利益表） */
+  :is(.tbl.gain,.tbl:has(th:nth-child(4))):not(:has(th.r)) tr{border-left-color:var(--ok)}
+  :is(.tbl.gain,.tbl:has(th:nth-child(4))):not(:has(th.r)) td:nth-child(2)::before{content:"可能得到：";font-weight:700}
+  :is(.tbl.gain,.tbl:has(th:nth-child(4))):not(:has(th.r)) td:nth-child(3){color:inherit;font-size:15px;margin-top:0}
+  :is(.tbl.gain,.tbl:has(th:nth-child(4))):not(:has(th.r)) td:nth-child(3)::before{content:"可能失去：";font-weight:700}
+  :is(.tbl.gain,.tbl:has(th:nth-child(4))):not(:has(th.r)) td:nth-child(4){color:var(--mute);font-size:13px;margin-top:6px}
+  :is(.tbl.gain,.tbl:has(th:nth-child(4))):not(:has(th.r)) td:nth-child(4)::before{content:"根據：";font-weight:700}
 }
 
 /* 回到頂端 */
