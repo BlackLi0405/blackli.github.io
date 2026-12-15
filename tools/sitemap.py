@@ -21,6 +21,21 @@ def lastmod(p):
 def skip(s):
     return 'http-equiv="refresh"' in s or "noindex" in s or s.startswith("google-site-verification")
 
+def add_canonical(p, s, loc):
+    """每頁寫一行「正式網址」（12/15 起）：首頁有 / 和 /index.html 兩個網址，Google 把 / 判成重複網頁。
+    寫在這裡、不寫在範本：每篇網址不同，範本複製出去會全部一樣。已經有就更新成正確的網址。"""
+    tag = f'<link rel="canonical" href="{loc}">'
+    if re.search(r'<link rel="canonical"[^>]*>', s):
+        s2 = re.sub(r'<link rel="canonical"[^>]*>', tag, s, count=1)
+    elif "<!-- SITE-HEAD:START -->" in s:
+        s2 = s.replace("<!-- SITE-HEAD:START -->", tag + "\n<!-- SITE-HEAD:START -->", 1)
+    elif "</head>" in s:
+        s2 = s.replace("</head>", tag + "\n</head>", 1)
+    else:
+        return
+    if s2 != s:
+        p.write_text(s2, encoding="utf-8")
+
 urls = []
 for p in sorted(ROOT.glob("*.html")) + sorted((ROOT / "reports").glob("*.html"), reverse=True):
     s = p.read_text(encoding="utf-8", errors="ignore")
@@ -28,6 +43,7 @@ for p in sorted(ROOT.glob("*.html")) + sorted((ROOT / "reports").glob("*.html"),
         continue
     rel = p.relative_to(ROOT).as_posix()
     loc = SITE if rel == "index.html" else SITE + rel
+    add_canonical(p, s, loc)
     urls.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod(p)}</lastmod></url>")
 
 out = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n"
