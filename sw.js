@@ -3,7 +3,7 @@
    - 圖片：先用手機裡存的，背景再更新。
    - 只處理本站的檔案，外部網站（出遊情報的資料來源）不經過這裡。字型 12/14 起放在本站 assets/fonts/，當圖片一樣先用存的。
    改了這個檔案的快取規則時，把 VERSION 加 1。 */
-const VERSION = 'bb-v70';
+const VERSION = 'bb-v71';
 const PAGES = VERSION + '-pages';
 const ASSETS = VERSION + '-assets';
 const CORE = [
@@ -54,6 +54,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin || !url.pathname.startsWith(new URL('./', location).pathname)) return;
+  // 影片要分段讀（iPhone 一定會這樣要），不經過快取，直接交給瀏覽器
+  if (req.headers.has('range') || /\.(mp4|webm|mov)$/.test(url.pathname)) return;
   const isPage = req.mode === 'navigate' || /\.(html|json|css|js|webmanifest)$/.test(url.pathname) || url.pathname.endsWith('/');
   e.respondWith(isPage ? networkFirst(req) : staleWhileRevalidate(req));
 });

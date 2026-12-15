@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>跟著我一起看事情｜BlackLi Board</title>
-<meta name="description" content="你相信的事，有多少是事實？滑到的新聞、群組轉傳、朋友說的話，常常混著看法、立場和利益。看我怎麼分開來看，也換你試試。">
+<meta name="description" content="我怎麼挑新聞、怎麼查證、怎麼寫，寫錯了怎麼改。跟著我一起看事情。">
 <style>
 .ab{max-width:860px}
 .ab .rw{display:grid;grid-template-columns:8em 1fr;gap:8px 24px;border-top:1px solid var(--line);padding:26px 0 18px;scroll-margin-top:70px}
@@ -13,37 +13,166 @@
 .ab p,.ab li{font-size:17px;line-height:1.85;color:var(--ink2)}
 .ab p{margin:0 0 14px}
 .ab b{color:var(--ink)}
-.ab .l4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
-.ab .l4>div{border:1px solid var(--line);border-radius:6px;padding:12px 14px}
-.ab .l4 .layer{display:inline-block;margin:0 0 6px;font-size:15px}
-.ab .l4 p{margin:0;font-size:16px;line-height:1.6;color:var(--ink);text-wrap:balance}
-.ph h1 em{display:inline-block}
-.anat{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.anat li{display:grid;grid-template-columns:13em minmax(0,1fr);gap:4px 16px;padding:12px 16px;border-top:1px solid var(--line);font-size:16px;line-height:1.6;color:var(--ink2)}
-.anat li:first-child{border-top:0}
-.anat b{color:var(--ink)}
-.anat .a-tl,.anat .a-box{border-left:3px solid var(--accent);padding-left:13px}
-.anat .a-box{border-left-color:var(--hl);background:var(--panel,rgba(255,255,255,.04))}
-.anat .a-4{display:flex;flex-wrap:wrap;gap:4px 8px}
-.anat .a-4 .layer{font-style:normal;font-size:14px}
 @container (max-width:640px){.anat li{grid-template-columns:minmax(0,1fr)}}
-.ab .ill{padding:0 0 22px}
-.ab .ill+.ill{border-top:1px dashed var(--line);padding-top:20px}
-.ab .ill h3{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px;line-height:1.5}
-.ab .ill p{margin:0 0 10px}
-.ab .ill .fix{margin:0;padding:2px 0 2px 14px;border-left:3px solid var(--accent);color:var(--ink)}
 .ab a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:4px}
-.qz{list-style:none;margin:0;padding:0}
-.qz li{border-bottom:1px solid var(--line);padding:14px 0}
-.qz .s{font-size:17px;font-weight:700;color:var(--ink);margin:0 0 10px;line-height:1.6}
-.qz .op{display:flex;flex-wrap:wrap;gap:8px}
-.qz button{font:inherit;font-size:15px;font-weight:700;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:99px;padding:5px 15px;cursor:pointer}
-.qz button:hover{border-color:var(--ink)}
-.qz button.ok{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.qz button.no{border-color:var(--line);color:var(--mute);text-decoration:line-through}
-.qz .why{margin:8px 0 0;font-size:16px;color:var(--ink2)}
-.qz .why b{color:var(--ink)}
-.qz-score{font-weight:700;color:var(--ink);margin:12px 0 0}
+section.lv{position:relative;overflow:hidden;min-height:calc(100svh - 110px);display:flex;flex-direction:column;justify-content:flex-end;padding:0;margin:0;background:var(--bg)}
+.lv-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+section.lv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,color-mix(in srgb,var(--bg) 70%,transparent) 78%,var(--bg) 100%)}
+.lv .lv-w{position:relative;z-index:1;padding-top:40px;padding-bottom:44px}
+section.lv h1.lv-h{font-size:clamp(34px,8vw,72px);line-height:1.2;font-weight:900;margin:0;color:#F2EFE6!important;max-width:9em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.pk-say{font-size:18px;line-height:1.75;margin:0 0 16px}
+.pk-say b{background:linear-gradient(transparent 60%,rgba(244,211,94,.55) 60%);padding:0 2px}
+.pk-get{font-size:17px;font-weight:700;line-height:1.7;margin:0 0 10px}
+.rw.pk{grid-template-columns:minmax(0,1fr)}
+.pk>div{max-width:680px}
+.pk-fig{margin:4px 0 22px}
+.pk .pk-h{font-size:clamp(30px,6vw,44px);font-weight:900;line-height:1.1;margin:0 0 16px;color:inherit}
+.pk-h::before,.pk-h::after{content:none!important}
+.pk-words{list-style:none;margin:0;padding:0;font-size:19px;font-weight:800;line-height:2}
+.pk-words li{display:inline-block;margin:0;padding:0;white-space:nowrap}
+.pk-words li::before{content:none}
+.pk-words i{font-style:normal;opacity:.4;margin:0 2px}
+.pk-words .w{position:relative;display:inline-block;white-space:nowrap;padding:0!important;margin:0!important;transition:opacity .3s calc(var(--i) * .12s + .2s)}
+.pk-words li:not(.pk-k) .w::after{content:"";position:absolute;left:-2px;right:-2px;top:54%;height:2.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s calc(var(--i) * .12s)}
+.pk-words .pk-k .w{display:inline-block;margin:0 .3em!important;transition:color .4s 2.1s,scale .4s 2.1s}
+.pk3t.go .pk-words li:not(.pk-k) .w{opacity:.35}
+.pk3t.go .pk-words li:not(.pk-k) .w::after{transform:none}
+.pk3t.go .pk-words .pk-k .w{color:#F4D35E;scale:1.35}
+.pk-ax{max-width:540px!important}
+.pk-ax .e{position:absolute;font-size:12px;font-weight:700;opacity:.6}
+.pk-ax .y1{left:-22px;top:0}
+.pk-ax .y0{left:-22px;bottom:0}
+.pk-ax .x0{left:0;bottom:-22px}
+.pk-ax .x1{right:0;bottom:-22px}
+.pk-ax .lg{position:absolute;right:0;top:-22px;margin:0;font-size:13px;font-weight:700;opacity:.75}
+.pk-ax{position:relative;margin:34px 0 26px;padding:0 0 54px 30px;max-width:620px}
+.pk-ax .plot{position:relative;aspect-ratio:1/.82;border-left:3px solid currentColor;border-bottom:3px solid currentColor;
+  background:repeating-linear-gradient(0deg,transparent 0 calc(25% - 1px),rgba(127,127,127,.18) calc(25% - 1px) 25%),repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),rgba(127,127,127,.18) calc(25% - 1px) 25%)}
+.pk-ax .yl{position:absolute;left:0;top:50%;translate:0 -50%;margin:0;writing-mode:vertical-rl;text-orientation:upright;font-size:14px;font-weight:800;letter-spacing:.2em}
+.pk-ax .xl{position:absolute;left:50%;translate:-50% 0;bottom:0;margin:0;font-size:14px;font-weight:800;white-space:nowrap}
+.pk-ax .zone{position:absolute;right:2%;top:3%;width:50%;height:54%;border:2px dashed #C99A00;border-radius:14px;background:rgba(244,211,94,.14);opacity:0;transition:opacity .6s 1.7s}
+.pk-ax .zone span{position:absolute;left:10px;top:6px;font-size:13px;font-weight:800}
+.pk-ax .pts{list-style:none;margin:0;padding:0}
+.pk-ax .pt{position:absolute;left:calc(var(--x)*100%);bottom:calc(var(--y)*100%);transform:translate(-7px,50%);display:flex;align-items:center;gap:6px;opacity:0;translate:-40px 30px;transition:opacity .45s,translate .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d)*.3s)}
+.pk-ax .pt::before{content:none}
+.pk-ax .dot{width:14px;height:14px;border-radius:50%;background:currentColor;flex:none}
+.pk-ax .nm{font-size:14px;font-weight:700;white-space:nowrap}
+.pk-ax .mine .dot{background:#EDB200;box-shadow:0 0 0 4px rgba(237,178,0,.25)}
+.pk-ax .mine .nm{font-weight:900}
+.pk-ax .rt{flex-direction:row-reverse;transform:translate(calc(-100% + 7px),50%)}
+.pk-ax .fire{font-style:normal;margin-left:2px}
+.pk-ax.go .pt{opacity:1;translate:0 0}
+.pk-ax.go .zone{opacity:1}
+@media (min-width:900px){.pk>div{max-width:none;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:60px;align-items:start}
+.pk>div>*{grid-column:1/-1}
+.pk>div>.pk-ax{grid-column:1;max-width:none!important;width:100%}
+.pk>div>.pk-mine{grid-column:2;align-self:center}
+.pk-words{font-size:21px}}
+@media (prefers-reduced-motion:reduce){.pk *,.pk *::after{transition:none!important}}
+.rw.fd{grid-template-columns:minmax(0,1fr)}
+.fd>div{max-width:760px}
+.fd .fd-h{font-size:clamp(30px,6vw,44px);font-weight:900;letter-spacing:.08em;line-height:1.1;margin:0 0 18px;color:inherit}
+.fd-h::before,.fd-h::after{content:none!important}
+.fd-do{font-size:16px;line-height:1.7;margin:0 0 4px}
+.fd-get{font-size:16px;font-weight:800;line-height:1.7;margin:0}
+@media (min-width:700px){.fd>div{max-width:none}}
+.fd-big{list-style:none;margin:0;padding:0}
+.fd-big li{display:grid;grid-template-columns:clamp(64px,19vw,120px) minmax(0,1fr);gap:0 14px;align-items:start;margin:0;padding:0 0 30px}
+.fd-big li::before{content:none}
+.fd-L{font-size:clamp(72px,22vw,132px);font-weight:900;line-height:.82;color:rgba(242,239,230,.14);transition:color .6s;font-family:inherit}
+.fd-big .fd-tx{padding-top:4px;opacity:0;translate:0 12px;transition:opacity .5s .2s,translate .5s .2s}
+.fd-t2{font-size:21px;font-weight:900;margin:0 0 8px;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
+.fd-t2 small{font-size:13px;font-weight:700;opacity:.5}
+.fd-big li.go .fd-L{color:#F4D35E}
+.fd-big li.go .fd-tx{opacity:1;translate:none}
+@media (min-width:900px){.fd .fd-h{display:none}
+.fd-big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 36px;max-width:none}
+.fd-big li{display:block;padding:0}
+.fd-L{display:block;font-size:clamp(130px,14vw,210px);line-height:.8;margin:0 0 22px;letter-spacing:-.02em}
+.fd-big li:nth-child(2) .fd-tx,.fd-big li:nth-child(2) .fd-L{transition-delay:.25s}
+.fd-big li:nth-child(3) .fd-tx,.fd-big li:nth-child(3) .fd-L{transition-delay:.5s}
+.fd-big li:nth-child(4) .fd-tx,.fd-big li:nth-child(4) .fd-L{transition-delay:.75s}
+.fd-t2{font-size:22px}
+.fd-big .fd-do,.fd-big .fd-get{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.fd *,.fd *::before,.fd-L,.fd-tx{transition:none!important}}
+.rw.wr{grid-template-columns:minmax(0,1fr)}
+.wr .wr-h{font-size:clamp(26px,5.6vw,44px);font-weight:900;line-height:1.2;margin:0 0 16px;color:inherit}
+.wr-h::before,.wr-h::after{content:none!important}
+.wr-toc{list-style:none;margin:0;padding:0;counter-reset:none}
+.wr-toc li{margin:0 0 14px;padding:0;opacity:0;translate:0 10px;transition:opacity .45s calc(var(--n) * .12s),translate .45s calc(var(--n) * .12s)}
+.wr-toc li.go{opacity:1;translate:none}
+.wr-toc .wr-row b{font-size:clamp(22px,5.6vw,30px)!important}
+.wr-toc .wr-n{font-size:17px}
+.wr-toc li::before{content:none}
+.wr-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wr-n{font-size:15px;font-weight:900;color:#F4D35E;width:1.2em;flex:none}
+.wr-row b{font-size:21px;font-weight:900;flex:none}
+.wr-row em{order:5;font-style:normal;font-size:17px;font-weight:800;opacity:0;translate:8px 0;transition:opacity .45s .6s,translate .45s .6s;flex-basis:100%;padding-left:calc(1.2em + 10px)}
+.wr-toc li.go .wr-row em{opacity:1;translate:none}
+@media (min-width:900px){.wr-row em{order:3;flex-basis:auto;padding-left:0;text-align:right}
+.wr-row b{order:1}
+.wr-n{order:0}
+.wr-row b{font-size:24px}
+.wr-toc{max-width:1000px}}
+@media (min-width:900px){.wr>div{max-width:none}}
+@media (prefers-reduced-motion:reduce){.wr *{transition:none!important}}
+.rw.cx{grid-template-columns:minmax(0,1fr)}
+.cx>div{max-width:760px}
+.cx .cx-h{font-size:clamp(26px,5.6vw,44px);font-weight:900;line-height:1.2;margin:0 0 16px;color:inherit}
+.cx-h::before,.cx-h::after{content:none!important}
+.cx-say{font-size:18px;line-height:1.75;margin:0 0 20px}
+.cx-link{font-size:17px;font-weight:800;margin:0}
+.cx-link a{color:inherit}
+.cx-fix{margin:0 0 24px}
+.cx-when{font-size:14px;font-weight:700;opacity:.6;margin:0 0 4px}
+.cx .cx-line{font-size:18px!important;font-weight:800;margin:0 0 6px}
+.cx .cx-swap{position:relative;font-size:clamp(26px,7vw,40px)!important;font-weight:900;line-height:1.3;margin:0;min-height:1.4em}
+.cx-old{position:absolute;left:0;top:0;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent 0 var(--e),#000 var(--e));mask-image:linear-gradient(90deg,transparent 0 var(--e),#000 var(--e));--e:0%}
+.cx-er{position:absolute;top:.1em;left:-10px;width:44px;height:1.1em;border-radius:6px;background:linear-gradient(#C8A57A 0 62%,#5A3B22 62%);box-shadow:0 4px 10px rgba(0,0,0,.35);opacity:0}
+.cx-new{display:inline-block;white-space:nowrap;color:#F4D35E;clip-path:inset(0 100% 0 0)}
+.cx-fix.go .cx-old{animation:cx-wipe 1s .5s ease-in-out forwards}
+.cx-fix.go .cx-er{animation:cx-move 1s .5s ease-in-out forwards}
+.cx-fix.go .cx-new{animation:cx-write 1.2s 1.6s linear forwards}
+@property --e{syntax:'<percentage>';inherits:false;initial-value:0%}
+@keyframes cx-wipe{to{--e:110%}}
+@keyframes cx-move{0%{opacity:1;left:-10px}90%{opacity:1;left:calc(4.2em)}100%{opacity:0;left:calc(4.2em)}}
+@keyframes cx-write{to{clip-path:inset(-10% -10% -10% 0)}}
+@media (prefers-reduced-motion:reduce){.cx-old,.cx-er{display:none}
+.cx-new{clip-path:none!important}}
+@media (prefers-reduced-motion:reduce){.cx *,.cx *::after{transition:none!important;animation:none!important}}
+.rw.fl{grid-template-columns:minmax(0,1fr)}
+.fl>div{max-width:820px}
+.fl .c-fact{--c:#F2EFE6}
+.fl .c-view{--c:#F4D35E}
+.fl .c-stance{--c:#8FB7EA}
+.fl .c-gain{--c:#F3B6C3}
+.fl .fl-h{font-size:clamp(26px,6vw,44px);font-weight:900;line-height:1.25;margin:0 0 24px;color:inherit}
+.fl-h span[class^="c-"]{color:var(--c)!important}
+.fl-dot{opacity:.4}
+.fl ol{list-style:none;margin:0 0 24px;padding:0}
+.fl li{margin:0;padding:0}
+.fl .fl-w{display:block;color:var(--c)!important;font-weight:900}
+.fl .fl-d{font-size:17px!important;line-height:1.75;margin:4px 0 0;opacity:.9}
+.fl .fl-get{font-size:17px!important;font-weight:800;margin:0}
+@media (min-width:900px){.fl>div:has(.fl-big){max-width:1100px}}
+.fl-strata{margin-top:34px}
+.fl-strata li{position:relative;padding:18px 22px 30px;background:color-mix(in srgb,#08120E calc(var(--i)*24%),#34493E);opacity:0;transform:translateY(-8px);transition:opacity .7s calc(var(--i)*.25s),transform .7s calc(var(--i)*.25s)}
+.fl-strata li::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:inherit;-webkit-mask:var(--w) top/100% 100% no-repeat;mask:var(--w) top/100% 100% no-repeat}
+.fl-strata li::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.4px),radial-gradient(rgba(0,0,0,.18) 1px,transparent 1.4px);background-size:13px 11px,17px 15px;background-position:0 0,6px 5px}
+.fl-strata li:nth-child(1){--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0%2C12 C40%2C4 80%2C4 120%2C10 S200%2C18 250%2C9 S340%2C2 400%2C10 V20 H0 Z'/%3E%3C/svg%3E")}
+.fl-strata li:nth-child(2){--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0%2C8 C50%2C16 90%2C14 140%2C7 S230%2C3 280%2C11 S360%2C16 400%2C6 V20 H0 Z'/%3E%3C/svg%3E")}
+.fl-strata li:nth-child(3){--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0%2C10 C30%2C4 70%2C6 110%2C12 S190%2C16 240%2C8 S330%2C4 400%2C12 V20 H0 Z'/%3E%3C/svg%3E")}
+.fl-strata li:nth-child(4){--w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0%2C12 C40%2C4 80%2C4 120%2C10 S200%2C18 250%2C9 S340%2C2 400%2C10 V20 H0 Z'/%3E%3C/svg%3E")}
+.fl-strata li>*{position:relative;z-index:1}
+.fl-strata li.go{opacity:1;transform:none}
+.fl-strata .fl-w{font-size:24px;margin-bottom:2px}
+.fl-strata li:last-child{padding-bottom:34px}
+@media (max-width:699px){.fl-strata{margin-left:-20px;margin-right:-20px}}
+@media (min-width:700px){.fl-strata li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:22px;align-items:baseline;padding:22px 28px 34px}
+.fl-strata .fl-w{font-size:30px}
+.fl-strata .fl-d{margin:0}}
+@media (prefers-reduced-motion:reduce){.fl li,.fl .fl-w{transition:none!important;opacity:1!important;transform:none!important}}
+.ab .pk-h,.ab .fd-h,.ab .wr-h,.ab .cx-h,.ab .fl-h{font-size:clamp(28px,6vw,44px)!important}.ab .fl-h{font-size:clamp(24px,6vw,44px)!important}
 </style>
 <link rel="canonical" href="https://blackliboard.com/method.html">
 <!-- SITE-HEAD:START -->
@@ -54,7 +183,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="跟著我一起看事情｜BlackLi Board">
-<meta property="og:description" content="你相信的事，有多少是事實？滑到的新聞、群組轉傳、朋友說的話，常常混著看法、立場和利益。看我怎麼分開來看，也換你試試。">
+<meta property="og:description" content="我怎麼挑新聞、怎麼查證、怎麼寫，寫錯了怎麼改。跟著我一起看事情。">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <script>(function(){var t="dark";try{t=localStorage.getItem("bb-theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t})();</script>
 <meta name="theme-color" content="#1A2C23">
@@ -74,80 +203,23 @@
 <!-- SITE-NAV:START -->
 <div class="sb" role="navigation" aria-label="網站頁首"><div class="sb-in"><a class="sb-logo" href="index.html" aria-label="BlackLi Board 首頁"><img src="assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html" aria-current="page">關於</a></nav><a class="sb-my" href="saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="index.html">首頁<small>拆解・試誇賣・留給自己幾分鐘</small></a><a href="news.html">新聞<small>財經・國際・盤後・盤前・試誇賣</small></a><a href="weekly.html">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="about.html" aria-current="page">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
 <!-- SITE-NAV:END -->
-<section class="chalkboard cb" role="region" aria-label="跟著我一起看事情"><div class="w ph">
-  <h1>你相信的事，<em>有多少是事實？</em></h1>
-  <p>滑到的新聞、群組轉來的消息、朋友隨口說的一句話，裡面常常混著看法、立場和利益，只是聽起來都像事實。</p>
-</div>
-<div class="cb-ledge" aria-hidden="true"><div class="w"><span class="sp"></span><span class="cb-stick"></span><span class="cb-stick y"></span><span class="cb-stick"></span></div></div>
-</section>
+<section class="lv" id="top-view" role="region" aria-label="跟著我一起看事情"><video class="lv-v" src="assets/method-mountain.mp4" poster="assets/method-mountain.jpg" muted playsinline loop preload="auto" aria-hidden="true"></video><div class="w lv-w"><h1 class="lv-h">跟著我一起看事情</h1></div></section>
 <main><div class="w sec ab">
-<section class="rw" id="ills">
-  <h2>四個常見的毛病</h2>
-  <div>
-    <div class="ill"><h3>熱門的，不一定重要</h3><p>演算法推給你的，是會讓人停下來看的，不一定是會影響你的。</p><p class="fix">我用影響多大、會持續多久來挑新聞，不看點閱。每個人打開看到的都一樣。</p></div>
-    <div class="ill"><h3>看法被說成事實</h3><p>「專家表示，房價明年會跌」，聽起來像事實，其實是一個人的預測。</p><p class="fix">事實、觀點、立場、利益分開寫，預測會寫明是誰的判斷。</p></div>
-    <div class="ill"><h3>同一件事，各家講得不一樣</h3><p>上海台辦官員來台被擋，聯合報寫「封殺」，自由時報寫國台辦「崩潰」，新華社完全沒提。</p><p class="fix">每篇拆解都有「各方怎麼報」，把不同媒體的標題擺在一起給你看。</p></div>
-    <div class="ill"><h3>不知道說話的人背後是誰</h3><p>同一家老闆的媒體，講法常常一樣。</p><p class="fix">引用媒體時，我會寫出它背後的國家、政黨或老闆，例如半島電視台是卡達政府出資。</p></div>
-  </div>
-</section>
-<section class="rw" id="read">
-  <h2>一篇拆解長這樣</h2>
-  <div>
-    <ol class="anat">
-      <li class="a-tl"><b>一句話看懂</b><span>最上面先講結論，再用三行告訴你發生什麼、為什麼重要、屬於哪個大趨勢。只有一分鐘的話，讀到這裡就夠了；懶得看，也可以按「聽文章」。</span></li>
-      <li><b class="a-4"><i class="layer fact">事實</i><i class="layer view">觀點</i><i class="layer stance">立場</i><i class="layer interest">利益</i></b><span>接著把這四種拆開。你會看到哪句是查得到的，哪句只是某個人的解讀。</span></li>
-      <li><b>各方怎麼報</b><span>我會找三、四家不同立場的媒體，看他們標題怎麼下、用了什麼詞。</span></li>
-      <li><b>還不知道的事</b><span>還沒證實、還在吵的，我會直接寫出來，不假裝知道。</span></li>
-      <li class="a-box"><b>跟你有什麼關係</b><span>最後拉回你身上，講這件事會不會影響你的錢、工作或生活，接下來可能怎麼走。</span></li>
-      <li><b>資料來源</b><span>文末附上至少四個來源的連結，想核對可以自己點。</span></li>
-    </ol>
-  </div>
-</section>
-<section class="rw" id="trust">
-  <h2>怎麼知道我沒寫錯？</h2>
-  <div>
-    <p>每篇最後都附原始連結，你可以自己點進去對。</p>
-    <p>發布前，每個數字、每句引言，我都會回頭對一次原文：對不上的改掉，找不到原文的，改寫成「據某某說法」。</p>
-    <p>還是會有寫錯的時候。每天寫新文章前，我會先回頭查前一天的文章，寫錯就在原文補上更正。全部列在<a href="corrections.html">更正紀錄</a>，到現在一共 <b><!-- FIXN -->3<!-- /FIXN --></b> 則。</p>
-  </div>
-</section>
-<section class="rw" id="example">
-  <h2>換你試試</h2>
-  <div>
-    <div class="l4">
-      <div><span class="layer fact">事實</span><p>有沒有證據？</p></div>
-      <div><span class="layer view">觀點</span><p>這是誰的解讀？</p></div>
-      <div><span class="layer stance">立場</span><p>說話的人站在哪一邊？</p></div>
-      <div><span class="layer interest">利益</span><p>誰會得到好處？</p></div>
-    </div>
-    <p>下面四句來自同一則（虛構的）漲價新聞，每一句是哪一種？</p>
-    <ol class="qz" id="qz">
-      <li data-a="事實" data-why="可以查證，換誰來說都一樣。"><p class="s">某品牌中杯美式，下週起調漲 5 元。</p></li>
-      <li data-a="觀點" data-why="「不得不」是對漲價的解讀，也有人認為咖啡豆只占成本一小部分。"><p class="s">原料大漲，業者不得不漲價。</p></li>
-      <li data-a="立場" data-why="這句說的是各方想要什麼結果：業者要漲，消費者團體要它緩一緩。"><p class="s">業者希望消費者體諒，消費者團體要求暫緩調漲。</p></li>
-      <li data-a="利益" data-why="這句說的是漲價成真後，誰得到、誰失去。"><p class="s">漲價後，業者每杯多收 5 元，每天買一杯的人一個月多付約 150 元。</p></li>
-    </ol>
-    <p class="qz-score" id="qz-score" aria-live="polite"></p>
-  </div>
-</section>
+<section class="rw pk" id="pk"><div><h2 class="pk-h">新聞價值</h2><p class="pk-say">記者挑新聞，常看這十五件事：</p><figure class="pk-fig pk-io pk3t"><ul class="pk-words" aria-label="十五個新聞價值"><li class="" style="--i:0"><span class="w">獨家</span><i aria-hidden=true>・</i></li><li class="" style="--i:1"><span class="w">壞消息</span><i aria-hidden=true>・</i></li><li class="" style="--i:2"><span class="w">衝突</span><i aria-hidden=true>・</i></li><li class="" style="--i:3"><span class="w">意外</span><i aria-hidden=true>・</i></li><li class="" style="--i:4"><span class="w">有畫面</span><i aria-hidden=true>・</i></li><li class="" style="--i:5"><span class="w">好分享</span><i aria-hidden=true>・</i></li><li class="" style="--i:6"><span class="w">娛樂</span><i aria-hidden=true>・</i></li><li class="" style="--i:7"><span class="w">戲劇性</span><i aria-hidden=true>・</i></li><li class="" style="--i:8"><span class="w">後續</span><i aria-hidden=true>・</i></li><li class="" style="--i:9"><span class="w">權貴</span><i aria-hidden=true>・</i></li><li class="" style="--i:10"><span class="w">親近</span><i aria-hidden=true>・</i></li><li class="pk-k" style="--i:11"><span class="w">規模</span><i aria-hidden=true>・</i></li><li class="" style="--i:12"><span class="w">名人</span><i aria-hidden=true>・</i></li><li class="" style="--i:13"><span class="w">好消息</span><i aria-hidden=true>・</i></li><li class="" style="--i:14"><span class="w">媒體自己的立場</span></li></ul></figure><figure class="pk-ax pk-io" aria-label="熱門的八卦、爆紅影片、口水戰都在左下；颱風停班停課規模大但只有幾天，在左上；利率、基本工資調整在右上，是我會寫的。"><div class="plot"><div class="zone"><span>我寫這一區</span></div><ul class="pts"><li class="pt hot" style="--x:0.08;--y:0.1;--d:0"><span class="dot" aria-hidden="true"></span><span class="nm">名人八卦<i class="fire" aria-hidden="true">🔥</i></span></li><li class="pt hot" style="--x:0.3;--y:0.22;--d:1"><span class="dot" aria-hidden="true"></span><span class="nm">爆紅影片<i class="fire" aria-hidden="true">🔥</i></span></li><li class="pt hot" style="--x:0.14;--y:0.4;--d:2"><span class="dot" aria-hidden="true"></span><span class="nm">政治口水戰<i class="fire" aria-hidden="true">🔥</i></span></li><li class="pt" style="--x:0.04;--y:0.86;--d:3"><span class="dot" aria-hidden="true"></span><span class="nm">颱風停班停課</span></li><li class="pt mine" style="--x:0.66;--y:0.76;--d:4"><span class="dot" aria-hidden="true"></span><span class="nm">利率調整</span></li><li class="pt mine rt" style="--x:0.9;--y:0.58;--d:5"><span class="dot" aria-hidden="true"></span><span class="nm">基本工資調整</span></li></ul><span class="e y1">大</span><span class="e y0">小</span><span class="e x0">幾天</span><span class="e x1">好幾年</span></div><p class="yl">規模</p><p class="xl">會持續多久</p><p class="lg">🔥 點閱很高</p></figure><div class="pk-mine"><p class="pk-say">我只看<b>規模</b>：牽涉多少人、影響有多大。以及加上我在意的一條：<b>會持續多久</b>。</p><p class="pk-get">→ 你看到的是會影響你的事，每個人打開看到的頭條都一樣。</p></div></div></section>
+<section class="rw fd" id="fd"><div><h2 class="fd-h" lang="en">SIFT</h2><ol class="fd-big"><li class="fd-io"><span class="fd-L" aria-hidden="true">S</span><div class="fd-tx"><h3 class="fd-t2">先停一下<small lang="en">Stop</small></h3><p class="fd-do">看到新聞，我先問自己：我真的看懂了嗎？這個消息是從哪裡來的？弄清楚了，才開始查。</p><p class="fd-get">→ 不會一看到就跟著起鬨。</p></div></li><li class="fd-io"><span class="fd-L" aria-hidden="true">I</span><div class="fd-tx"><h3 class="fd-t2">查來源<small lang="en">Investigate the source</small></h3><p class="fd-do">引用媒體時，我會寫出它背後的國家、政黨或老闆。</p><p class="fd-get">→ 你知道說話的人站在哪裡。</p></div></li><li class="fd-io"><span class="fd-L" aria-hidden="true">F</span><div class="fd-tx"><h3 class="fd-t2">找更多報導<small lang="en">Find better coverage</small></h3><p class="fd-do">每篇至少四個來源，包括不同國家、不同立場的媒體。</p><p class="fd-get">→ 你不用自己翻好幾家。</p></div></li><li class="fd-io"><span class="fd-L" aria-hidden="true">T</span><div class="fd-tx"><h3 class="fd-t2">追回原文<small lang="en">Trace claims</small></h3><p class="fd-do">每個數字、每句引言，我都回頭對原文；找不到原文的，寫成「據某某說法」。</p><p class="fd-get">→ 你看到的數字，是對過的。</p></div></li></ol></div></section>
+<section class="rw wr" id="wr"><div><h2 class="wr-h">文章架構</h2><ol class="wr-toc"><li class="wr-io" style="--n:0"><div class="wr-row"><span class="wr-n">1</span><b>一句話看懂</b></div></li><li class="wr-io" style="--n:1"><div class="wr-row"><span class="wr-n">2</span><b><span style="color:#F2EFE6">事實</span>・<span style="color:#F4D35E">觀點</span>・<span style="color:#8FB7EA">立場</span>・<span style="color:#F3B6C3">利益</span></b></div></li><li class="wr-io" style="--n:2"><div class="wr-row"><span class="wr-n">3</span><b>各方怎麼報</b></div></li><li class="wr-io" style="--n:3"><div class="wr-row"><span class="wr-n">4</span><b>還不知道的事</b></div></li><li class="wr-io" style="--n:4"><div class="wr-row"><span class="wr-n">5</span><b>跟你有什麼關係</b></div></li><li class="wr-io" style="--n:5"><div class="wr-row"><span class="wr-n">6</span><b>資料來源</b></div></li></ol></div></section>
+<section class="rw cx" id="cx"><div><h2 class="cx-h">更正</h2><div class="cx-r"><p class="cx-say">每天寫新文章前，我先回頭查前一天的。寫錯，就在原文改掉。</p><figure class="cx-fix cx-io"><p class="cx-when">例如，以色列組閣那篇：</p><p class="cx-line">國會外集會的人數</p><p class="cx-swap"><span class="cx-old">數百人</span><span class="cx-er" aria-hidden="true"></span><span class="cx-new">約 2,000 至 3,000 人</span></p></figure><p class="cx-link"><a href="corrections.html">更正紀錄</a>，到現在 <b><!-- FIXN -->3<!-- /FIXN --></b> 則 →</p></div></div></section>
+
+<section class="rw fl" id="fl"><div><h2 class="fl-h"><span class="c-fact">事實</span><span class="fl-dot">・</span><span class="c-view">觀點</span><span class="fl-dot">・</span><span class="c-stance">立場</span><span class="fl-dot">・</span><span class="c-gain">利益</span></h2><ol class="fl-strata"><li class="c-fact fl-io" style="--i:0"><b class="fl-w">事實</b><p class="fl-d">發生過、可以查證的事。不管誰來說，內容都一樣，能爭的只有它重不重要。</p></li><li class="c-view fl-io" style="--i:1"><b class="fl-w">觀點</b><p class="fl-d">對事實的解讀和判斷。同一個事實可以有好幾種觀點，觀點沒有對錯，只有理由站不站得住。</p></li><li class="c-stance fl-io" style="--i:2"><b class="fl-w">立場</b><p class="fl-d">說話的人希望事情往哪個方向走。立場會決定他挑哪些事實來講、略過哪些不講。</p></li><li class="c-gain fl-io" style="--i:3"><b class="fl-w">利益</b><p class="fl-d">事情往那個方向走，誰得到、誰失去。立場常常是從利益來的，但嘴上說的立場，不一定就是他真正的利益。</p></li></ol><p class="fl-get">→ 我把這四層分開寫，你看完不只知道發生了什麼，也知道每個人為什麼這樣說。</p></div></section>
 </div></main>
+<script>(function(){var v=document.querySelector(".lv-v");if(!v)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("loop");return;}var p=v.play();if(p&&p.catch)p.catch(function(){});if("IntersectionObserver" in window)new IntersectionObserver(function(e){e[0].isIntersecting?v.play().catch(function(){}):v.pause();}).observe(v);})();</script>
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const L = ['事實', '觀點', '立場', '利益'], qs = [...document.querySelectorAll('#qz li')], score = document.getElementById('qz-score');
-  let right = 0, done = 0;
-  qs.forEach(li => {
-    const op = document.createElement('div'); op.className = 'op';
-    op.innerHTML = L.map(l => `<button type="button">${l}</button>`).join('');
-    li.appendChild(op);
-    op.addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b || li.dataset.done) return;
-      li.dataset.done = 1; done++; const hit = b.textContent === li.dataset.a; if (hit) right++;
-      op.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.textContent === li.dataset.a) x.classList.add('ok'); else if (x === b) x.classList.add('no'); });
-      const p = document.createElement('p'); p.className = 'why'; p.innerHTML = `<b>${hit ? '對' : '是' + li.dataset.a}</b>：${li.dataset.why}`; li.appendChild(p);
-      if (done === qs.length) score.textContent = right === qs.length ? '4 題全對。之後看新聞，也可以這樣問自己。' : `答對 ${right} 題。分不清很正常，這就是這個網站每天在做的事。`;
-    });
-  });
-});
+(() => { const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [['.pk-io', .5], ['.fd-io', .45], ['.wr-io', .5], ['.cx-io', .6], ['.fl-io', .4]].forEach(([s, t]) => {
+    const els = document.querySelectorAll(s); if (!els.length) return;
+    if (rm || !('IntersectionObserver' in window)) return els.forEach(e => e.classList.add('go'));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); io.unobserve(e.target); } }), {threshold: t});
+    els.forEach(e => io.observe(e)); }); })();
 </script>
 <!-- SITE-FOOT:START -->
 <div class="sf" role="contentinfo"><div class="sf-in sf-v2"><div class="sf-brand"><img src="assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="index.html">首頁</a><a href="news.html">新聞</a><a href="weekly.html">專欄</a><a href="tools.html">工具</a><a href="about.html">關於</a><a href="saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
