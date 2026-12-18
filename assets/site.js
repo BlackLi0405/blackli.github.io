@@ -654,8 +654,11 @@
       if (Math.abs(dx) < 80 || Math.abs(dx) < Math.abs(dy) * 2 || Date.now() - st > 700 || (getSelection() + '').length) return;
       const to = at + (dx < 0 ? 1 : -1); if (to < 0 || to >= PAGES.length) return;
       // 選單的黃線先跟著移到要去的那一頁，再換頁
-      document.querySelectorAll('.sb-links a').forEach(a => a.getAttribute('href').split('/').pop() === PAGES[to] ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-      const go = () => { location.href = document.querySelector(`.sb-links a[href$="${PAGES[to]}"]`)?.href || PAGES[to]; };
+      // 12/18：首頁連結改成 ./ 或 ../（不寫 index.html），用連結的檔名比對時把空的當成首頁
+      const file = a => new URL(a.href).pathname.split('/').pop() || 'index.html';
+      const links = [...document.querySelectorAll('.sb-links a')];
+      links.forEach(a => file(a) === PAGES[to] ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+      const go = () => { location.href = links.find(a => file(a) === PAGES[to])?.href || PAGES[to]; };
       if (still()) return go();
       document.body.classList.add(dx < 0 ? 'bb-go-l' : 'bb-go-r'); setTimeout(go, 160);
     }, {passive: true});
