@@ -158,14 +158,12 @@
     const seen = store.get('seen', []), fv = store.get('factsVisit', '');
     const n = store.get('boardLatest', []).filter(x => followed(x.c) && (x.c === 'facts' ? x.d > fv : !seen.includes(x.u))).length;
     document.querySelectorAll('.sb-my i').forEach(i => { i.textContent = n; i.hidden = !n; });
-    document.querySelectorAll('.sb-my').forEach(e => e.classList.toggle('bb-new', !!store.get('boardNew', false)));
   };
   // 收藏、追蹤、釘選之後：「我的黑板」正下方滑出一條小黑板（圖示＋分類＋標題），靠右對齊；
   // 停一下，往右收成只剩圖示，再往上收進「我的黑板」。不管小條多長，收起來的位置都一樣。
-  // 減少動態：小條出現約 2 秒後消失，不飛；收進去時才亮小黃點
+  // 減少動態：小條出現約 2 秒後消失，不飛（不留黃點：收藏是自己存的，右上角只用數字提醒追蹤專欄的新文章）
   let toastT = 0, flyA = null;
   const bbFly = (from, info = {}) => {
-    store.set('boardNew', true);
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, icon = ICON[info.i] || ICON.saved;
     const svg = from && from.querySelector('svg');
     if (svg && !calm) svg.animate([{transform: 'scale(.75)'}, {transform: 'scale(1.15)'}, {transform: 'scale(1)'}], {duration: 240, easing: 'ease-out'});
@@ -205,7 +203,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     paintMine();
     const here = location.pathname.split('/').pop() || 'index.html';
-    if (here === 'saved.html') { store.set('boardNew', false); paintMine(); }
     if (here === 'facts.html') { store.set('factsVisit', new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10)); paintMine(); }
     // 工具頁：標題下面放「釘到我的黑板」
     const tool = TOOLS.find(t => t[0] === here), h1 = document.querySelector('main h1, .chalkboard h1, h1');

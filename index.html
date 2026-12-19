@@ -273,15 +273,15 @@
 :root{--z4:#DCE5DF}
 :root:not([data-theme="light"]){--z4:#101E17}
 .hub main{padding-bottom:0}
-.hub main>section.sec{margin:0}
+.hub main section.sec{margin:0}
 .duo{grid-template-columns:minmax(0,1fr)}
 /* 區跟區之間拉開，同一區裡排緊 */
 .hub main>section#quiz{padding-top:28px!important}
-.hub main>section.sec:has(.duo){padding-top:clamp(80px,10vw,120px);padding-bottom:clamp(36px,5vw,56px)}
+.hub main section.sec:has(.duo){padding-top:clamp(80px,10vw,120px);padding-bottom:clamp(36px,5vw,56px)}
 /* 只換一次色：有空再看 */
-.hub main>section.z4{background:var(--z4)}
-.hub main>section.zfact{padding-top:clamp(48px,7vw,72px)}
-.hub main>section.zfact+section.z4{padding-top:36px}
+.hub main section.z4{background:var(--z4)}
+.hub main section.zfact{padding-top:clamp(48px,7vw,72px)}
+.hub main>.zread+section.z4{padding-top:36px}
 .hub main>section.z4:last-child{padding-bottom:clamp(48px,7vw,88px)}
 /* 越往下字越小、排越密 */
 .z4 .sh h2{font-size:calc(1em*1.05)!important}
@@ -289,12 +289,24 @@
 .z4 .lite li a,.z4 .lst a{padding-top:9px!important;padding-bottom:9px!important}
 .z4 .ask-q{font-size:1em!important}
 .z4 .lite span,.z4 .lst span{font-size:.8em}
-@media (min-width:1024px){.zfact #fq-home{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}.zfact #fq-home li:nth-child(n+4){display:none}}
+/* 電腦版（12/20）：冷知識放到閱讀更多右邊，同一區、五題全上；手機版維持在下方暗色區 */
+@media (min-width:1024px){
+  .hub .zread{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:56px;max-width:1240px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+  .hub .zread>section{background:none!important;padding-top:clamp(80px,10vw,120px)!important;padding-bottom:clamp(36px,5vw,56px)!important}
+  .hub .zread>section>.w{max-width:none;padding:0}
+  .hub .zread+section.z4{padding-top:clamp(48px,7vw,72px)!important}
+  .hub .zread .zfact .sh h2{font-size:21px!important}
+  .hub .zread #fq-home li{display:block!important}
+  /* 冷知識做成一塊小黑板：底色亮一點、題目之間用粉筆虛線 */
+  .hub .zread .zfact>.w>div{background:var(--panel);border-radius:16px;padding:14px 26px 8px}
+  .hub .zread .zfact .sh{border-top:0!important;background:none!important;animation:none!important;padding-top:0}
+  .hub .zread #fq-home li a{padding:16px 0!important;border-top:1.5px dashed color-mix(in srgb,var(--ink) 22%,transparent)!important}
+  .hub .zread #fq-home li:first-child a{border-top:0!important;padding-top:4px!important}
+}
 .hub .sf{background:var(--z4);margin-top:0!important}
 .hub main{margin-bottom:0!important}
 .hub .sf .sf-bottom{border-top-color:var(--line)}
-@media (min-width:1024px){#deep-sec{max-width:760px}}
-.hub .zfact .sh{border-top:0!important;background:none!important;padding-top:0}
+@media (max-width:1023px){.hub .zfact .sh{border-top:0!important;background:none!important;padding-top:0}}
 /* 清單標題是區塊元素，背景底線會拉滿整格、只畫在最後一行；改成跟著字走的底線 */
 .rows b.u,.lite b.u,.lst b.u{background:none!important;text-decoration-line:underline;text-decoration-thickness:2px;text-decoration-color:transparent;text-underline-offset:5px;transition:text-decoration-color .25s ease-out}
 .rows a:hover b.u,.lite a:hover b.u,.lst a:hover b.u,.rows a:focus-visible b.u,.lite a:focus-visible b.u,.lst a:focus-visible b.u,.rows a:active b.u,.lite a:active b.u,.lst a:active b.u{text-decoration-color:var(--hl)}
@@ -323,6 +335,7 @@
 
 <section class="sec" id="quiz" style="padding-top:40px"><div class="w"><div class="qz" id="qz-home"><div class="bb-sk" role="status" aria-label="載入中"><span></span><span></span><span></span></div></div></div></section>
 
+<div class="zread">
 <section class="sec"><div class="w duo">
   <div id="deep-sec" hidden>
     <div class="sh"><h2>閱讀更多</h2><a href="weekly.html">全部專欄</a></div>
@@ -339,6 +352,7 @@
     </ul>
   </div>
 </div></section>
+</div>
 
 <section class="sec z4"><div class="w duo2">
   <div>
@@ -1692,7 +1706,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 冷知識：電腦版放滿這週 5 則（跟左邊「閱讀更多」差不多高，12/12 站長選甲）；手機只顯示前 3 則
   fetch('data/facts.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
     const w = d.weeks && d.weeks[0]; if (!w || old(w.date.replace(/-/g, '.'))) return;
-    document.getElementById('fq-home').innerHTML = w.items.slice(0, 5).map((it, i) => `<li><a href="facts.html#f${i + 1}"><b class="u">${esc(it.q)}</b><span>${esc(it.tag)}</span></a></li>`).join('');
+    document.getElementById('fq-home').innerHTML = w.items.slice(0, 5).map((it, i) => `<li><a href="facts.html#f${i + 1}"><b class="u">${esc(it.q)}</b></a></li>`).join('');
   }).catch(() => {});
   // 問問自己：直接在首頁寫，跟「留給自己幾分鐘」頁同一本小本本
   if (window.BB) {
