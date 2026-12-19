@@ -1,6 +1,178 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-19",
  "weeks": [
+  {
+   "date": "2026-12-19",
+   "title": "這週新聞裡的 5 個冷知識",
+   "think": "如果你的房貸或信貸利率也加半碼，你知道每個月要多繳多少嗎？拿出最近一張繳款單算算看。",
+   "items": [
+    {
+     "tag": "貿易",
+     "q": "美國的出口管制「實體清單」，一開始有幾筆？",
+     "a": "只有 1 筆。1997 年 2 月上路時，名單上只有以色列一所大學，管的是高效能電腦。",
+     "body": "美國商務部 12 月 18 日把 47 個實體列入「實體清單」，台灣名下占 12 筆。這份名單 1997 年 2 月 3 日生效時只有 1 筆：以色列本古里安大學，出口特定等級的電腦給它要先申請許可。之後名單越來越長，2019 年 5 月華為和 68 家海外關係企業也一起被列入。",
+     "viz": {
+      "type": "timeline",
+      "points": [
+       {
+        "y": "1997.02",
+        "t": "名單上路，只有以色列一所大學 1 筆"
+       },
+       {
+        "y": "2019.05",
+        "t": "華為與 68 家海外關係企業被列入"
+       },
+       {
+        "y": "2026.12",
+        "t": "一次新增 47 筆，台灣名下占 12 筆",
+        "hl": true
+       }
+      ]
+     },
+     "src": [
+      {
+       "t": "美國聯邦公報：Entity List（1997 年 2 月 3 日）",
+       "u": "https://www.govinfo.gov/content/pkg/FR-1997-02-03/pdf/97-2503.pdf"
+      },
+      {
+       "t": "美國聯邦公報：Addition of Entities to the Entity List（2019 年華為）",
+       "u": "https://www.govinfo.gov/content/pkg/FR-2019-05-21/pdf/2019-10616.pdf"
+      },
+      {
+       "t": "美國聯邦公報：2026 年 12 月新增 47 個實體",
+       "u": "https://public-inspection.federalregister.gov/2026-26009.pdf"
+      }
+     ]
+    },
+    {
+     "tag": "能源",
+     "q": "天然氣為什麼要變成液體才裝船？",
+     "a": "冷到約零下 162°C 變成液體後，體積只剩氣體時的約六百分之一，一艘船才裝得下夠多。",
+     "body": "卡達一艘液化天然氣船這週在荷莫茲海峽遇襲，是幾週內第 3 起卡達運氣船事件。天然氣要越洋運送，得先冷卻到約華氏零下 260 度（約攝氏零下 162 度）變成液體，也就是 LNG。美國能源部說明，液態天然氣的體積比氣態小約 600 倍，運得多、存得下，代價是全程都要保冷。",
+     "viz": {
+      "type": "bars",
+      "unit": "份體積",
+      "items": [
+       {
+        "l": "氣態天然氣",
+        "v": 600
+       },
+       {
+        "l": "液化後（LNG）",
+        "v": 1,
+        "hl": true
+       }
+      ],
+      "note": "同樣多的天然氣，冷到約零下 162°C 變成液體後的體積比"
+     },
+     "src": [
+      {
+       "t": "美國能源部：Liquefied Natural Gas (LNG)",
+       "u": "https://www.energy.gov/fecm/liquefied-natural-gas-lng"
+      },
+      {
+       "t": "半島電視台：Qatar LNG gas carrier hit by unidentified object in Strait of Hormuz",
+       "u": "https://www.aljazeera.com/news/2026/12/15/qatar-lng-gas-carrier-hit-by-unidentified-object-in-strait-of-hormuz"
+      }
+     ]
+    },
+    {
+     "tag": "科技",
+     "q": "歐盟罰 TikTok 用的「DSA」是什麼？",
+     "a": "Digital Services Act，數位服務法。2024 年起管所有線上平台，罰款最高達全球年營業額 6%。",
+     "body": "歐盟這週以「成癮設計」對 TikTok 開罰 19.1 億歐元，依據的就是 DSA《數位服務法》。它 2024 年 2 月 17 日起適用所有線上平台，在歐盟每月使用者超過 4,500 萬人的「超大型平台」責任最重。罰款上限是平台全球年營業額的 6%，這次是 DSA 上路以來最大的一張罰單。",
+     "viz": {
+      "type": "acronym",
+      "parts": [
+       [
+        "D",
+        "igital "
+       ],
+       [
+        "S",
+        "ervices "
+       ],
+       [
+        "A",
+        "ct"
+       ]
+      ],
+      "zh": "數位服務法",
+      "note": "2024 年 2 月 17 日起適用所有線上平台，罰款上限為全球年營業額 6%"
+     },
+     "src": [
+      {
+       "t": "歐盟執委會：The Digital Services Act package",
+       "u": "https://digital-strategy.ec.europa.eu/en/policies/digital-services-act-package"
+      },
+      {
+       "t": "歐盟執委會：DSA enforcement",
+       "u": "https://digital-strategy.ec.europa.eu/en/policies/dsa-enforcement"
+      },
+      {
+       "t": "半島電視台：EU announces record $2bn fine against TikTok for addictive design",
+       "u": "https://www.aljazeera.com/news/2026/12/17/eu-announces-record-2bn-fine-against-tiktok-for-addictive-design"
+      }
+     ]
+    },
+    {
+     "tag": "股市",
+     "q": "美股結算在週五，台指期為什麼在週三？",
+     "a": "兩邊規則不同：美股月選擇權在每月第三個星期五到期，台指期最後交易日是交割月份的第三個星期三。",
+     "body": "12 月 18 日週五是美股季度選擇權結算日，因為美國的月選擇權固定在每月第三個星期五到期。台灣期交所的台股期貨則把最後交易日訂在交割月份第三個星期三，結算價取當天現貨收盤前 30 分鐘指數的平均，所以 12 月合約在 16 日就結算了。",
+     "viz": {
+      "type": "versus",
+      "left": {
+       "h": "美股",
+       "p": "月選擇權在每月第三個星期五到期"
+      },
+      "right": {
+       "h": "台指期",
+       "p": "交割月份第三個星期三最後交易",
+       "hl": true
+      },
+      "note": "2026 年 12 月：台指期 16 日結算，美股選擇權 18 日結算"
+     },
+     "src": [
+      {
+       "t": "美國金融業監管局 FINRA：Options",
+       "u": "https://www.finra.org/investors/learn-to-invest/types-investments/options"
+      },
+      {
+       "t": "臺灣期貨交易所：臺股期貨契約規格",
+       "u": "https://www.taifex.com.tw/cht/2/tX"
+      }
+     ]
+    },
+    {
+     "tag": "利率",
+     "q": "央行升息「半碼」，到底是升多少？",
+     "a": "0.125 個百分點，一碼的一半。重貼現率從 2% 變 2.125%，是 2024 年 3 月以來第一次調整。",
+     "body": "央行 12 月 17 日宣布升息半碼，重貼現率從 2% 調到 2.125%。新聞說的「一碼」是 0.25 個百分點，半碼就是 0.125 個百分點。上一次調息是 2024 年 3 月，也是升半碼，從 1.875% 到 2%。換算一下：1,000 萬元房貸若利率也加半碼，一年利息約多 1.25 萬元。",
+     "viz": {
+      "type": "gauge",
+      "min": 1.75,
+      "max": 2.25,
+      "base": 2,
+      "baseLabel": "2024 年 3 月以來 2%",
+      "value": 2.125,
+      "valueLabel": "這週",
+      "lo": "利率較低",
+      "hi": "利率較高"
+     },
+     "src": [
+      {
+       "t": "中央銀行：理監事聯席會議決議（2026 年 12 月 17 日）",
+       "u": "https://www.cbc.gov.tw/tw/cp-302-197347-b0c83-1.html"
+      },
+      {
+       "t": "中央社：央行意外升息半碼　台灣為何不跟隨全球降息趨勢？QA一次看",
+       "u": "https://www.cna.com.tw/news/afe/202403210435.aspx"
+      }
+     ]
+    }
+   ]
+  },
   {
    "date": "2026-12-12",
    "title": "這週新聞裡的 5 個冷知識",
