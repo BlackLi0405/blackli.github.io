@@ -268,6 +268,37 @@
 <script data-goatcounter="https://blackliboard.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BlackLi Board","alternateName":["BlackLi","BlackLiBoard","Black Li Board","blackliboard.com"],"url":"https://blackliboard.com/"}</script>
 <!-- SITE-HEAD:END -->
+<style>
+/* 首頁分區（12/19）：靠間距分區，只在「有空再看」換一次暗色 */
+:root{--z4:#DCE5DF}
+:root:not([data-theme="light"]){--z4:#101E17}
+.hub main{padding-bottom:0}
+.hub main>section.sec{margin:0}
+.duo{grid-template-columns:minmax(0,1fr)}
+/* 區跟區之間拉開，同一區裡排緊 */
+.hub main>section#quiz{padding-top:28px!important}
+.hub main>section.sec:has(.duo){padding-top:clamp(80px,10vw,120px);padding-bottom:clamp(36px,5vw,56px)}
+/* 只換一次色：有空再看 */
+.hub main>section.z4{background:var(--z4)}
+.hub main>section.zfact{padding-top:clamp(48px,7vw,72px)}
+.hub main>section.zfact+section.z4{padding-top:36px}
+.hub main>section.z4:last-child{padding-bottom:clamp(48px,7vw,88px)}
+/* 越往下字越小、排越密 */
+.z4 .sh h2{font-size:calc(1em*1.05)!important}
+.z4 .lite b,.z4 .lst b{font-size:15.5px!important}
+.z4 .lite li a,.z4 .lst a{padding-top:9px!important;padding-bottom:9px!important}
+.z4 .ask-q{font-size:1em!important}
+.z4 .lite span,.z4 .lst span{font-size:.8em}
+@media (min-width:1024px){.zfact #fq-home{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}.zfact #fq-home li:nth-child(n+4){display:none}}
+.hub .sf{background:var(--z4);margin-top:0!important}
+.hub main{margin-bottom:0!important}
+.hub .sf .sf-bottom{border-top-color:var(--line)}
+@media (min-width:1024px){#deep-sec{max-width:760px}}
+.hub .zfact .sh{border-top:0!important;background:none!important;padding-top:0}
+/* 清單標題是區塊元素，背景底線會拉滿整格、只畫在最後一行；改成跟著字走的底線 */
+.rows b.u,.lite b.u,.lst b.u{background:none!important;text-decoration-line:underline;text-decoration-thickness:2px;text-decoration-color:transparent;text-underline-offset:5px;transition:text-decoration-color .25s ease-out}
+.rows a:hover b.u,.lite a:hover b.u,.lst a:hover b.u,.rows a:focus-visible b.u,.lite a:focus-visible b.u,.lst a:focus-visible b.u,.rows a:active b.u,.lite a:active b.u,.lst a:active b.u{text-decoration-color:var(--hl)}
+</style>
 </head>
 <body class="hub">
 <!-- SITE-NAV:START -->
@@ -298,6 +329,9 @@
     <a class="feat" id="feat" href="deep.html" hidden></a>
     <ul class="rows" id="rows"></ul>
   </div>
+</div></section>
+
+<section class="sec z4 zfact"><div class="w">
   <div>
     <div class="sh"><h2>冷知識</h2><a href="facts.html">全部</a></div>
     <ul class="lite" id="fq-home">
@@ -306,7 +340,7 @@
   </div>
 </div></section>
 
-<section class="sec"><div class="w duo2">
+<section class="sec z4"><div class="w duo2">
   <div>
     <div class="sh"><h2>留給自己幾分鐘</h2><a href="mind.html">我的小本本</a></div>
     <div class="ask">
@@ -1647,8 +1681,9 @@ document.addEventListener('DOMContentLoaded', () => {
       article(dp).then(({tldr, rt}) => { if (rt) rtx(f.querySelector('.rt'), rt); if (tldr) { const p = f.querySelector('p'); p.textContent = tldr; p.hidden = false; } });
     }
     const spec = [[w, 'life', '生活'], [w, 'tech', '科技'], [w, 'society', '社會'], [m, 'mind', '身心']];
-    document.getElementById('rows').innerHTML = spec.map(([doc, f, label]) => { const c = first(doc, f); if (!c || old(c.date)) return '';
-      return `<li><a href="${esc(c.href)}"><span class="k2">${label}</span><b class="u">${esc(head(c))}</b><span class="meta">${md(c.date)}${tick(c)}</span></a></li>`; }).join('');
+    document.getElementById('rows').innerHTML = spec.map(([doc, f, label]) => [first(doc, f), label]).filter(([c]) => c && !old(c.date))
+      .sort((x, y) => String(y[0].date).localeCompare(String(x[0].date)))
+      .map(([c, label]) => `<li><a href="${esc(c.href)}"><span class="k2">${label}</span><b class="u">${esc(head(c))}</b><span class="meta">${md(c.date)}${tick(c)}</span></a></li>`).join('');
     if (!document.getElementById('feat').hidden || document.getElementById('rows').children.length) document.getElementById('deep-sec').hidden = false;
   });
 
