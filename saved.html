@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('sv').innerHTML = L.length
       ? `<ul class="svl">${L.map(x => { const d = (x.u.match(/\d{4}-\d{2}-\d{2}/) || [''])[0];
           return `<li><a href="${esc(x.u)}"><h3>${esc(x.t)}</h3><p>${colName(M.colOf(x.u)) || '文章'}${d ? '・' + day(d) : ''}　收藏於 ${day(x.at)}</p></a><button type="button" class="x" data-u="${esc(x.u)}">移除</button></li>`; }).join('')}</ul>`
-      : '<p class="empty">還沒有收藏，在文章標題下方按<b>「收藏」</b>。</p>';
+      : '<p class="empty">還沒有收藏，按文章標題下方的<b>書籤圖示</b>。</p>';
   };
   const all = () => { pickers(); tools(); follow(); saved(); };
   all();

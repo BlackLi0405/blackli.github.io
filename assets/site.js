@@ -8,8 +8,9 @@
     save: SVG('<path d="M6.5 3.5h11v17L12 16.5l-5.5 4z"/>'),
     saved: SVG('<path d="M6.5 3.5h11v17L12 16.5l-5.5 4z" fill="currentColor"/>'),
     share: SVG('<path d="M8.5 9.5H6v11h12v-11h-2.5"/><path d="M12 14.5V3M8.5 6.5 12 3l3.5 3.5"/>'),
-    follow: SVG('<path d="M12 5v14M5 12h14"/>'),
-    followed: SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>')
+    follow: SVG('<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'),
+    followed: SVG('<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z" fill="currentColor"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'),
+    pin: SVG('<path d="M9 3.5h6l-1 6 3 3H7l3-3z"/><path d="M12 12.5V20"/>')
   };
   const bbIcon = (b, name, text) => { b.innerHTML = ICON[name] || name; b.setAttribute('aria-label', text); b.title = text; };
 
@@ -157,18 +158,61 @@
     const seen = store.get('seen', []), fv = store.get('factsVisit', '');
     const n = store.get('boardLatest', []).filter(x => followed(x.c) && (x.c === 'facts' ? x.d > fv : !seen.includes(x.u))).length;
     document.querySelectorAll('.sb-my i').forEach(i => { i.textContent = n; i.hidden = !n; });
+    document.querySelectorAll('.sb-my').forEach(e => e.classList.toggle('bb-new', !!store.get('boardNew', false)));
   };
+  // 收藏、追蹤、釘選之後：「我的黑板」正下方滑出一條小黑板（圖示＋分類＋標題），靠右對齊；
+  // 停一下，往右收成只剩圖示，再往上收進「我的黑板」。不管小條多長，收起來的位置都一樣。
+  // 減少動態：小條出現約 2 秒後消失，不飛；收進去時才亮小黃點
+  let toastT = 0, flyA = null;
+  const bbFly = (from, info = {}) => {
+    store.set('boardNew', true);
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, icon = ICON[info.i] || ICON.saved;
+    const svg = from && from.querySelector('svg');
+    if (svg && !calm) svg.animate([{transform: 'scale(.75)'}, {transform: 'scale(1.15)'}, {transform: 'scale(1)'}], {duration: 240, easing: 'ease-out'});
+    let t = document.querySelector('.bb-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'bb-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    const e = x => String(x || '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+    clearTimeout(toastT); if (flyA) { flyA.cancel(); flyA = null; }
+    t.getAnimations().forEach(x => x.cancel()); t.removeAttribute('style'); t.classList.add('calm'); t.classList.remove('in');
+    t.innerHTML = `${icon}<p>${info.k ? `<b>${e(info.k)}</b>` : ''}${e(info.t)}</p>`;
+    const done = () => paintMine();
+    const to = [...document.querySelectorAll('.sb-my')].find(x => x.offsetParent !== null);
+    const z = to && to.getBoundingClientRect(), seen = z && z.bottom > 0 && z.top < innerHeight;
+    const bar = document.querySelector('.sb'), bb = bar && bar.getBoundingClientRect();
+    t.style.top = (bb && bb.bottom > 0 ? bb.bottom + 8 : 12) + 'px';
+    t.style.right = (seen ? Math.max(12, innerWidth - z.right) : 12) + 'px';
+    void t.offsetWidth; t.classList.toggle('calm', calm); t.classList.add('in');
+    toastT = setTimeout(() => {
+      if (calm || !seen) { t.classList.remove('in'); return done(); }
+      const r = t.getBoundingClientRect(), chip = 52, p = t.querySelector('p'), z2 = to.getBoundingClientRect();
+      t.style.transition = 'none';
+      p.animate([{opacity: 1}, {opacity: 0}], {duration: 180, fill: 'forwards'});
+      flyA = t.animate([{width: r.width + 'px'}, {width: chip + 'px'}], {duration: 300, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards'});
+      flyA.onfinish = () => {
+        const dx = (z2.left + z2.width / 2) - (r.right - chip / 2), dy = (z2.top + z2.height / 2) - (r.top + r.height / 2);
+        flyA = t.animate([{transform: 'translate(0,0) scale(1)', opacity: 1}, {transform: `translate(${dx}px,${dy}px) scale(.5)`, opacity: .3}],
+          {duration: 360, easing: 'cubic-bezier(.55,0,.8,.3)', fill: 'forwards'});
+        flyA.onfinish = () => {
+          flyA = null; t.classList.add('calm'); t.classList.remove('in');
+          t.getAnimations().forEach(x => x.cancel()); p.getAnimations().forEach(x => x.cancel());
+          done(); to.animate([{transform: 'scale(1)'}, {transform: 'scale(1.14)'}, {transform: 'scale(1)'}], {duration: 300, easing: 'ease-out'});
+        };
+      };
+    }, calm ? 2000 : 1100);
+  };
+  window.BBFly = bbFly;
   window.BBMine = {TOOLS, COLS, colOf, toggle, pinned, followed, paint: paintMine};
   document.addEventListener('DOMContentLoaded', () => {
     paintMine();
     const here = location.pathname.split('/').pop() || 'index.html';
+    if (here === 'saved.html') { store.set('boardNew', false); paintMine(); }
     if (here === 'facts.html') { store.set('factsVisit', new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10)); paintMine(); }
     // 工具頁：標題下面放「釘到我的黑板」
     const tool = TOOLS.find(t => t[0] === here), h1 = document.querySelector('main h1, .chalkboard h1, h1');
     if (tool && h1) {
       const b = Object.assign(document.createElement('button'), {type: 'button', className: 'bb-pin'});
       const paint = () => { const on = pinned(tool[0]); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '已釘在我的黑板' : '釘到我的黑板'; };
-      b.addEventListener('click', () => { toggle('pins', tool[0]); paint(); }); paint(); h1.after(b);
+      b.addEventListener('click', () => { if (toggle('pins', tool[0])) bbFly(b, {i: 'pin', k: '釘選', t: tool[1]}); paint(); }); paint(); h1.after(b);
     }
     // 專欄頁每一區的標題旁、文章工具列：「追蹤」
     const follow = (c, where, how = 'append') => {
@@ -178,7 +222,7 @@
       b.setAttribute('aria-label', `追蹤${col[1]}`);
       const paint = () => { const on = followed(c); b.setAttribute('aria-pressed', String(on));
         if (where.closest && where.closest('.bb-tools')) bbIcon(b, on ? 'followed' : 'follow', (on ? '已追蹤' : '追蹤') + col[1]); else b.textContent = on ? '已追蹤' : '追蹤'; };
-      b.addEventListener('click', () => { toggle('follow', c); paint(); }); paint(); where[how](b);
+      b.addEventListener('click', () => { if (toggle('follow', c)) bbFly(b, {i: 'followed', k: '追蹤', t: col[1]}); paint(); }); paint(); where[how](b);
     };
     if (here === 'weekly.html') document.querySelectorAll('.tp[id] > .tp-h, .tp[id] .tp-h').forEach(h => follow(h.closest('.tp').id, h));
     if (here === 'facts.html') follow('facts', document.querySelector('.chalkboard h1, main h1'), 'after');
@@ -420,6 +464,15 @@
     // 30 秒版不再在文章最上面跳出說明框（按鈕本身已經看得出是開著的）
     const pref = store.get('read', {});
     if (location.hash === '#30s') pref.short = true; // 從首頁「30 秒看重點」進來：這次直接開 30 秒版，不改存下來的偏好
+    // 30 秒版要在按鈕附近看得到變化：導言只留第一句、閱讀時間改成「約 30 秒讀完」
+    const lede = document.querySelector('header .lede'), dateEl = document.querySelector('header .date');
+    if (lede && !lede.querySelector('.bb-lede-rest')) {
+      // 第一句太短（像「週六是這週財經回顧。」）就多留一句，才看得出今天在講什麼
+      const t = lede.textContent.trim(), m1 = t.match(/^[\s\S]*?[。！？](?![」』）)])/), m2 = t.match(/^[\s\S]*?[。！？](?![」』）)])[\s\S]*?[。！？](?![」』）)])/);
+      const m = m1 && m1[0].length < 20 && m2 ? m2 : m1;
+      if (m && m[0].length < t.length) lede.innerHTML = '<span>' + m[0].replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c])) + '</span><span class="bb-lede-rest">' + t.slice(m[0].length).replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c])) + '</span>';
+    }
+    if (dateEl && /約\s*\d+\s*分鐘讀完/.test(dateEl.textContent)) dateEl.innerHTML = dateEl.innerHTML.replace(/(約\s*\d+\s*分鐘讀完)/, '<span class="bb-rt-full">$1</span><span class="bb-rt-short">約 30 秒讀完</span>');
     const apply = () => {
       document.body.classList.toggle('bb-short', !!pref.short);
       document.body.classList.toggle('bb-big', !!pref.big);
@@ -436,7 +489,7 @@
         const list = store.get('saved', []).filter(x => x.u !== me);
         if (!isSaved()) { const h1 = document.querySelector('header h1'), kick = document.querySelector('header .kick, header .kicker, header .k');
           list.unshift({u: me, t: h1 ? h1.textContent.trim() : document.title, k: kick ? kick.textContent.trim() : '', at: today()}); }
-        store.set('saved', list.slice(0, 200)); paintSave(); return;
+        const was = isSaved(); store.set('saved', list.slice(0, 200)); paintSave(); if (!was && window.BBFly) { const h1 = document.querySelector('header h1'), kick = document.querySelector('header .brand a, header .kick, header .kicker, header .k'); window.BBFly(saveBtn, {k: '收藏', t: h1 ? h1.textContent.trim() : ''}); } return;
       }
       if (t === 'listen') {
         if (speaking) { speechSynthesis.cancel(); speaking = false; b.setAttribute('aria-pressed', 'false'); bbIcon(b, 'listen', '聽文章'); return; }
