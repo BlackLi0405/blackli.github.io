@@ -8,7 +8,7 @@
   --board:#23392F;--board2:#2F4A3D;--chalk:#F2EFE6;
   /* 固定色：黑板上的粉筆、木框木條、黃色底上的深色字（白天、晚上都一樣） */
   --chalk-y:#F4D35E;--chalk-g:#7EC8B8;--chalk-b:#8FB7EA;--on-hl:#1A2C23;
-  --wood:#7A4E2C;--wood-dark:#5A381F;--wood-edge:#6B4325;
+  --wood:#A85A2C;--wood-dark:#7C3E1B;--wood-edge:#94502A; /* 12/20 改磚紅木色（參考 Brewmont 配色的 terracotta） */
   --up:#CA2439;--down:#147844;--ok:#147844;--blue:#3C6BAA;
   /* 分類色（不是四層色）：時間軸標籤、專欄分區、請假徽章用 */
   --cat-blue:#3C6BAA;--cat-purple:#8452B4;--cat-orange:#8F5E21;--cat-green:#28755D;

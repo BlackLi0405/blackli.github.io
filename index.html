@@ -306,6 +306,19 @@
 /* 首頁字級階層（12/20）：頭條最大，國際拆解、深度拆解同一級；照網站字級表 13/15/17/21/28/40 */
 @media (max-width:1023px){.side .wl b{font-size:21px!important;line-height:1.45!important}.feat h3{font-size:21px!important;line-height:1.45!important}}
 @media (min-width:1024px){.side .wl b{font-size:28px!important;line-height:1.4!important}}
+/* 電腦版間距（12/20）：回到網站間距規則（最大 64），區與區 64、同一區 32～48；冷知識小黑板跟左邊專欄底部切齊 */
+@media (min-width:1024px){
+  .hub main>section.sec:first-child{padding-top:48px!important}
+  .hub main>section#quiz{padding-top:32px!important;padding-bottom:0!important}
+  .hub .zread>section{padding-top:64px!important;padding-bottom:48px!important}
+  .hub .zread+section.z4{padding-top:48px!important}
+  .hub main>section.z4:last-child{padding-bottom:48px!important}
+  .hub .zread .zfact>.w,.hub .zread .zfact>.w>div{height:100%;box-sizing:border-box}
+  .hub .zread .zfact>.w>div{display:flex;flex-direction:column}
+  .hub .zread #fq-home{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+  /* 冷知識小黑板加木框：上左右細框、下緣粗一點像放粉筆的木條 */
+  .hub .zread .zfact>.w>div{border:5px solid var(--wood-edge);border-bottom:12px solid var(--wood);border-radius:10px;padding-top:9px!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),0 2px 0 var(--wood-dark)}
+}
 .hub .sf{background:var(--z4);margin-top:0!important}
 .hub main{margin-bottom:0!important}
 .hub .sf .sf-bottom{border-top-color:var(--line)}
