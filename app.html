@@ -7,7 +7,7 @@
 <meta name="description" content="把 BlackLi Board 加到手機主畫面：像 App 一樣一鍵打開，全螢幕閱讀，讀過的文章沒網路也能看。">
 <style>
 .how{display:flex;flex-direction:column;gap:6px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);min-width:0}
-.how .ic{font-size:36px;line-height:1}
+.how .ic{line-height:0;color:var(--hl-ink,var(--hl))}
 .how h2{font-size:21px;font-weight:900;margin:8px 0 2px}
 .how ol{margin:8px 0 0;padding-left:1.3em;color:var(--ink2);line-height:1.8}
 .how ol b{color:var(--ink)}
@@ -62,7 +62,7 @@ html[data-bb-platform="installed"] .done-box{display:block}
   <div class="grid g3">
     <div class="how" data-for="ios">
       <span class="me-tag">你的手機</span>
-      <div class="ic">🍎</div><h2>iPhone・iPad</h2>
+      <div class="ic"><svg class="" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h2>iPhone・iPad</h2>
       <ol>
         <li>用 <b>Safari</b> 打開這個網站</li>
         <li>點下方的 <b>分享</b> 按鈕（方框加向上箭頭）</li>
@@ -73,7 +73,7 @@ html[data-bb-platform="installed"] .done-box{display:block}
     </div>
     <div class="how" data-for="android">
       <span class="me-tag">你的手機</span>
-      <div class="ic">🤖</div><h2>Android</h2>
+      <div class="ic"><svg class="" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h2>Android</h2>
       <ol>
         <li>用 <b>Chrome</b> 打開這個網站</li>
         <li>點右上角 <b>⋮</b> 選單</li>
@@ -84,7 +84,7 @@ html[data-bb-platform="installed"] .done-box{display:block}
     </div>
     <div class="how" data-for="desktop">
       <span class="me-tag">你的電腦</span>
-      <div class="ic">💻</div><h2>電腦</h2>
+      <div class="ic"><svg class="" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 19h19"/></svg></div><h2>電腦</h2>
       <ol>
         <li>用 <b>Chrome</b> 或 <b>Edge</b> 打開這個網站</li>
         <li>網址列右邊會出現 <b>安裝</b> 圖示，點它</li>

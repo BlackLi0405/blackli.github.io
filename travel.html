@@ -76,7 +76,7 @@ main{padding-bottom:60px}
 body:not(.hub) article.ev{padding:0}
 body:not(.hub) .ev h3{margin-top:0}
 .ev[data-ty=expo]{--tc:#3D5A8C}.ev[data-ty=music]{--tc:#7A4E8F}.ev[data-ty=stage]{--tc:#8C4A5A}.ev[data-ty=kids]{--tc:#3F7F6B}.ev[data-ty=talk]{--tc:#5A6B8C}.ev[data-ty=film]{--tc:#5C5470}.ev[data-ty=fest]{--tc:#8C6A2E}.ev[data-ty=other]{--tc:#4A5A70}
-</style>
+svg.lic{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em;flex:none}</style>
 <link rel="canonical" href="https://blackliboard.com/travel.html">
 <!-- SITE-HEAD:START -->
 <meta property="og:site_name" content="BlackLi Board">
@@ -110,7 +110,7 @@ body:not(.hub) .ev h3{margin-top:0}
   <div class="kicker">工具・出遊情報</div>
   <h1>台灣這陣子有什麼好玩？</h1>
   <p class="lede">各縣市的展覽、演出、節慶和觀光活動一次看。看到喜歡的可以分享給朋友，或按「排進行程」，依你的預算、交通、同伴和今天的狀態排好一整天。</p>
-  <nav class="subnav"><a class="on" href="travel.html">🎪 活動總覽</a><a href="trip.html">🧭 幫我排行程</a></nav>
+  <nav class="subnav"><a class="on" href="travel.html"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>活動總覽</a><a href="trip.html"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg>幫我排行程</a></nav>
 </div>
 <div class="cb-ledge" aria-hidden="true"><div class="wrap"><span class="sp"></span><span class="cb-stick"></span><span class="cb-stick y"></span><span class="cb-stick"></span></div></div>
 </header>
@@ -127,7 +127,7 @@ body:not(.hub) .ev h3{margin-top:0}
     <div class="frow">
       <div class="search"><input id="f-q" type="search" placeholder="搜尋活動、場館、關鍵字" aria-label="搜尋"></div>
       <label class="chk"><input type="checkbox" id="f-free">只看免費</label>
-      <button class="btn sm ghost" type="button" id="b-share">🔗 分享這個篩選</button>
+      <button class="btn sm ghost" type="button" id="b-share"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 9.5H6v11h12v-11h-2.5"/><path d="M12 14.5V3M8.5 6.5 12 3l3.5 3.5"/></svg>分享這個篩選</button>
     </div>
     <div class="frow"><div class="chips" id="f-type" role="group" aria-label="活動類型"></div></div>
   </div>
@@ -191,7 +191,8 @@ function guessCity(loc, name, lat, lng) {
 /* ---------- 類型 ---------- */
 // 文化部藝文活動的分類代碼
 const CULTURE_CATS = {1: 'music', 2: 'stage', 3: 'stage', 4: 'kids', 5: 'music', 6: 'expo', 7: 'talk', 8: 'film', 11: 'stage', 15: 'other', 17: 'music', 19: 'talk'};
-const TYPES = {expo: ['展覽', '🖼️'], music: ['音樂演出', '🎵'], stage: ['戲劇舞蹈', '🎭'], kids: ['親子', '🧸'], talk: ['講座課程', '🎤'], film: ['電影', '🎬'], fest: ['節慶觀光', '🏮'], other: ['其他', '✨']};
+const TIC = {frame: '<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 16l5-5 4 4 2-2 5 5"/><circle cx="15" cy="9" r="1.5"/></svg>',note: '<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>',stage: '<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v7a7 7 0 0 1-14 0z"/><path d="M9 9h.01M15 9h.01M9.5 13.5a3.5 3.5 0 0 0 5 0"/></svg>',kids: '<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14l-1 2h2l-1-2M12 16c0 2-2 3-2 5"/></svg>',mic: '<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg>',film: '<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg>',lantern: '<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2M9 4h6M8 20h8M12 20v2"/><ellipse cx="12" cy="12" rx="6" ry="8"/><path d="M12 4v16"/></svg>',dots: '<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></svg>'};
+const TYPES = {expo: ['展覽', TIC.frame], music: ['音樂演出', TIC.note], stage: ['戲劇舞蹈', TIC.stage], kids: ['親子', TIC.kids], talk: ['講座課程', TIC.mic], film: ['電影', TIC.film], fest: ['節慶觀光', TIC.lantern], other: ['其他', TIC.dots]};
 
 /* ---------- 讀取資料 ---------- */
 async function getJSON(url, ms = 30000) {
@@ -336,7 +337,7 @@ function buildFilters() {
   $('f-city').innerHTML = `<option value="all">全台灣（${ALL.length}）</option>` + Object.entries(REGIONS).map(([r, cs]) =>
     `<optgroup label="${r}"><option value="${r}">${r}全部（${cs.reduce((a, c) => a + (counts[c] || 0), 0)}）</option>${cs.map(c => `<option value="${c}">${c}（${counts[c] || 0}）</option>`).join('')}</optgroup>`).join('');
   const tc = {}; ALL.forEach(e => tc[e.type] = (tc[e.type] || 0) + 1);
-  $('f-type').innerHTML = `<button type="button" data-v="all">全部</button>` + Object.entries(TYPES).filter(([k]) => tc[k]).map(([k, [l, i]]) => `<button type="button" data-v="${k}">${i} ${l}<small>${tc[k]}</small></button>`).join('');
+  $('f-type').innerHTML = `<button type="button" data-v="all">全部</button>` + Object.entries(TYPES).filter(([k]) => tc[k]).map(([k, [l, i]]) => `<button type="button" data-v="${k}">${i}${l}<small>${tc[k]}</small></button>`).join('');
   syncControls();
 }
 function syncControls() {
@@ -357,20 +358,20 @@ function dateText(e) {
 const fixImg = u => (u || '').replace(/^https?:\/\/[^/]+(?=https?:\/\/)/, '').replace(/^http:/, 'https:');
 function card(e) {
   const [tl, ti] = TYPES[e.type]; const imgUrl = fixImg(e.img);
-  const badges = `<span class="ty">${ti} ${tl}</span>${e.free ? '<span class="ty free">免費</span>' : ''}`;
+  const badges = `<span class="ty">${ti}${tl}</span>${e.free ? '<span class="ty free">免費</span>' : ''}`;
   const img = imgUrl ? `<div class="img"><img src="${esc(imgUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="ph">${ti}</span>${badges}</div>`
     : `<div class="img noimg"><span class="ph">${ti}</span>${badges}</div>`;
   const mapQ = e.lat ? `${e.lat},${e.lng}` : encodeURIComponent(e.city + ' ' + (e.venue || e.title));
   return `<article class="ev${F.event === e.id ? ' hl' : ''}" data-ty="${e.type}" id="ev-${esc(e.id)}">${img}<div class="bd">
     <div class="date">${dateText(e)}</div>
     <h3>${esc(e.title)}</h3>
-    <div class="where">📍 ${esc(e.city)}${e.venue ? '・' + esc(e.venue) : ''}</div>
-    ${e.price ? `<div class="price">🎟️ ${esc(e.price)}</div>` : ''}
+    <div class="where"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>${esc(e.city)}${e.venue ? '・' + esc(e.venue) : ''}</div>
+    ${e.price ? `<div class="price"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>${esc(e.price)}</div>` : ''}
     ${e.sessions.length ? `<details><summary>共 ${e.sessions.length} 場</summary><p>${esc(e.sessions.join('、'))}</p></details>` : ''}
     ${e.desc ? `<details><summary>活動介紹</summary><p>${esc(e.desc)}${e.desc.length >= 600 ? '…' : ''}</p></details>` : ''}
     <div class="src">${e.src === 'c' ? '文化部' : '觀光署'}${e.org ? '・' + esc(e.org.slice(0, 30)) : ''}</div>
     <div class="acts">
-      <button type="button" class="plan" data-plan="${esc(e.id)}">🧭 排進行程</button>
+      <button type="button" class="plan" data-plan="${esc(e.id)}"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg>排進行程</button>
       ${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">官方資訊</a>` : ''}
       <a href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" rel="noopener">地圖</a>
       <button type="button" data-share="${esc(e.id)}">分享</button>

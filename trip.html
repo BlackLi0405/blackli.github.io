@@ -126,7 +126,7 @@ textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border
 .shared{border:1px solid var(--blue);background:color-mix(in srgb,var(--blue) 8%,transparent)}
 main{padding-bottom:60px}
 @container (max-width:520px){.totals{grid-template-columns:repeat(2,minmax(0,1fr))}.tot.wide{grid-column:1/-1}}
-</style>
+svg.lic{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em;flex:none}</style>
 <link rel="canonical" href="https://blackliboard.com/trip.html">
 <!-- SITE-HEAD:START -->
 <meta property="og:site_name" content="BlackLi Board">
@@ -160,7 +160,7 @@ main{padding-bottom:60px}
   <div class="kicker">工具・出遊情報</div>
   <h1>今天想去哪？</h1>
   <p class="lede">填好條件，自動排出有時間、地圖、天氣和預算的行程。依你今天的體力和心情調整節奏，雷點自動避開。</p>
-  <nav class="subnav"><a href="travel.html">🎪 活動總覽</a><a class="on" href="trip.html">🧭 幫我排行程</a></nav>
+  <nav class="subnav"><a href="travel.html"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>活動總覽</a><a class="on" href="trip.html"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg>幫我排行程</a></nav>
 </div>
 <div class="cb-ledge" aria-hidden="true"><div class="wrap"><span class="sp"></span><span class="cb-stick"></span><span class="cb-stick y"></span><span class="cb-stick"></span></div></div>
 </header>
@@ -183,7 +183,7 @@ main{padding-bottom:60px}
         <div class="field"><label for="start">出發時間</label><div class="inp"><input id="start" type="time" value="10:00" required></div></div>
       </div>
       <div class="field"><label for="origin">出發地</label>
-        <div class="inp"><input id="origin" placeholder="例如：台北車站、板橋、你家附近的地標"><button type="button" id="geo">📍 目前位置</button></div>
+        <div class="inp"><input id="origin" placeholder="例如：台北車站、板橋、你家附近的地標"><button type="button" id="geo"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>目前位置</button></div>
       </div>
       <div class="field"><label for="area">想去區域</label>
         <div class="inp"><select id="area"></select></div>
@@ -213,8 +213,8 @@ main{padding-bottom:60px}
 
       <h2 style="margin-top:6px">2. 今天的狀態</h2>
       <div class="mood">
-        <div class="field"><span class="lbl">體力</span><div class="seg" data-name="energy"><button type="button" data-v="good" aria-pressed="true">💪 好</button><button type="button" data-v="bad">😮‍💨 差</button></div></div>
-        <div class="field"><span class="lbl">心情</span><div class="seg" data-name="moodv"><button type="button" data-v="good" aria-pressed="true">😊 好</button><button type="button" data-v="bad">😞 差</button></div></div>
+        <div class="field"><span class="lbl">體力</span><div class="seg" data-name="energy"><button type="button" data-v="good" aria-pressed="true"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M22 10.5v3M6.5 10v4M10 10v4M13.5 10v4"/></svg>好</button><button type="button" data-v="bad"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M22 10.5v3M6.5 10v4"/></svg>差</button></div></div>
+        <div class="field"><span class="lbl">心情</span><div class="seg" data-name="moodv"><button type="button" data-v="good" aria-pressed="true"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>好</button><button type="button" data-v="bad"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 16a4.5 4.5 0 0 1 7 0M9 9.5h.01M15 9.5h.01"/></svg>差</button></div></div>
       </div>
       <div class="mood-note" id="mood-note"></div>
 
@@ -230,10 +230,10 @@ main{padding-bottom:60px}
       <div class="totals" id="totals"></div>
       <p class="note">花費和交通時間是依距離與類型估算，不是即時路況；營業時間請出發前再確認。地點資料來自 OpenStreetMap，天氣來自 Open-Meteo（備用：挪威氣象局 MET Norway）。</p>
       <div class="row" style="margin-top:14px">
-        <button class="btn" id="b-start" type="button">🚀 開始出發</button>
-        <button class="btn ghost" id="b-regen" type="button">🔄 重新排（保留鎖定）</button>
-        <button class="btn ghost" id="b-share" type="button">🔗 分享連結</button>
-        <button class="btn ghost" id="b-save" type="button">💾 存到紀錄</button>
+        <button class="btn" id="b-start" type="button"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4M6 4h11l-2 4 2 4H6"/></svg>開始出發</button>
+        <button class="btn ghost" id="b-regen" type="button"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>重新排（保留鎖定）</button>
+        <button class="btn ghost" id="b-share" type="button"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 9.5H6v11h12v-11h-2.5"/><path d="M12 14.5V3M8.5 6.5 12 3l3.5 3.5"/></svg>分享連結</button>
+        <button class="btn ghost" id="b-save" type="button"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16.5l-5.5 4z"/></svg>存到紀錄</button>
       </div>
       <div class="status" id="status2"></div>
     </div>
@@ -378,7 +378,7 @@ function moodNote() { $('mood-note').innerHTML = MOOD_TEXT[moodKey()]; }
 function initForm() {
   const sel = $('area'); const groups = {};
   AREAS.forEach((a, i) => { (groups[a.city] = groups[a.city] || []).push(`<option value="${i}">${esc(a.name)}</option>`); });
-  sel.innerHTML = '<option value="auto">✨ 讓它推薦</option><option value="near">📍 出發地附近</option><option value="custom">✏️ 自己輸入地名…</option>' +
+  sel.innerHTML = '<option value="auto">讓它推薦</option><option value="near">出發地附近</option><option value="custom">自己輸入地名…</option>' +
     Object.entries(groups).map(([c, o]) => `<optgroup label="${c}">${o.join('')}</optgroup>`).join('');
   sel.addEventListener('change', () => { $('area-custom-wrap').hidden = sel.value !== 'custom'; });
   const d = $('date'); d.value = todayStr(); d.min = todayStr();
@@ -774,7 +774,7 @@ function renderTimeline() {
     }).join('') + '</ol>';
   }).join('');
   if (window.Sortable) box.querySelectorAll('ol.tl').forEach(ol => {
-    S.sortables.push(Sortable.create(ol, {handle: '.handle', animation: 150, ghostClass: 'sortable-ghost', onEnd: () => {
+    S.sortables.push(Sortable.create(ol, {handle: '.handle', animation: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 150, ghostClass: 'sortable-ghost', onEnd: () => {
       const d = +ol.dataset.day; const order = [...ol.children].map(li => plan.stops[+li.dataset.i]);
       const others = plan.stops.filter(s => s.day !== d); const before = others.filter(s => s.day < d), after = others.filter(s => s.day > d);
       plan.stops = [...before, ...order, ...after]; persistCurrent(); renderPlan();
