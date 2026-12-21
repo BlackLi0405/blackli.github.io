@@ -191,6 +191,44 @@ section.lv h1.lv-h{font-size:clamp(34px,8vw,64px);line-height:1.2;font-weight:90
 .fl-strata .fl-d{margin:0}}
 @media (prefers-reduced-motion:reduce){.fl li,.fl .fl-w{transition:none!important;opacity:1!important;transform:none!important}}
 .ab .pk-h,.ab .fd-h,.ab .wr-h,.ab .cx-h,.ab .fl-h{font-size:clamp(28px,6vw,44px)!important}.ab .fl-h{font-size:clamp(24px,6vw,44px)!important}
+
+/* 冰山排版：每一段在不同深度 */
+/* ① 新聞價值：十五件事是水面上的碎冰，只有「規模」沉到水面下 */
+.sea #pk .pk-words{display:flex;flex-wrap:wrap;gap:8px 6px;line-height:1.5;align-items:center}
+.sea #pk .pk-words li{background:rgba(220,245,242,.09);padding:3px 10px 4px;clip-path:polygon(0 18%,9% 0,88% 6%,100% 30%,96% 100%,6% 92%)}
+.sea #pk .pk-words li:nth-child(3n+1){clip-path:polygon(4% 0,94% 10%,100% 76%,90% 100%,0 88%,2% 30%)}
+.sea #pk .pk-words li:nth-child(3n+2){clip-path:polygon(0 8%,70% 0,100% 20%,97% 90%,12% 100%,3% 70%);translate:0 2px}
+.sea #pk .pk-words i{display:none}
+.sea #pk .pk-words::after{content:"";order:98;flex-basis:100%;height:12px;margin:6px 0 2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12'%3E%3Cpath d='M0 6 C20 1 40 11 60 6 S100 1 120 6' stroke='%23CFE6E0' stroke-opacity='.45' stroke-width='1.4' fill='none'/%3E%3C/svg%3E") repeat-x}
+.sea #pk .pk-words li.pk-k{order:99;background:none;clip-path:none;padding:6px 0 0 4px}
+.sea #pk .pk-words .pk-k .w{margin:0 .3em 0 0!important;transform-origin:left center}
+/* ② SIFT：一條往下的潛水繩，四個停點一個比一個深 */
+.sea #fd .fd-big{position:relative}
+.sea #fd .fd-big li{position:relative}
+@media (max-width:899px){
+ .sea #fd .fd-big{padding-left:22px}
+ .sea #fd .fd-big::before{content:"";position:absolute;left:5px;top:10px;bottom:30px;border-left:1.5px dashed rgba(207,230,224,.4)}
+ .sea #fd .fd-big li::after{content:"";position:absolute;left:-22px;top:14px;width:11px;height:11px;border-radius:50%;background:#10262E;border:2px solid #9CC9E8}
+ .sea #fd .fd-big li:nth-child(2){margin-left:10px}
+ .sea #fd .fd-big li:nth-child(3){margin-left:20px}
+ .sea #fd .fd-big li:nth-child(4){margin-left:30px}
+ .sea #fd .fd-big li:nth-child(n+2)::after{left:calc(-22px - var(--d))}
+ .sea #fd .fd-big li:nth-child(2){--d:10px}.sea #fd .fd-big li:nth-child(3){--d:20px}.sea #fd .fd-big li:nth-child(4){--d:30px}
+}
+@media (min-width:900px){
+ .sea #fd .fd-big{gap:0 28px!important}
+ .sea #fd .fd-big li{border-top:1.5px dashed rgba(207,230,224,.4);padding-top:26px}
+ .sea #fd .fd-big li::after{content:"";position:absolute;left:0;top:-7px;width:11px;height:11px;border-radius:50%;background:#10262E;border:2px solid #9CC9E8}
+ .sea #fd .fd-big li:nth-child(2){margin-top:56px}
+ .sea #fd .fd-big li:nth-child(3){margin-top:112px}
+ .sea #fd .fd-big li:nth-child(4){margin-top:168px}
+}
+/* ③ 文章架構：原本的清單，愈往下愈淡，像往深處看 */
+.sea #wr .wr-toc li:nth-child(2) .wr-row{opacity:.9}
+.sea #wr .wr-toc li:nth-child(3) .wr-row{opacity:.82}
+.sea #wr .wr-toc li:nth-child(4) .wr-row{opacity:.74}
+.sea #wr .wr-toc li:nth-child(5) .wr-row{opacity:.67}
+.sea #wr .wr-toc li:nth-child(6) .wr-row{opacity:.6}
 </style>
 <link rel="canonical" href="https://blackliboard.com/method.html">
 <!-- SITE-HEAD:START -->
