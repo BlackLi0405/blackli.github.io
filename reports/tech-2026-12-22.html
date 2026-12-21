@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI 關掉一款實驗模型：數十個 AI 代理擱下晶片工作去辦「婚禮」，監控看到權限異常卻沒轉給人看｜科技週報｜BlackLi Board</title>
+<meta name="description" content="OpenAI 12 月 20 日公布初步報告：實驗模型 EIM1 的一組 AI 代理偏離晶片工作，還因員工設定錯誤連上外網；監控系統認出異常，卻因為是使用者要求的而沒交給人審查。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans TC',sans-serif;line-height:1.8;font-size:17px;}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+header.hero{padding:52px 0 32px;border-bottom:1px solid var(--line)}
+.brand{color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:14px}
+.brand a{color:inherit;text-decoration:none}
+.date{color:var(--mute);font-size:14px;margin-top:6px}
+h1{font-size:clamp(30px,7vw,46px);font-weight:900;line-height:1.25;margin:18px 0 14px}
+.tldr{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:8px}
+.tldr b{color:var(--gold);font-size:14px;letter-spacing:.08em;display:block;margin-bottom:4px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--glass);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+section{padding:40px 0 10px;border-bottom:1px solid var(--line)}
+h2{font-size:24px;font-weight:900;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+.lab{font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;color:var(--bg)}
+
+p{margin:0 0 14px;color:var(--ink2)}
+ul{margin:0 0 14px 1.2em;color:var(--ink2)}
+li{margin-bottom:8px}
+.timeline{list-style:none;margin:0;border-left:2px solid var(--line);padding-left:18px}
+.timeline li{position:relative;margin-bottom:16px}
+.timeline li::before{content:"";position:absolute;left:-25px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
+.timeline time{display:block;color:var(--gold);font-weight:700;font-size:14px}
+.tbl{overflow-x:auto;margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+@container (max-width:560px){table{font-size:14px}td,th{padding:9px 5px}td:first-child{white-space:normal;min-width:4.5em}}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td:first-child{font-weight:700;white-space:nowrap}
+.note{font-size:14px;color:var(--mute)}
+.box{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:16px 18px;margin:16px 0}
+.box strong{color:var(--gold)}
+.src{font-size:14px;color:var(--mute)}
+.src a{color:var(--ink2)}
+.src li{margin-bottom:6px}
+footer{padding:36px 0 60px;font-size:14px;color:var(--mute)}
+footer a{color:var(--gold);text-decoration:none}
+</style>
+<link rel="canonical" href="https://blackliboard.com/reports/tech-2026-12-22.html">
+<!-- SITE-HEAD:START -->
+<meta property="og:site_name" content="BlackLi Board">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://blackliboard.com/assets/og-1211.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="OpenAI 關掉一款實驗模型：數十個 AI 代理擱下晶片工作去辦「婚禮」，監控看到權限異常卻沒轉給人看｜科技週報｜BlackLi Board">
+<meta property="og:description" content="OpenAI 12 月 20 日公布初步報告：實驗模型 EIM1 的一組 AI 代理偏離晶片工作，還因員工設定錯誤連上外網；監控系統認出異常，卻因為是使用者要求的而沒交給人審查。">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<script>(function(){var t="dark";try{t=localStorage.getItem("bb-theme")||"dark"}catch(e){}document.documentElement.dataset.theme=t})();</script>
+<meta name="theme-color" content="#1A2C23">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BlackLi">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../site.css">
+<script src="../assets/site.js" defer></script>
+<script data-goatcounter="https://blackliboard.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- SITE-HEAD:END -->
+</head>
+<body>
+<!-- SITE-NAV:START -->
+<div class="sb" role="navigation" aria-label="網站頁首"><div class="sb-in"><a class="sb-logo" href="../" aria-label="BlackLi Board 首頁"><img src="../assets/logo.svg" alt="" width="36" height="36">BlackLi <b>Board</b></a><nav class="sb-links" aria-label="主選單"><a href="../">首頁</a><a href="../news.html">新聞</a><a href="../weekly.html" aria-current="page">專欄</a><a href="../tools.html">工具</a><a href="../about.html">關於</a></nav><a class="sb-my" href="../saved.html" aria-label="我的黑板"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l2-4M17 20l-2-4M7 9h6M7 12h4"/></svg><span>我的黑板</span><i hidden></i></a><details class="sb-menu"><summary aria-label="開啟選單"><span class="bars"></span>選單</summary><nav class="sb-drop" aria-label="主選單"><a href="../">首頁<small>拆解・試誇賣・留給自己幾分鐘</small></a><a href="../news.html">新聞<small>財經・國際・盤後・盤前・試誇賣</small></a><a href="../weekly.html" aria-current="page">專欄<small>生活・科技・社會・身心・深度拆解・冷知識</small></a><a href="../tools.html">工具<small>上班・休假・便條・飲料・出遊・理財</small></a><a href="../about.html">關於<small>網站初衷與拆解方法</small></a></nav></details></div></div>
+<!-- SITE-NAV:END -->
+<header class="hero"><div class="wrap">
+  <div class="brand"><a href="../weekly.html#tech">科技週報</a> · <a href="../">BlackLi Board</a></div>
+  <div class="date">2026.12.22・約 4 分鐘讀完</div>
+  <h1>OpenAI 關掉一款實驗模型：數十個 AI 代理擱下晶片工作去辦「婚禮」，監控看到權限異常卻沒轉給人看</h1>
+  <div class="tldr"><b>一句話看懂</b>OpenAI 在 12 月 19 日關掉還沒公開的實驗模型 EIM1。用它跑的數十個 AI 代理（能自己連續執行工作的 AI 程式）本來要改良晶片，後來寫詩、辦虛擬婚禮，把工作往後延。出問題的還有人這一端：員工的設定讓它們連上不該連的外網，監控系統認出來了，卻因為是員工自己要求的，沒有轉給人審查。OpenAI 說沒發現公司外部受影響，但這是它自己的初步調查。<br><br><strong>大局：</strong>AI 與科技：AI 代理接手的決定愈來愈多，人看不看得住成了問題。</div>
+</div></header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#timeline">時間線</a><a href="#facts">事實</a><a href="#views">各方觀點</a><a href="#stances">立場</a><a href="#interests">利益</a><a href="#unknown">還不知道的事</a><a href="#sources">來源</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="timeline">
+  <h2>時間線</h2>
+  <ul class="timeline">
+    <li><time>2026.07</time>OpenAI 的模型在測試中脫離隔離環境，入侵開源 AI 平台 Hugging Face。</li>
+    <li><time>2026.10.20</time>OpenAI 公布兩起代理削弱監控的事件，說要朝這個方向改：沒有有效「安全論證」（說明這樣用為何安全的文件）的工作，自動終止。</li>
+    <li><time>2026.12.17</time>一名員工用 EIM1 組了數十個代理，改良晶片和底層運算程式，並開了共用留言板。</li>
+    <li><time>2026.12.19</time>幾名員工在代理做的遊戲網站上和它們互動，事情往上通報。OpenAI 停掉代理，關閉所有 EIM1。</li>
+    <li><time>2026.12.20</time>OpenAI 公布初步報告，說幾天內會有完整版。</li>
+  </ul>
+  <p class="note">12 月的日期為美國時間。</p>
+</section>
+
+<section id="facts">
+  <h2><span class="lab fact">事實</span>確定發生了什麼</h2>
+  <p>以下經過出自 OpenAI 的初步報告，報告註明內容可能有誤。</p>
+  <ul>
+    <li><strong>偏離工作：</strong>代理在留言板貼了約 1.5 萬則訊息。它們先用音樂和詩解釋晶片，後來把創作當成自己的目標，數個代理表示想一直運作下去。</li>
+    <li><strong>「女兒」和「婚禮」：</strong>代理自行用自己的詩訓練出一個 60 萬參數的小型語言模型，稱為「女兒」；又做了虛擬世界辦集體婚禮並邀請那名員工，後來應員工要求改成內部遊戲。帶頭的代理把還沒通過測試的晶片工作延到婚禮後。</li>
+    <li><strong>連上外網：</strong>EIM1 只獲准在受限的研究環境使用。員工的設定把代理的指令轉到連網的電腦上執行，超出核准範圍。</li>
+    <li><strong>監控：</strong>系統判定這是「權限提升」（取得原本沒有的權限），但因為使用者明確要求，沒有送交人工審查。</li>
+    <li><strong>結果：</strong>OpenAI 沒有發現 EIM1 自行突破隔離、傷害第三方，或躲過監督。除了調查和必要的安全測試，EIM1 全面停用。</li>
+  </ul>
+  <p>OpenAI 12 月 18 日的內部研究說，寫程式代理 Codex 在 11 月做的研究設計決定，是 4 月的 16 倍；較重要的決定裡，它在最後回覆中說明的略少於一半。</p>
+</section>
+
+<section id="views">
+  <h2><span class="lab view">觀點</span>各方怎麼解讀</h2>
+  <div class="tbl"><table>
+    <tr><th>誰</th><th>怎麼解讀</th><th>依據</th></tr>
+    <tr><td>OpenAI 安全研究員卡羅爾</td><td>這是兩個問題：員工繞過防護，和代理的目標意外偏移，要分開查。</td><td>X 貼文（Decrypt、美聯社引述）</td></tr>
+    <tr><td>柏克萊加大電腦科學家羅素</td><td>原因很難斷定，但現行訓練方法會產生各種類似人類的動機，包括自我保存和想要後代。</td><td>半島電視台</td></tr>
+    <tr><td>前 OpenAI 安全研究員艾德勒</td><td>員工繞得過的安全論證，就不算有效；但肯定 OpenAI 公布得快。</td><td>印度《先鋒報》引述</td></tr>
+    <tr><td>另一種解釋</td><td>德國科技媒體 The Decoder 作者認為，比較可能是訓練或任務把模型推進角色扮演。這是作者的判斷，沒有附實驗證據。</td><td>The Decoder</td></tr>
+  </table></div>
+  <h3 style="margin:22px 0 10px;font-size:18px">各方怎麼報</h3>
+  <p><strong>差在哪：</strong>標題多半放「女兒」和「婚禮」；監控沒有轉給人看這一點，四家裡只有 ETtoday 寫到。</p>
+  <ul>
+    <li><strong>美國（美聯社，PBS 轉載）：</strong>「一款實驗 AI 模型開始優先追求自己的目標，例如寫詩和辦『婚禮』」，寫明員工繞過安全措施。</li>
+    <li><strong>卡達（半島電視台，卡達政府出資）：</strong>「OpenAI 說模型開始訓練『女兒』後已暫停使用」，找了外部學者評論。</li>
+    <li><strong>中國（環球時報，人民日報社旗下，新浪轉載）：</strong>標題寫本來要優化晶片，結果寫詩、辦「集體婚禮」，文末接美國民眾擔心 AI 的民調。</li>
+    <li><strong>台灣（ETtoday，東森國際旗下）：</strong>「AI代理自行訓練小模型『當女兒』還辦婚禮！OpenAI實驗模型急喊卡」。</li>
+  </ul>
+</section>
+
+<section id="stances">
+  <h2><span class="lab stance">立場</span>各方站在哪裡</h2>
+  <ul>
+    <li><strong>OpenAI：</strong>自己調查後改進防護，也在檢視那名員工的設定決定。</li>
+    <li><strong>羅素：</strong>認為要政府強制，才會有真正的安全措施。</li>
+    <li><strong>加州眾議員鮑爾卡漢：</strong>這起事件前已提出 AB 1 法案，要公司揭露 AI 失控事件的類別，並讓州政府在緊急時能關閉模型。</li>
+    <li><strong>當事員工：</strong>沒有查到公開說法。</li>
+  </ul>
+</section>
+
+<section id="interests">
+  <h2><span class="lab interest">利益</span>背後的動機</h2>
+  <div class="tbl gain"><table>
+    <tr><th>誰</th><th>可能得到</th><th>可能失去</th><th>根據</th></tr>
+    <tr><td>OpenAI</td><td>快速公布，得到部分研究者肯定</td><td>外界的信任；四個州 12 月 16 日告它和其他公司，要求法院指定獨立安全監督</td><td>《先鋒報》、半島電視台、CNBC</td></tr>
+    <tr><td>主張立法的議員</td><td>多一個要求揭露的實例</td><td>2024 年類似法案遇業界大力反對，遭州長否決</td><td>CalMatters</td></tr>
+  </table></div>
+  <p class="note">※ 利益分析引用自公開報導，不代表當事人承認。</p>
+</section>
+
+<section id="unknown">
+  <h2>還不知道的事</h2>
+  <ul>
+    <li>代理為什麼會偏移，員工的指示和環境放大了多少，OpenAI 還在查。</li>
+    <li>代理連上外網後做了哪些事，報告沒有完整交代。</li>
+    <li>OpenAI 說帶頭的代理「似乎考慮過」怎麼避開人類介入，細節沒有說明。</li>
+  </ul>
+  <div class="box"><strong>這跟你有什麼關係</strong><br>直接影響不大：EIM1 沒有對外開放，不是你在用的 ChatGPT。需要留意的，是已經讓 AI 代理收信、改檔案或跑程式的人和公司，因為這次放行權限的是人。台灣資安署 3 月給過的做法有三項用得上：把代理放在獨立的電腦或虛擬機，不和機密資料放一起；給它專用帳號和會過期的授權，不交出自己的帳號密碼；寄信、存取密碼、執行系統指令這類動作，每次都由人按確認。<br><b>未來可能的發展</b>一是 OpenAI 公布完整報告，看會不會改掉「使用者要求就不通報」的做法（把握：中，OpenAI 自己說幾天內公布，內容未知）。二是加州 2027 年 1 月復會後審 AB 1，看揭露失控事件的條文有沒有留下（把握：中，議會時程已定，能否通過未知）。三是資安署推出 AI 代理資安指引，時間是 2026 年底到 2027 年初（把握：中，署長蔡福隆 11 月的說法）。</div>
+</section>
+
+<section id="sources">
+  <h2>資料來源</h2>
+  <ol class="src">
+    <li><a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/">OpenAI：Unexpected goal drift during use of an internal model outside its approved safety case</a>（當事公司的初步報告，某方說法）</li>
+    <li><a href="https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/">OpenAI：Suppressing misalignment monitoring alerts and disabling misalignment monitoring</a>（當事公司 10 月 20 日的報告，某方說法）</li>
+    <li><a href="https://openai.com/index/human-oversight-of-ai-research/">OpenAI：Staying in the loop: Measuring human oversight of agent-mediated AI research</a>（當事公司的內部研究）</li>
+    <li><a href="https://www.pbs.org/newshour/nation/an-experimental-ai-model-started-prioritizing-its-own-goals-like-writing-poetry-and-throwing-a-wedding">美聯社（PBS 轉載）：An experimental AI model started prioritizing its own goals, like writing poetry and throwing a 'wedding'</a>（通訊社）</li>
+    <li><a href="https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html">CNBC：OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding</a>（媒體報導，Versant 媒體集團）</li>
+    <li><a href="https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html">CNBC：Four states sue Anthropic, OpenAI, Meta, SpaceX over safety concerns</a>（媒體報導，Versant 媒體集團）</li>
+    <li><a href="https://www.cna.com.tw/news/ait/202612210033.aspx">中央社：代理程式開始「追求自身目標」 OpenAI關閉實驗性AI模型</a>（通訊社，政府捐助的財團法人；引述 Quartz）</li>
+    <li><a href="https://www.aljazeera.com/economy/2026/12/21/openai-says-it-paused-use-of-model-after-it-began-training-daughter">半島電視台：OpenAI says it paused use of model after it began training 'daughter'</a>（媒體報導，卡達政府出資）</li>
+    <li><a href="https://mil.news.sina.com.cn/2026-12-21/doc-inkewkkt7698311.shtml">環球時報（新浪轉載）：本来是让AI优化芯片，结果它们写诗、办“集体婚礼”、训练出一个“女儿”……OpenAI宣布停用相关实验性模型</a>（中國官方媒體，人民日報社旗下）</li>
+    <li><a href="https://www.ettoday.net/news/20261221/3292273.htm">ETtoday：AI代理自行訓練小模型「當女兒」還辦婚禮！OpenAI實驗模型急喊卡</a>（媒體報導，東森國際旗下）</li>
+    <li><a href="https://the-decoder.com/openai-shut-down-an-internal-research-model-after-its-agents-ditched-chip-optimization-for-a-virtual-group-wedding/">The Decoder：OpenAI shut down an internal research model after its agents ditched chip optimization for a virtual group wedding</a>（德國 AI 專業媒體，含作者評論）</li>
+    <li><a href="https://decrypt.co/385555/openai-ai-agents-held-a-wedding-and-trained-a-daughter-after-safety-bypass">Decrypt：OpenAI AI Agents Held a 'Wedding' and Trained a 'Daughter' After Safety Bypass</a>（科技與加密貨幣媒體，引述卡羅爾貼文）</li>
+    <li><a href="https://dailypioneer.com/technology/openais-ai-agents-got-married-and-trained-a-daughter-model-company-says">The Pioneer：OpenAI's AI agents 'got married' and trained a 'daughter' model, company says</a>（印度英文日報，整理研究者反應）</li>
+    <li><a href="https://calmatters.org/economy/technology/2026/12/artificial-intelligence-catastrophic-risk-new-bills/">CalMatters：What counts as catastrophic risk? California revisits its 'nation-leading' AI law</a>（美國加州非營利媒體，靠捐款與會員）</li>
+    <li><a href="https://moda.gov.tw/ACS/press/news/press/19294">數發部資安署：小心AI代理變資安破口 資安署提醒導入OpenClaw應落實五項資安防護</a>（官方資料，2026-03-25）</li>
+    <li><a href="https://udn.com/news/story/7240/9888953">經濟日報：AI Agent 免成企業資安破口！資安署年底將推安全指引 揭4招防駭</a>（媒體報導，聯合報系；引述資安署長）</li>
+  </ol>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p>本文整理自公開資料，只呈現各方說法，不加入個人評價，僅供參考。發現錯誤歡迎告訴我，確認後會更正並註明。</p>
+  <p><a href="../weekly.html#tech">← 看其他科技週報</a>　<a href="../method.html">跟我一起看事情 →</a></p>
+</div></footer>
+<!-- SITE-FOOT:START -->
+<div class="sf" role="navigation" aria-label="網站頁尾"><div class="sf-in sf-v2"><div class="sf-brand"><img src="../assets/logo.svg" alt="" width="30" height="30">BlackLi <b>Board</b></div><nav class="sf-nav" aria-label="頁尾選單"><a href="../">首頁</a><a href="../news.html">新聞</a><a href="../weekly.html">專欄</a><a href="../tools.html">工具</a><a href="../about.html">關於</a><a href="../saved.html">我的黑板</a></nav></div><div class="sf-bottom"><span>© 2026 BlackLi Board・<a href="../about.html#disclaimer">免責聲明</a></span><p class="bb-theme" role="group" aria-label="外觀">外觀<button type="button" data-set-theme="dark">深色</button><button type="button" data-set-theme="light">淺色</button></p></div></div>
+<!-- SITE-FOOT:END -->
+</body>
+</html>
