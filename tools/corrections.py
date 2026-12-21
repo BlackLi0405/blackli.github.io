@@ -36,7 +36,7 @@ def main():
     s = re.sub(r"<!-- FIXES:START -->.*?<!-- FIXES:END -->",
                lambda _: f"<!-- FIXES:START -->\n{block}\n<!-- FIXES:END -->", s, flags=re.S)
     PAGE.write_text(s, encoding="utf-8")
-    # 「跟著我一起看事情」和「關於」頁寫著「到現在一共 N 則」，跟著更新
+    # 「跟我一起看事情」和「關於」頁寫著「到現在一共 N 則」，跟著更新
     for mp in (ROOT / "method.html", ROOT / "about.html"):
         if not mp.exists():
             continue
