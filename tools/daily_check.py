@@ -95,6 +95,23 @@ for p in sorted(REP.glob("*.html")):
         if int(fm) == day.month and int(fd) == day.day:
             todays_fix.append(f"- {p.name}：{text(body)[:80]}")
 
+# 更正過的文章，內文還留著錯的寫法（12/23 起：更正時內文也要改）。原本寫「X」，已改為…，X 不該再出現在更正說明以外的地方
+not_fixed = []
+try:
+    quiz_all = (ROOT / "data/quiz.json").read_text(encoding="utf-8")
+    quiz_items = [b for b in re.findall(r"\{[^{}]*\}", quiz_all)]
+except Exception:
+    quiz_items = []
+for p in sorted(REP.glob("*.html")):
+    s = p.read_text(encoding="utf-8", errors="ignore")
+    if "更正（" not in s:
+        continue
+    olds = [o for m in re.findall(r'<p class="note">更正（\d{1,2}/\d{1,2}）：(.*?)</p>', s, re.S)
+            for o in re.findall(r"「([^」]+)」", text(m).split("已改為")[0])]
+    rest = re.sub(r'<p class="note">更正（.*?</p>', "", s, flags=re.S)
+    rest += "".join(q for q in quiz_items if p.name in q)
+    not_fixed += [f"- {p.name}：還寫著「{o}」" for o in olds if o in rest]
+
 n_prob = sum(1 for r in rows if r[3])
 if missing:
     subject = f"BlackLi 今天缺稿：{len(missing)} 篇"
@@ -106,6 +123,8 @@ else:
 out = [subject, ""]
 if missing:
     out += ["【缺稿】"] + missing + [""]
+if not_fixed:
+    out += ["【更正過，但內文還沒改】"] + not_fixed + [""]
 if todays_fix:
     out += ["【今天的更正】"] + todays_fix + [""]
 # 首頁頭條的判斷（12/12 起：早報排程比「跟台灣讀者有多大關係」，三題答案寫進 data/top.json）
