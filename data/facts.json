@@ -1,6 +1,199 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-26",
  "weeks": [
+  {
+   "date": "2026-12-26",
+   "title": "這週新聞裡的 5 個冷知識",
+   "think": "你最近一次到 ATM 領現金是什麼時候？翻翻這個月的花費，有幾筆是用現金付的？",
+   "items": [
+    {
+     "tag": "氣候",
+     "q": "「聖嬰」現象，跟耶誕節有什麼關係？",
+     "a": "名字就是從耶誕節來的。秘魯漁民發現海水常在 12 月、1 月變暖，用西班牙文的「聖嬰」El Niño 稱呼它。",
+     "body": "世界氣象組織 12 月 22 日說，這次聖嬰預計 2027 年 1 月前後到頂。El Niño 是西班牙文的「男孩」，這裡指剛出生的耶穌。秘魯外海平時水冷、魚多，但每隔幾年暖水一來，魚群離開，漁網就空了。這種變化在耶誕節前後最明顯，漁民便這樣叫它，科學界到 1890 年代才開始描述。",
+     "viz": {
+      "type": "timeline",
+      "points": [
+       {
+        "y": "早年",
+        "t": "秘魯漁民用「聖嬰」稱呼耶誕前後的暖水",
+        "hl": true
+       },
+       {
+        "y": "1890 年代",
+        "t": "利馬地理學會等開始有科學描述"
+       },
+       {
+        "y": "1972–73",
+        "t": "秘魯鯷魚大減，重創當地經濟"
+       },
+       {
+        "y": "2027.01",
+        "t": "這次聖嬰預計在 1 月前後到頂"
+       }
+      ]
+     },
+     "src": [
+      {
+       "t": "美國太空總署 NASA：El Niño in Human History",
+       "u": "https://earthobservatory.nasa.gov/features/ElNino/page3.php"
+      },
+      {
+       "t": "美國海洋暨大氣總署 NOAA：El Niño",
+       "u": "https://oceanexplorer.noaa.gov/facts/elnino.html"
+      },
+      {
+       "t": "世界氣象組織：Exceptional El Niño nears its peak",
+       "u": "https://wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027"
+      }
+     ]
+    },
+    {
+     "tag": "資源",
+     "q": "稀土真的很「稀少」嗎？",
+     "a": "不算。稀土裡最多的「鈰」，在地殼中的含量比銅和鉛還高。難的是找到夠集中、值得開採的礦。",
+     "body": "路透這週報導，中國考慮擴大稀土出口限制。稀土是一組金屬元素的統稱，多數在 18、19 世紀被發現，當時把這類物質叫「土」。美國地質調查所說，多數稀土其實沒有名字說的那麼稀少：鈰在地殼中約百萬分之 66.5，比銅還常見。問題在於它們很少聚成高濃度的礦床，能開採的地方有限。",
+     "viz": {
+      "type": "bars",
+      "unit": "ppm",
+      "items": [
+       {
+        "l": "鈰（稀土）",
+        "v": 66.5,
+        "hl": true
+       },
+       {
+        "l": "銅",
+        "v": 47
+       },
+       {
+        "l": "鉛",
+        "v": 16
+       }
+      ],
+      "note": "地殼平均含量，ppm 是百萬分之一。數字取自美國地質調查所兩份文件，不同資料的估計會略有差異"
+     },
+     "src": [
+      {
+       "t": "美國地質調查所：Rare-Earth Elements（專業報告 1802-O）",
+       "u": "https://pubs.usgs.gov/pp/1802/o/pp1802o.pdf"
+      },
+      {
+       "t": "美國地質調查所：開放檔案報告 98-125（銅、鉛含量）",
+       "u": "https://pubs.usgs.gov/of/1998/0125/report.pdf"
+      },
+      {
+       "t": "中央社：路透：中國考慮擴大稀土出口管制",
+       "u": "https://www.cna.com.tw/news/aopl/202612230339.aspx"
+      }
+     ]
+    },
+    {
+     "tag": "制度",
+     "q": "美國總統不簽字，法案也能變成法律？",
+     "a": "可以。收到法案 10 天內（週日不算）沒動作，法案會自動成為法律；但國會若已休會，就可能反過來作廢。",
+     "body": "晶片出口管制法案這週送到美國總統手上，期限是 1 月 1 日。美國憲法給總統 10 天處理法案，週日不算，時間到了沒簽也沒退回，法案就自動生效。例外是國會已經休會、法案退不回去，這時不簽就等於作廢，叫「口袋否決」，1812 年麥迪遜總統首次使用。哪種休會才算數，國會和總統至今看法不同。",
+     "viz": {
+      "type": "versus",
+      "left": {
+       "h": "國會還在開會",
+       "p": "10 天沒簽也沒退回，自動成為法律"
+      },
+      "right": {
+       "h": "國會已經休會",
+       "p": "沒簽就作廢，稱為「口袋否決」",
+       "hl": true
+      },
+      "note": "10 天不含週日；哪種休會才算數，國會與總統有過爭議"
+     },
+     "src": [
+      {
+       "t": "美國眾議院歷史辦公室：Presidential Vetoes",
+       "u": "https://history.house.gov/institution/Presidential-Vetoes/Presidential-Vetoes/"
+      },
+      {
+       "t": "半島電視台：Trump set to sign bill seeking AI chip curbs on China",
+       "u": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know"
+      }
+     ]
+    },
+    {
+     "tag": "生活",
+     "q": "領錢用的「ATM」，是哪三個字的縮寫？",
+     "a": "Automated Teller Machine，自動櫃員機。1967 年第一台在倫敦啟用，一次只能領 10 英鎊。",
+     "body": "普發 1 萬元的時程這週公布，2027 年 2 月 15 日起可以到 ATM 領。Teller 是銀行櫃員，ATM 就是「自動的櫃員」。世界第一台 1967 年 6 月 27 日在倫敦北部恩菲爾德的巴克萊銀行啟用。當時是把紙憑單放進機器，換出一張 10 英鎊鈔票。當時分行下午 3 點半就關門。",
+     "viz": {
+      "type": "acronym",
+      "parts": [
+       [
+        "A",
+        "utomated "
+       ],
+       [
+        "T",
+        "eller "
+       ],
+       [
+        "M",
+        "achine"
+       ]
+      ],
+      "zh": "自動櫃員機",
+      "note": "Teller 是銀行櫃員。第一台 1967 年 6 月 27 日在倫敦啟用"
+     },
+     "src": [
+      {
+       "t": "巴克萊銀行：From the archives: The ATM is 50",
+       "u": "https://home.barclays/news/2017/06/from-the-archives-the-atm-is-50"
+      },
+      {
+       "t": "金氏世界紀錄：First cash dispenser",
+       "u": "https://www.guinnessworldrecords.com/world-records/first-cash-dispenser"
+      },
+      {
+       "t": "中央社：普發現金時程（2026 年 12 月 23 日）",
+       "u": "https://www.cna.com.tw/news/afe/202612230309.aspx"
+      }
+     ]
+    },
+    {
+     "tag": "稅制",
+     "q": "日本食品消費稅降到 1%，比剛開徵時還低？",
+     "a": "對。日本 1989 年開徵消費稅時是 3%。2027 年 4 月起，食品從 8% 降到 1%，為期 2 年。",
+     "body": "日本內閣 12 月 25 日通過的新年度預算案，已算進食品減稅少收的錢。日本 1989 年 4 月開徵消費稅，稅率 3%，之後一路升到 5%、8%、10%。2019 年升到 10% 時，食品留在 8%。2027 年 4 月起食品降到 1%，為期 2 年，比剛開徵時還低，但外食和酒類不適用。",
+     "viz": {
+      "type": "gauge",
+      "min": 0,
+      "max": 6,
+      "base": 3,
+      "baseLabel": "1989 年開徵時 3%",
+      "value": 1,
+      "valueLabel": "2027 年 4 月起",
+      "lo": "稅率較低",
+      "hi": "稅率較高",
+      "note": "單位：%。食品目前是 8%，一般商品是 10%"
+     },
+     "src": [
+      {
+       "t": "nippon.com：消費稅「導入」與「增稅」的歷史（日文）",
+       "u": "https://www.nippon.com/ja/features/h00013/"
+      },
+      {
+       "t": "日本經濟新聞：消費稅減稅法成立，食品 2 年限定 1%（日文）",
+       "u": "https://www.nikkei.com/article/DGXZQOUA141E60U6A211C2000000/"
+      },
+      {
+       "t": "OANDA 日本：食料品消費稅 1% 法成立（日文）",
+       "u": "https://www.oanda.jp/lab-education/market_news/20261214_food_tax_law_enacted/"
+      },
+      {
+       "t": "中央社：日本 2027 年度預算案",
+       "u": "https://www.cna.com.tw/news/aopl/202612250109.aspx"
+      }
+     ]
+    }
+   ]
+  },
   {
    "date": "2026-12-19",
    "title": "這週新聞裡的 5 個冷知識",
