@@ -498,6 +498,19 @@ a.brand{min-height:44px!important;display:inline-flex!important;align-items:cent
   .cb-ledge{height:auto}
   .cb-ledge .w{display:flex;align-items:center;gap:12px;min-height:48px}
 }
+/* 12/27 木紋木條：加 bd-wood 才會用。紋路的尖角朝下，上緣對著頭條、下緣對著下一區第一則 */
+.hub .chalkboard.cb.bd-wood{border-top:10px solid var(--wood)!important}
+.chalkboard.bd-wood::after{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;z-index:1;pointer-events:none;background:url(assets/wood-top-m.webp) 50% 0/1000px 100%;box-shadow:0 1px 2px rgba(0,0,0,.3),0 5px 10px -3px rgba(0,0,0,.22)}
+.chalkboard.bd-wood .front{padding-bottom:54px}
+.cb-ledge.bd-wood{height:24px;z-index:3;background:var(--wood) url(assets/wood-tray-m.webp) -390px 0/1000px 100%;box-shadow:0 1px 2px rgba(0,0,0,.3),0 5px 10px -3px rgba(0,0,0,.22)}
+.cb-ledge.bd-wood::after{content:"";position:absolute;right:10px;bottom:50%;width:112px;aspect-ratio:37/10;background:url(assets/wood-chalk.webp) 0 0/100% 100% no-repeat}
+@media (min-width:1000px){
+  .hub .chalkboard.cb.bd-wood{border-top-width:14px!important}
+  .chalkboard.bd-wood::after{top:-14px;height:14px;background:url(assets/wood-top-d.webp) calc(50vw - 1543px) 0/2600px 100%}
+  .chalkboard.bd-wood .front{padding-bottom:68px}
+  .cb-ledge.bd-wood{height:34px;background:var(--wood) url(assets/wood-tray-d.webp) calc(50vw - 1758px) 0/2600px 100%}
+  .cb-ledge.bd-wood::after{right:max(46px,calc(50% - 594px));width:150px}
+}
 .cb-ledge .sp{flex:1}
 .cb-ledge .hint{font-size:13px;font-weight:700;color:rgba(242,239,230,.85)}
 .cb-stick{display:inline-block;width:38px;height:9px;border-radius:5px;background:var(--chalk);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
