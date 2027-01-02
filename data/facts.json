@@ -1,6 +1,211 @@
 {
- "updated": "2026-12-26",
+ "updated": "2027-01-02",
  "weeks": [
+  {
+   "date": "2027-01-02",
+   "title": "這週新聞裡的 5 個冷知識",
+   "think": "翻翻你的零錢包：哪些硬幣看起來是銅做的？你覺得裡面真的都是銅嗎？",
+   "items": [
+    {
+     "tag": "經濟",
+     "q": "景氣亮「紅燈」，是壞消息嗎？",
+     "a": "不是警報，是「很熱」。台灣的景氣燈號裡，紅燈代表景氣熱絡，藍燈才是低迷，跟馬路上的紅燈意思不同。",
+     "body": "國發會 12 月 28 日公布，11 月景氣燈號 39 分，連續 12 個月紅燈，是史上最長。燈號看 9 個項目，每項給 1 到 5 分，所以最低 9 分、最高 45 分。9 到 16 分是藍燈，23 到 31 分是綠燈，代表穩定，38 分以上就是紅燈。它比較像溫度計，越紅越熱。",
+     "viz": {
+      "type": "gauge",
+      "min": 9,
+      "max": 45,
+      "base": 23,
+      "baseLabel": "23 分起綠燈",
+      "value": 39,
+      "valueLabel": "紅燈",
+      "lo": "低迷",
+      "hi": "熱絡",
+      "note": "11 月景氣燈號分數。綠燈代表穩定，38 分以上是紅燈，滿分 45 分"
+     },
+     "src": [
+      {
+       "t": "中央社：景氣燈號連 12 紅創紀錄",
+       "u": "https://www.cna.com.tw/news/afe/202612280232.aspx"
+      },
+      {
+       "t": "股感：景氣燈號怎麼計算",
+       "u": "https://www.stockfeel.com.tw/?p=132452"
+      }
+     ]
+    },
+    {
+     "tag": "健康",
+     "q": "「伊波拉」這個名字是怎麼來的？",
+     "a": "是一條河的名字。1976 年發現病毒時，科學家怕村莊被貼上標籤，不用村名，改用附近的伊波拉河命名。",
+     "body": "剛果民主共和國的伊波拉疫情，到 12 月 26 日已有超過 7,000 人死亡。1976 年這種病毒在當地的揚布庫村被發現，原本有人提議叫「揚布庫病毒」。但先前的拉薩病毒用了奈及利亞的地名，讓當地人遭到異樣眼光，團隊便改用河名。2015 年，世界衛生組織也建議，新疾病的名稱避免用地名。",
+     "viz": {
+      "type": "timeline",
+      "points": [
+       {
+        "y": "1969",
+        "t": "拉薩病毒以奈及利亞的地名命名，當地受牽連"
+       },
+       {
+        "y": "1976",
+        "t": "不用村名「揚布庫」，改用伊波拉河",
+        "hl": true
+       },
+       {
+        "y": "2015",
+        "t": "世衛建議：新疾病的名稱避免用地名"
+       }
+      ]
+     },
+     "src": [
+      {
+       "t": "美國疾管中心期刊 EID：Etymologia: Ebola",
+       "u": "https://wwwnc.cdc.gov/eid/article/21/11/et-2111_article"
+      },
+      {
+       "t": "Live Science：How Ebola Got Its Name",
+       "u": "https://www.livescience.com/48234-how-ebola-got-its-name.html"
+      },
+      {
+       "t": "世界衛生組織：新疾病命名建議（2015 年 5 月 8 日）",
+       "u": "https://www.who.int/news/item/08-05-2015-who-issues-best-practices-for-naming-new-human-infectious-diseases"
+      },
+      {
+       "t": "中央社：民主剛果伊波拉疫情逾 7000 死",
+       "u": "https://www.cna.com.tw/news/aopl/202612260136.aspx"
+      }
+     ]
+    },
+    {
+     "tag": "資源",
+     "q": "美國 1 美分硬幣，裡面有多少銅？",
+     "a": "只有約 2.4%。1982 年起，1 美分改成鋅做的，外面鍍一層薄薄的銅。銀色的 5 美分反而有 75% 是銅。",
+     "body": "美國 1 月 1 日起對進口精煉銅課 15% 關稅，2028 年升到 30%。說到銅，很多人會想到銅色的 1 美分。它以前確實有 95% 是銅，1982 年美國鑄幣局推出鍍銅的鋅幣，大小和外觀一樣，重量輕了 19%。銀色的 5 美分則是 75% 銅加 25% 鎳。所以看顏色，猜不出硬幣裡有多少銅。",
+     "viz": {
+      "type": "bars",
+      "unit": "%",
+      "items": [
+       {
+        "l": "1 美分（1982 年改版前）",
+        "v": 95
+       },
+       {
+        "l": "5 美分（銀色）",
+        "v": 75
+       },
+       {
+        "l": "1 美分（1982 年起）",
+        "v": 2.4,
+        "hl": true
+       }
+      ],
+      "note": "硬幣的含銅比例。1982 年起的 1 美分，也有資料寫 2.5%"
+     },
+     "src": [
+      {
+       "t": "美國明尼亞波利斯聯邦準備銀行：Small Change",
+       "u": "https://minneapolisfed.org/article/1992/small-change"
+      },
+      {
+       "t": "康乃爾大學法律資訊中心：美國法典第 31 編 5112 條",
+       "u": "https://www.law.cornell.edu/uscode/text/31/5112"
+      },
+      {
+       "t": "白宮：銅進口關稅說明（2026 年 12 月 30 日）",
+       "u": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/"
+      }
+     ]
+    },
+    {
+     "tag": "國際",
+     "q": "待了 48 年的部隊，名字裡有「臨時」？",
+     "a": "對。聯黎部隊 UNIFIL 的 I 就是 Interim，臨時。1978 年成立時，安理會一開始只給它 6 個月的任期。",
+     "body": "聯合國駐黎巴嫩臨時部隊的任務在 2026 年底結束，開始分批撤離，預計 2027 年底前撤完。它在 1978 年 3 月成立，原本要確認以色列軍隊撤出黎巴嫩。安理會第 426 號決議寫明，先成立 6 個月，之後有需要、安理會也同意，才能繼續。結果一次次延長，「臨時」了 48 年。",
+     "viz": {
+      "type": "acronym",
+      "parts": [
+       [
+        "U",
+        "nited "
+       ],
+       [
+        "N",
+        "ations "
+       ],
+       [
+        "I",
+        "nterim "
+       ],
+       [
+        "F",
+        "orce "
+       ],
+       [
+        "I",
+        "n "
+       ],
+       [
+        "L",
+        "ebanon"
+       ]
+      ],
+      "zh": "聯合國駐黎巴嫩臨時部隊",
+      "note": "Interim 是「臨時」。1978 年成立時，最初任期只有 6 個月"
+     },
+     "src": [
+      {
+       "t": "聯合國：安理會第 426 號決議（1978）",
+       "u": "https://www.un.org/unispal/document/auto-insert-186552"
+      },
+      {
+       "t": "聯合國維和行動：UNIFIL 簡介",
+       "u": "https://peacekeeping.un.org/en/mission/unifil"
+      },
+      {
+       "t": "半島電視台：聯合國維和部隊開始撤離黎巴嫩",
+       "u": "https://www.aljazeera.com/news/2027/1/1/un-peacekeepers-begin-phased-withdrawal-from-lebanon-after-mandate-ends"
+      }
+     ]
+    },
+    {
+     "tag": "理財",
+     "q": "美國公債為什麼有三種英文名字？",
+     "a": "看借多久。約 1 年以內叫 Bill，2 到 10 年叫 Note，20 年和 30 年叫 Bond。",
+     "body": "美國財政部 12 月 29 日標售 440 億美元的 7 年期公債，正式名稱是 7-Year Note。最短的 Bill 從 4 週到 52 週，通常打折賣，到期拿回面額，中間的差價就是利息。Note 和 Bond 利率固定，每 6 個月付息一次，差別在年限。新聞常說的「10 年期美債」，就是 Note。",
+     "viz": {
+      "type": "versus",
+      "left": {
+       "h": "Bill",
+       "p": "4～52 週。通常打折賣，到期拿回面額"
+      },
+      "right": {
+       "h": "Note／Bond",
+       "p": "2～30 年。利率固定，每 6 個月付息",
+       "hl": true
+      },
+      "note": "Note 是 2、3、5、7、10 年期，Bond 是 20、30 年期"
+     },
+     "src": [
+      {
+       "t": "美國財政部 TreasuryDirect：Treasury Bills",
+       "u": "https://www.treasurydirect.gov/marketable-securities/treasury-bills/"
+      },
+      {
+       "t": "美國財政部 TreasuryDirect：Treasury Notes",
+       "u": "https://www.treasurydirect.gov/marketable-securities/treasury-notes/"
+      },
+      {
+       "t": "美國財政部 TreasuryDirect：Treasury Bonds",
+       "u": "https://www.treasurydirect.gov/marketable-securities/treasury-bonds/"
+      },
+      {
+       "t": "美國財政部：7 年期公債標售結果（2026 年 12 月 29 日）",
+       "u": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261229_2.pdf"
+      }
+     ]
+    }
+   ]
+  },
   {
    "date": "2026-12-26",
    "title": "這週新聞裡的 5 個冷知識",
